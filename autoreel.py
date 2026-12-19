@@ -131,6 +131,7 @@ points: "items":[2-3 x {"text":"max 20 chars","sub":"max 26 chars","icon":"one o
 number: "value" (number from source, e.g. "30"), "label" (max 22), "chips":[max 4, max 12 chars each], "cue"
 compare: "left":{"name","value","cue"}, "right":{"name","value","cue"}   (only when BOTH values are in the source)
 catch: "title" (max 22), "value" (max 12), "cue", "tip" (max 22), "tip_cue"
+Icons must fit the thing: video/dubbing = video, voice/audio = mic, picture = image, writing = text; "phone" only for real phone calls, mobile or laptop = app.
 cta: "keyword" (same word). Its narration: ask to comment the keyword for the full guide, then "follow" for more free AI tools."""
 BOOKISH = re.compile(r"कमाई वाले|निःशुल्क|निशुल्क|उपकरण|विशेषता|उपयोग कर|प्रयोग कर|तत्पश्चात|अत्यंत|सर्वश्रेष्ठ|उपलब्ध है|नमस्ते दोस्तों|नमस्कार")
 
@@ -170,6 +171,9 @@ def tidy(s):
     return s
 
 
+CUT_WORD = re.compile(r"\b(Sub|Subs|Info|Dev|Lang|Langs|Gen|Rec|Req)\b")
+
+
 def check_script(s, src):
     """everything that can be checked without taste; returns a list of problems"""
     bad = []; sc = s.get("scenes") or []; types = [x.get("type") for x in sc]
@@ -190,7 +194,11 @@ def check_script(s, src):
     for t in shown_all:
         if JARGON.search(t): bad.append(f"jargon nobody understands, say what it means in simple words: {JARGON.search(t).group(0)}")
         if HYPE.search(t) and HYPE.search(t).group(1).lower() not in src.lower(): bad.append(f"hype that the source does not prove: {HYPE.search(t).group(0)}")
+        if CUT_WORD.search(t): bad.append(f"cut-off word, write it in full: {CUT_WORD.search(t).group(0)}")
         if ANY_VOICE.search(t): bad.append("never suggest copying somebody else's voice or face: say your own voice")
+    for x in sc:
+        for y in [x] + [i for i in x.get("items") or [] if isinstance(i, dict)]:
+            if y.get("icon") == "phone" and not re.search(r"\bcall|कॉल", json.dumps(y, ensure_ascii=False), re.I): bad.append("icon phone is only for phone calls; choose a fitting icon")
     if re.search(r"(^|\s)(यह|वह|यहाँ|इसमें|किंतु|परंतु)(\s|$)", cap): bad.append("say ये / वो / इसमे... the way people talk: rewrite the lines with यह, वह, यहाँ, इसमें")
     if len([x for x in sc if re.search("[\u0900-\u097F]", " ".join(map(str, x.get("head") or [])))]) < len(sc) // 2 + 1: bad.append("most scene heads must mix Devanagari Hindi with the English key word, e.g. [\"बस इतना\",\"Simple है\"]")
     spoken = " ".join(w[1] for w in words)

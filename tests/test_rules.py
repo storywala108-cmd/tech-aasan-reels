@@ -24,6 +24,8 @@ assert any("own voice" in x for x in bad(lambda s: s["scenes"][3]["items"].__set
 assert any("hype" in x for x in bad(lambda s: s["scenes"][2].update(sub="100% free")))
 assert R.tidy({"scenes": [{"words": [["करो", "करो"], ["।", "।"]]}]})["scenes"][0]["words"] == [["करो।", "करो।"]]
 assert R.tidy({"scenes": [{"line": "sign~up|साइन~अप करो|करो ।|।"}]})["scenes"][0]["words"] == [["sign-up", "साइन अप"], ["करो।", "करो।"]]
+assert any("cut-off" in x for x in bad(lambda s: s["scenes"][0].update(card="Paid Voice Sub")))
+assert any("icon phone" in x for x in bad(lambda s: s["scenes"][3]["items"].__setitem__(0, {"text": "Video Dubbing", "icon": "phone"})))
 assert R.RISKY.search("uncensored face swap") and not R.RISKY.search("meeting notes app")
 assert R.DEAD.search("Chatterbox is retired research and is no longer maintained")
 # posting: never when off, never twice a day, never before time
