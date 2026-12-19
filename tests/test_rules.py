@@ -1,0 +1,36 @@
+"""Rules that must never break. Run: python tests/test_rules.py"""
+import copy, datetime, json, os, sys, types
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import autoreel as R
+SRC = "NAME: VoxCPM LICENSE: Apache-2.0 README: 30-Language Multilingual speech. free for commercial use. Create a brand-new voice from a description. VRAM ~8 GB needed. GITHUB STARS: 44297"
+W = lambda t: [[a, b] for a, b in (x.split("|") for x in t.split())]
+L = "अपनी|अपनी voice|वॉइस का|का AI|ए free|फ्री clone|क्लोन बनाओ|बनाओ और|और video|वीडियो में|में use|यूज़ करो!|करो!"
+def good():
+    f = {"hook": dict(card="x", stamp="y"), "shot": dict(note="n"), "reveal": dict(name="VoxCPM2", big="₹0", badge="44K+ stars"), "steps": dict(items=[{"text": "a"}] * 3),
+         "number": dict(value="30"), "catch": dict(title="t", value="8 GB", tip="z"), "cta": dict(keyword="VOICE")}
+    return {"scenes": [dict(type=t, head=["a", "b"], words=W(L), **v) for t, v in f.items()],
+            "facts": [{"claim": "c", "quote": q} for q in ("30-Language Multilingual", "free for commercial use", "brand-new voice", "VRAM ~8 GB")]}
+def bad(fn):
+    s = good(); fn(s); return R.check_script(s, SRC)
+assert R.check_script(good(), SRC) == [], R.check_script(good(), SRC)
+assert any("bookish" in x for x in bad(lambda s: s["scenes"][1]["words"].extend(W("कमाई|कमाई वाले|वाले"))))
+assert any("not in source" in x for x in bad(lambda s: s["facts"][0].update(quote="works on every phone")))
+assert any("number 50" in x for x in bad(lambda s: s["scenes"][4].update(value="50")))
+assert any("English" in x for x in bad(lambda s: [x.update(words=W("अपनी|अपनी आवाज़|आवाज़ का|का बनाओ|बनाओ और|और देखो|देखो ये|ये सब|सब आज|आज ही|ही करो|करो अभी|अभी")) for x in s["scenes"]]))
+assert any("Devanagari" in x for x in bad(lambda s: s["scenes"][0]["words"].append(["free", "free"])))
+assert R.RISKY.search("uncensored face swap") and not R.RISKY.search("meeting notes app")
+assert R.DEAD.search("Chatterbox is retired research and is no longer maintained")
+# posting: never when off, never twice a day, never before time
+calls = []; store = {"posted.json": []}
+sys.modules["publish"] = types.SimpleNamespace(post_everywhere=lambda *a: calls.append(1) or {"fb_reel": "u", "ig_reel": "u"})
+R.jl = lambda n, d: store.get(n, d); R.js = lambda n, o: store.__setitem__(n, o); R.log = lambda m: None
+R.stock_list = lambda: ["a", "b"]; R.gh = lambda *a, **k: ""; R.preflight = lambda p: 40
+R.C.jload = lambda p, d=None: {"title": "t", "keyword": "K", "url": "u"}
+clock = [datetime.datetime(2026, 12, 20, 18, 0, tzinfo=R.IST)]; R.now = lambda: clock[0]
+for k in ("AUTO_POST", "FORCE_POST", "POST_TIME"): os.environ.pop(k, None)
+R.cmd_publish(); assert not calls, "posted while AUTO_POST is off"
+os.environ["AUTO_POST"] = "on"; R.cmd_publish(); assert not calls, "posted before time"
+clock[0] = clock[0].replace(hour=21); R.cmd_publish(); R.cmd_publish(); assert len(calls) == 1, "must post exactly once a day"
+assert '"day": "2026-12-20"' in json.dumps(store["posted.json"])
+clock[0] = clock[0].replace(day=21); R.cmd_publish(); assert len(calls) == 2 and store["posted.json"][1]["id"] == "b", "same reel posted twice"
+print("all rules hold")

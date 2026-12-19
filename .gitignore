@@ -1,0 +1,13 @@
+.env
+__pycache__/
+output/
+sample/
+data/
+*.tmp
+make_voice_local.py
+build_reel.py
+template_neon.html
+assets/music/
+assets/music_clean/
+assets/sfx/
+assets/sfx_clean/

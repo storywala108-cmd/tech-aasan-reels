@@ -1,0 +1,41 @@
+name: Post reel (IG + FB)
+on:
+  schedule:
+    - cron: "7,37 * * * *"     # GitHub starts late, so look twice an hour; the code posts once a day
+  workflow_dispatch:
+    inputs:
+      force: {description: "post one reel now (test)", type: boolean, default: false}
+permissions: {contents: write, issues: write}
+concurrency: {group: state, cancel-in-progress: false}
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_POST == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GH_TOKEN: ${{ github.token }}
+      AUTO_POST: ${{ vars.AUTO_POST || 'off' }}
+      POST_TIME: ${{ vars.POST_TIME || '18:30' }}
+      FORCE_POST: ${{ inputs.force && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        run: |
+          D=$(TZ=Asia/Kolkata date +%F); T=$(TZ=Asia/Kolkata date +%H:%M)
+          if [ "$FORCE_POST" = 1 ] || { [[ ! "$T" < "$POST_TIME" ]] && ! grep -q "\"day\": \"$D\"" state/posted.json 2>/dev/null; }; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.due.outputs.go == '1'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - if: steps.due.outputs.go == '1'
+        run: bash .github/workflows/_setup.sh
+      - if: steps.due.outputs.go == '1'
+        run: python autoreel.py publish
+      - name: Save state
+        if: always() && steps.due.outputs.go == '1'
+        run: bash .github/workflows/_state.sh post
+      - name: Alert on failure
+        if: failure()
+        run: bash .github/workflows/_alert.sh "Posting failed"
