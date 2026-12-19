@@ -143,6 +143,54 @@ def gemini_json(prompt, log=print, temperature=0.9, strong=False):
 
 VOICE_TEMPO = {"Sadachbia": 1.08}   # approved by owner 2026-11-16: storyteller voice slightly faster, pitch kept
 
+def _frames(path, n, h=240, sr=24000):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    if len(x) < n: return np, None, None, None
+    fr = np.lib.stride_tricks.sliding_window_view(x, n)[::h]
+    return np, fr, np.abs(np.fft.rfft(fr * np.hanning(n), axis=1)) ** 2 + 1e-13, np.fft.rfftfreq(n, 1 / sr)
+
+
+def _spans(np, hot, n, min_len, h=240, sr=24000):
+    out = []
+    for i in np.flatnonzero(hot):
+        a, b = i * h / sr, (i * h + n) / sr
+        if out and a - out[-1][1] <= 0.03: out[-1][1] = b
+        else: out.append([a, b])
+    return [(round(float(a), 2), round(float(b), 2)) for a, b in out if b - a >= min_len]
+
+
+def noise_bursts(path, min_len=0.06):
+    """Loud white-noise bursts (hiss) in an UNFILTERED voice take, even when glued to a word. White noise is flat over all
+    bands and also loud below 700 Hz; s / sh / f sounds have almost nothing there, vowels are never flat."""
+    np, fr, P, f = _frames(path, 480)
+    if fr is None: return []
+    q = P[:, (f > 200) & (f < 5500)]; flat = np.exp(np.log(q).mean(1)) / q.mean(1)
+    lvl = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9); low = 10 * np.log10(P[:, (f >= 200) & (f < 700)].mean(1))
+    return _spans(np, (flat > .30) & (lvl > -27) & (low > 2), 480, min_len)
+
+
+def end_noise(path, end=None, span=0.35):
+    """The same burst after filtering or under music: is there sound WITHOUT any voice pitch in the last part of the voice?"""
+    np, fr, P, f = _frames(path, 960)
+    if fr is None: return []
+    end = end or duration(path); band = lambda lo, hi: 10 * np.log10(P[:, (f >= lo) & (f < hi)].mean(1))
+    env = np.apply_along_axis(lambda r: np.convolve(r, np.ones(21) / 21, "same"), 1, P)          # flatten the tone colour
+    ac = np.fft.irfft(np.where((f > 150) & (f < 3600), P / env, 0), axis=1)
+    pitch = ac[:, 24000 // 400:24000 // 70].max(1) / ac[:, 0]
+    return [x for x in _spans(np, (pitch < .28) & (band(200, 700) > 4) & (band(2200, 3300) > -14), 960, .09) if x[1] > end - span and x[0] < end]
+
+
+def cut_end_burst(wav, log=print):
+    """Gemini ends a take with ~0.15 s of loud noise directly after the last word (no pause before it): cut it off."""
+    d = duration(wav); b = [x for x in noise_bursts(wav, .04) if x[1] > d - .12]
+    if not b: return False
+    t = max(.1, b[0][0] - .005); tmp = wav + ".cut.wav"
+    run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", f"atrim=0:{t:.3f},afade=t=out:st={max(0, t - .03):.3f}:d=0.03", tmp])
+    os.replace(tmp, wav); log(f"cut {d - t:.2f}s of noise after the last word"); return True
+
+
 def gemini_tts(text, out_wav, voice, log=print, tempo=None, models=None):
     tempo = tempo or VOICE_TEMPO.get(voice, 1.0)
     models = models or TTS_MODELS
@@ -165,6 +213,7 @@ def gemini_tts(text, out_wav, voice, log=print, tempo=None, models=None):
                      "highpass=f=70,acompressor=threshold=0.15:ratio=2.5:attack=8:release=150,"
                      f"atempo={tempo},aresample=48000", out_wav])
                 os.remove(raw)
+                cut_end_burst(out_wav, log)
                 d = duration(out_wav); sil = silent_seconds(out_wav)
                 if d < 2 or sil > 0.35 * d:
                     raise RuntimeError(f"voice check failed: {sil:.1f}s of {d:.1f}s is silent")

@@ -123,7 +123,7 @@ Every scene: {"type":..., "head":["line 1 (max 18 chars)","line 2 = highlighted 
 spoken = the same word for a Hindi voice, ALWAYS in Devanagari, numbers and abbreviations written out, "~" instead of a space inside one pair (AI|ए~आई free|फ्री 8|एट 646|छह~सौ~छियालीस GB|जी~बी).
 Whole narration: 100 to 120 words (35-42 seconds). "cue" = the exact caption word (from this scene's line) on which the item appears.
 Fields by type (on-screen text is short Hinglish like ["अपनी Voice का","AI Clone"]: Hindi words ALWAYS in Devanagari, never "ke liye"; never call a tool a "clone" of another brand):
-hook: "icon" (one of ICONS), "card" = the PAIN (max 20 chars, e.g. "हर महीने $$$"), "card_cue", "stamp" = the red stamp ON that card (max 12 chars, e.g. "बंद करो!"); card + stamp read together must make sense (never the good thing + "बंद करो!"), "stamp_cue"
+hook: "icon" (one of ICONS), "card" = the PAIN (max 20 chars, e.g. "हर महीने $$$"), "card_cue", "stamp" = the red stamp ON that card (max 12 chars, e.g. "बंद करो!"); write whole words, never a cut-off like "Sub"; card + stamp read together must make sense (never the good thing + "बंद करो!"), "stamp_cue"
 shot: "note" (max 24 chars), "cue"                (shows the tool's official page; its head must be about what the line says)
 reveal: "big" ("FREE" or "₹0", only if the source shows it is free/open source), "name", "sub" (max 24), "badge" (max 26, from source), "cue"
 steps: "items":[3 x {"text":"max 20 chars","cue":""}]
@@ -283,6 +283,8 @@ def make_voice(d, s):
             for i, r in enumerate(raws):
                 c = os.path.join(vd, f"{i}_flow.wav"); _, tempo = F.even_line(r, says[i], c, goal); clips.append(c); log(f"line {i + 1}: x{tempo:.2f} -> {F.rate(c, says[i]):.1f} letters/s")
             bad, _ = F.check(clips, says)
+            for i, c in enumerate(clips):
+                if C.noise_bursts(c): bad.append(f"line {i + 1} has a noise burst {C.noise_bursts(c)[:2]}")
             if bad: raise RuntimeError("voice does not flow: " + "; ".join(bad))
             return join_voice(d, s, clips)
         except Exception as e:

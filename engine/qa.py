@@ -52,11 +52,13 @@ def report(video, voice=None, lines=None, lang="hi", hf_dir=None, out_prefix=Non
             s = None
     hiss = A.static_score(video)[0]
     crack = C.crackle_count(video)
+    bursts = C.end_noise(voice) if voice and os.path.exists(voice) else []
     clicks = int((np.abs(np.diff(y)) > 0.35).sum())
     clipped = int((np.abs(y) > 0.999).sum())
     loud = C.loudness(video)
     items = [
         ("Hiss / static (music & noise)", hiss < 0.20, f"{hiss:.2f} (limit 0.20)"),
+        ("Noise burst after the last word", not bursts, f"at {bursts[:5]} s" if bursts else "none"),
         ("Crackle inside speech", len(crack) <= 3, f"{len(crack)} spots" + (f" at {crack[:5]} s" if crack else "")),
         ("Clicks / pops", clicks == 0, str(clicks)),
         ("Clipping", clipped == 0, str(clipped)),

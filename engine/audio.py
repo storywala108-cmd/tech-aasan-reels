@@ -6,12 +6,12 @@ import os, random, subprocess
 import numpy as np
 from . import common as C
 
-SFX = {  # kind: (files, max length s, gain dB) - only files measured clean (no white-noise bodies)
-    "whoosh": (["whoosh1", "whoosh2", "swoosh_6"], 1.0, -15),
-    "pop": (["pop2", "pop3"], .6, -15),
-    "notif": (["notif1", "notif2"], 1.0, -15),
+SFX = {  # kind: (files, max length s, gain dB). Banned 2026-12-19: whoosh2 + swoosh_6 (noise = hiss), notif1 (4.5 kHz whistle), pop3
+    "whoosh": (["whoosh1"], 1.0, -15),
+    "pop": (["pop2"], .6, -15),
+    "notif": (["notif2"], 1.0, -15),
     "hit": (["impact_1"], 1.4, -15),
-    "tick": (["pop3"], .4, -18),
+    "tick": (["pop2"], .4, -18),
     "rise": (["whoosh1"], 1.3, -17),
 }
 NORM = os.path.join(C.ASSETS, "sfx_clean")
