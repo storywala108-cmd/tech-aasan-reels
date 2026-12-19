@@ -115,16 +115,16 @@ def _repair_json(t):
     t = re.sub(r",\s*([}\]])", r"\1", t)
     return json.loads(t)
 
-def gemini_json(prompt, log=print, temperature=0.9):
+def gemini_json(prompt, log=print, temperature=0.9, strong=False):
     """Ask for JSON; model chain + circuit breaker + retries + repair."""
     last = None
     for rnd in range(3):
-        for m in TEXT_MODELS:
+        for m in [x for x in TEXT_MODELS if not (strong and "lite" in x)]:     # strong: writing work, never the small model
             if _bench.get(m, 0) > time.time():
                 continue
             try:
                 r = _post(m, {"contents": [{"parts": [{"text": prompt}]}],
-                              "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}}, 150)
+                              "generationConfig": {"responseMimeType": "application/json", "temperature": temperature, "thinkingConfig": {"thinkingLevel": "low"}}}, 150)
                 txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
                 out = _repair_json(txt)
                 log(f"AI script written by {m}")

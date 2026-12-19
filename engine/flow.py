@@ -6,7 +6,8 @@ from . import common as C
 TARGET = 8.2      # letters per second of real speech: the pace of the sample's fastest, liveliest line
 MAX_GAP = 0.16    # s, pause inside a line (was up to 0.7 s)
 LINE_GAP = 0.14   # s, pause between lines
-TEMPO = (0.92, 1.35)
+FASTEST = 9.4     # a lively voice (Gemini) may keep its own pace up to here
+TEMPO = (0.80, 1.35)
 LEVEL = -16.0     # LUFS per line
 
 
@@ -29,11 +30,17 @@ def rate(wav, text):
     return letters(text) / max(.1, sum(b - a for a, b in r))
 
 
-def even_line(wav, text, out):
-    """trim long pauses, bring the line to TARGET speed and LEVEL loudness; returns (seconds, tempo used)"""
+def pace(wavs, texts):
+    """one speed for the whole reel: the voice's own middle speed, never slower than TARGET or faster than FASTEST"""
+    r = sorted(rate(w, t) for w, t in zip(wavs, texts))
+    return min(FASTEST, max(TARGET, r[len(r) // 2]))
+
+
+def even_line(wav, text, out, target=TARGET):
+    """trim long pauses, bring the line to the target speed and LEVEL loudness; returns (seconds, tempo used)"""
     r = _regions(wav); d = C.duration(wav)
     if not r: raise RuntimeError(f"no speech in {wav}")
-    tempo = min(TEMPO[1], max(TEMPO[0], TARGET / rate(wav, text)))
+    tempo = min(TEMPO[1], max(TEMPO[0], target / rate(wav, text)))
     keep = MAX_GAP * tempo / 2                    # half of the allowed pause on each side, measured before speeding up
     cuts = []
     for i, (a, b) in enumerate(r):
