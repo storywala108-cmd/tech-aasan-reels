@@ -179,7 +179,8 @@ def end_noise(path, end=None, span=0.35):
     env = np.apply_along_axis(lambda r: np.convolve(r, np.ones(21) / 21, "same"), 1, P)          # flatten the tone colour
     ac = np.fft.irfft(np.where((f > 150) & (f < 3600), P / env, 0), axis=1)
     pitch = ac[:, 24000 // 400:24000 // 70].max(1) / ac[:, 0]
-    return [x for x in _spans(np, (pitch < .28) & (band(200, 700) > 4) & (band(2200, 3300) > -14), 960, .09) if x[1] > end - span and x[0] < end]
+    q = P[:, (f > 200) & (f < 4500)]; flat = np.exp(np.log(q).mean(1)) / q.mean(1)            # a breathy vowel stays below .03
+    return [x for x in _spans(np, (pitch < .30) & (flat > .04) & (band(200, 700) > 4) & (band(2200, 3300) > -14), 960, .09) if x[1] > end - span and x[0] < end]
 
 
 def cut_end_burst(wav, log=print):
