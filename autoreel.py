@@ -86,6 +86,7 @@ def load_source(url):
 
 
 def choose(used):
+    recent = [f"{x['title']} ({x['key']})" for x in jl("made.json", [])[-4:]]
     for url, note in own_topics():
         if url.lower() not in used: return {"url": url, "note": note, "key": url.lower()}
     cands = github_candidates(used)
@@ -93,6 +94,7 @@ def choose(used):
     r = C.gemini_json("You pick topics for a Hindi Instagram page about free AI tools for creators, students, shop owners and freelancers "
                       "(not for programmers). From this list pick the 6 that ordinary people would find most exciting and can really use "
                       "(apps, voice, image, video, notes, chat, automation). Skip libraries, frameworks, datasets, lists and tools only for coders.\n"
+                      + (f"The last reels were about: {recent}. Pick tools that do a DIFFERENT job than these (no second voice tool after a voice tool).\n" if recent else "")
                       + json.dumps([{k: c[k] for k in ("repo", "desc", "stars")} for c in cands[:80]], ensure_ascii=False) + '\nReturn JSON {"picks":["owner/name", ...]}', log, .5)
     ok = {c["repo"]: c for c in cands}
     picks = [ok[p] for p in r.get("picks", []) if p in ok]
@@ -327,14 +329,26 @@ def screenshot(url, out):
 
 
 # ---------------------------------------------------------------- caption
+def caption_ok(r):
+    """Hindi only in Devanagari, no promise the source does not make"""
+    t = f"{r.get('hook') or ''} {r.get('body') or ''}"
+    return bool(r.get("hook") and r.get("body")) and bool(re.search(r"[\u0900-\u097F]", t)) and not ROMAN_HINDI.search(t) and not HYPE.search(t) \
+        and not re.search(r"\b(safe|secure|guaranteed?|band|mehenga|mehnga|lo|do|karke|ko|raha|rahe)\b", t, re.I)
+
+
 def caption(s, url):
     r = {}
-    try:
-        r = C.gemini_json("Write the Instagram + Facebook caption for this reel in Gen-Z Hinglish (Hindi words in Devanagari, English words in Latin). Use only facts from the script. "
-                          f"SCRIPT: {' '.join(w[0] for x in s['scenes'] for w in x['words'])}\n"
-                          'Return JSON {"hook":"first line, max 85 chars","body":"2-3 short lines","hashtags":["8 tags without spaces, mix of tool topic and India creators"]}', log, .9)
-    except Exception as e:
-        log(f"caption AI failed ({e}), using a simple caption")
+    for _ in range(3):
+        try:
+            x = C.gemini_json("Write the Instagram + Facebook caption for this reel in Gen-Z Hinglish: every Hindi word in DEVANAGARI letters, never in Roman (\"बंद करो\", not \"band karo\"), English words in Latin. "
+                              "Use only facts from the script, never promise that something is safe. "
+                              f"SCRIPT: {' '.join(w[0] for x in s['scenes'] for w in x['words'])}\n"
+                              'Return JSON {"hook":"first line, max 85 chars","body":"2-3 short lines as one string","hashtags":["8 tags without spaces, mix of tool topic and India creators"]}', log, .8, strong=True)
+        except Exception as e:
+            log(f"caption AI failed ({e}), using a simple caption"); break
+        if isinstance(x, dict) and caption_ok(x): r = x; break
+        log("caption rejected (Roman Hindi or a promise), writing it again")
+    r["body"] = r.get("body") or f"{s['tool']} को try करो और बताओ कैसा लगा!"
     tags = []
     for h in ["#TechAasan", "#AITools", "#FreeAITools"] + list(r.get("hashtags") or []):
         h = "#" + re.sub(r"[^\w]", "", str(h))

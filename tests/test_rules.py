@@ -28,6 +28,8 @@ assert any("cut-off" in x for x in bad(lambda s: s["scenes"][0].update(card="Pai
 assert any("icon phone" in x for x in bad(lambda s: s["scenes"][3]["items"].__setitem__(0, {"text": "Video Dubbing", "icon": "phone"})))
 assert R.RISKY.search("uncensored face swap") and not R.RISKY.search("meeting notes app")
 assert R.DEAD.search("Chatterbox is retired research and is no longer maintained")
+assert not R.caption_ok({"hook": "ElevenLabs ka mehenga subscription band karo!", "body": "Voicebox is totally free and safe"}), "Roman Hindi caption"
+assert R.caption_ok({"hook": "ElevenLabs का महंगा subscription बंद करो!", "body": "Voicebox free है और laptop पर चलता है"})
 # posting: never when off, never twice a day, never before time
 calls = []; store = {"posted.json": []}
 sys.modules["publish"] = types.SimpleNamespace(post_everywhere=lambda *a: calls.append(1) or {"fb_reel": "u", "ig_reel": "u"})
