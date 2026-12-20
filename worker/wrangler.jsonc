@@ -1,5 +1,6 @@
 {
   "name": "tech-aasan-dm",
+  "account_id": "9c9aa8ce0d52775c61858ba9f59a3a14",
   "main": "index.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
