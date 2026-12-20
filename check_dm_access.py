@@ -28,5 +28,5 @@ for p in list(people)[:5]:
     blocked = "err" in chat or (follow.get("err") or (0,))[0] == 200
     bad += blocked
     print("BLOCKED" if blocked else "ok", "chat:", chat.get("err") or "readable", "follow:", follow.get("err") or "readable")
-print("NOT READY: link the app to the Page's business portfolio and use a system-user key" if bad else "READY")
+print("NOT READY: Meta hides outsiders' chats from this app (see the DM bot process in the my-video-editing skill)" if bad else "READY")
 sys.exit(1 if bad else 0)
