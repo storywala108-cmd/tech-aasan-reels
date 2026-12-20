@@ -2,7 +2,7 @@
 Needs one comment from an account with no role on the Meta app. Run: python check_dm_access.py   (exit 0 = ready)"""
 import json, sys, urllib.error, urllib.parse, urllib.request
 env = dict(l.strip().split("=", 1) for l in open(".env", encoding="utf-8-sig") if "=" in l)
-KEY, PAGE, IG = env["FB_PAGE_TOKEN"], env["FB_PAGE_ID"], env["IG_USER_ID"]
+KEY, PAGE, IG = env.get("DM_PAGE_TOKEN") or env["FB_PAGE_TOKEN"], env["FB_PAGE_ID"], env["IG_USER_ID"]
 
 
 def get(path, **q):
