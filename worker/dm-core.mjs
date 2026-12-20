@@ -56,7 +56,9 @@ export async function runDm({ graph, guides, all = guides, store, log, sleep, pa
 
   for (const ch of channels) {
     // 1) comments on the reels -> one private reply + one public line
+    let blocked = false;
     for (const g of guides) {
+      if (blocked) break;
       if (!g[ch.post]) continue;
       let after = null;
       for (let page = 0; page < maxPages && !stop(); page++) {
@@ -71,9 +73,13 @@ export async function runDm({ graph, guides, all = guides, store, log, sleep, pa
           fresh++;
           const age = Date.now() - Date.parse(c.timestamp || c.created_time);
           if (age > 6.8 * DAY || SPAM.test(c.text || c.message || '')) { await store.set(c.id, 'skip'); continue; }
+          // Error 200 = Meta hides this person's chat from our app (app outside the Page's business portfolio, 2026-12-20).
+          // Their YES would never reach us, so ask nothing and leave the comment unmarked: it is answered once access works.
+          const f = ch.fb ? null : await follows(c.from?.id);
+          if (f && !f.ok && f.body?.error?.code === 200) { blocked = true; break; }
           // marked before sending: a crash must never lead to a second message
           await store.set(c.id, 'tried');
-          const known = !ch.fb && (await follows(c.from?.id)).body?.is_user_follow_business === true;
+          const known = f?.body?.is_user_follow_business === true;
           const ok = await send(ch, { comment_id: c.id }, ch.fb ? { text: T.fb(g) } : known ? { text: T.guide(g) } : { text: T.ask(g), quick_replies: yesNo });
           await store.set(c.id, ok ? 'sent' : 'failed');
           if (ok && !dry) {
@@ -81,10 +87,12 @@ export async function runDm({ graph, guides, all = guides, store, log, sleep, pa
             if (!p.ok) log(`${ch.name} public reply failed: ${err(p)}`);
           }
         }
+        if (blocked) break;
         after = r.body.paging?.next ? r.body.paging.cursors?.after : null;
         if (!after || !fresh) break; // newest first: a page without anything new means the rest is done
       }
     }
+    if (blocked) { failed++; log(`${ch.name} BLOCKED: the app cannot read this person's chat (error 200), nothing sent`); }
     // 2) messages: follow check -> link. Instagram only: Messenger chats are the owner's to answer (see the top)
     if (ch.fb) continue;
     const conv = await graph(`${pageId}/conversations`, { platform: 'instagram', limit: String(chats),
