@@ -41,4 +41,6 @@ for (let i = 0; i < 12; i++) comment('m2', 'u' + i, 'x'); const r = await run({ 
 const pub2 = W.pub; W.noAccess = true; comment('m2', 'neha', 'hi'); const b = await run(); assert.equal(W.log.length, 0, 'no chat access: never ask a question whose answer we cannot read');
 assert.equal(W.pub, pub2); assert(b.failed === 1 && !b.more); W.noAccess = false; await run(); assert.equal(last()[0], 'neha', 'answered as soon as access works');
 comment('m2', 'x1', 'hello'); await run({ testCode: 'aasan5208' }); assert.equal(W.log.length, 0, 'test mode answers only the test word');
+comment('f1', 'fb1', 'hello'); comment('m1', 'ig1', 'hello'); await run({ fbTestCode: 'aasan5208' }); assert.deepEqual(W.log.map((x) => x[0]).sort(), ['ig1', 'x1'], 'Instagram live, Facebook still in test');
+assert(PUBLIC_OK.every((t) => t.includes('Message Requests')));
 console.log('DM flow holds');

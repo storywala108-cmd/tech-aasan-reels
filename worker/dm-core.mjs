@@ -17,23 +17,24 @@ export const texts = (me) => ({
 });
 // public line under the comment, only after the DM really went out; they take turns so it never looks copy-pasted
 export const PUBLIC_OK = [
-  'DM कर दिया! 📩 Inbox check करो ❤️',
-  'Thank you! ❤️ तुम्हारे inbox में message भेज दिया है 📩',
+  'DM कर दिया! 📩 Inbox में न दिखे तो Message Requests खोलो ❤️',
+  'Thank you! ❤️ Message भेज दिया है, Message Requests भी देखो 📩',
   'Done ✅ DM देखो, Message Requests भी check कर लेना 📩',
-  'भेज दिया! 🚀 अपना inbox check करो',
-  'Thanks for commenting! 🙌 DM check करो 📩',
+  'भेज दिया! 🚀 Inbox या Message Requests में मिलेगा',
+  'Thanks for commenting! 🙌 DM और Message Requests check करो 📩',
 ];
 // Error number only: Meta's error texts can contain user ids
 const err = (r) => `HTTP ${r.status} code ${r.body?.error?.code ?? '-'}/${r.body?.error?.error_subcode ?? '-'}`;
 
 /** graph(path, params, method) -> {ok,status,body}; store.get(id)/set(id, value) keeps comment ids.
+ *  fbTestCode: the same for Facebook alone, so one side can stay in test.
  *  testCode: answer only chats/comments that contain it. maxSend / maxPages keep a run inside free limits. */
-export async function runDm({ graph, guides, all = guides, store, log, sleep, pageId, igId, igName, since, testCode = '', dry = false,
+export async function runDm({ graph, guides, all = guides, store, log, sleep, pageId, igId, igName, since, testCode = '', fbTestCode = testCode, dry = false,
   maxSend = 40, maxPages = 10, chats = 50 }) {
   const latest = all[all.length - 1];
   if (!latest) { log('no reels yet'); return { sent: 0, failed: 0, more: false }; }
   const T = texts(`@${igName}`), code = testCode.toLowerCase(), name = String(igName || '').toLowerCase();
-  const coded = (t) => !code || String(t || '').toLowerCase().includes(code);
+  const coded = (t, c = code) => !c || String(t || '').toLowerCase().includes(c.toLowerCase());
   // newest reel first, so a tool shown twice gives the latest link
   const byText = (t) => [...all].reverse().find((g) => g.tool && String(t || '').toLowerCase().includes(g.tool.toLowerCase()));
   let sent = 0, failed = 0, turn = Math.floor(Math.random() * PUBLIC_OK.length);
@@ -69,7 +70,7 @@ export async function runDm({ graph, guides, all = guides, store, log, sleep, pa
         for (const c of r.body.data || []) {
           if (stop()) break;
           const own = ch.fb ? c.from?.id === ch.id : c.username?.toLowerCase() === name;
-          if (own || !coded(c.text || c.message) || await store.get(c.id)) continue;
+          if (own || !coded(c.text || c.message, ch.fb ? fbTestCode : code) || await store.get(c.id)) continue;
           fresh++;
           const age = Date.now() - Date.parse(c.timestamp || c.created_time);
           if (age > 6.8 * DAY || SPAM.test(c.text || c.message || '')) { await store.set(c.id, 'skip'); continue; }

@@ -1,7 +1,7 @@
 // Comment -> DM bot of Tech आसान on Cloudflare (free plan). Meta's webhook only WAKES the bot: the payload is never trusted or read, the bot
 // asks Meta itself what is new. So a forged call can at most cause one extra check. A cron wakes it too, as a backstop.
 // One Durable Object runs everything one after another, so nobody is messaged twice.
-// Switch: MODE = off | test | on (wrangler.jsonc). Secrets: PAGE_TOKEN, HOOK_PATH.
+// Switch: MODE = off | test | on, FB_MODE = test | on for Facebook (wrangler.jsonc). Secrets: PAGE_TOKEN, HOOK_PATH.
 import { DurableObject } from 'cloudflare:workers';
 import { runDm } from './dm-core.mjs';
 import privacy from './privacy.html';
@@ -78,9 +78,10 @@ export class Bot extends DurableObject {
       await s.put('turn', n + 1);
       guides = [old[n % old.length], ...guides.slice(-5)];
     }
-    const pre = test ? 'test:' : 'c:';
+    const pre = test ? 'test:' : 'c:';  // a comment answered during the test counts as answered
     const r = await runDm({ graph, guides, all, log, sleep, testCode: test ? env.TEST_CODE || 'no-code-set' : '',
-      store: { get: (k) => s.get(pre + k), set: (k, v) => s.put(pre + k, v) },
+      fbTestCode: test || env.FB_MODE !== 'on' ? env.TEST_CODE || 'no-code-set' : '',
+      store: { get: async (k) => (await s.get(pre + k)) ?? s.get('test:' + k), set: (k, v) => s.put(pre + k, v) },
       pageId: env.PAGE_ID, igId: env.IG_ID, igName: env.IG_NAME, since: since || 0, maxSend: 8, maxPages: 1, chats: 20 });
     log(`run done (${env.MODE}): ${r.sent} sent, ${r.failed} failed`);
     if (r.more) await s.setAlarm(Date.now() + 5000);
