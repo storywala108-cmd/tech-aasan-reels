@@ -16,5 +16,5 @@ jobs:
         with: {node-version: "22"}
       - run: bash .github/workflows/_setup.sh
       - run: test -s assets/music_clean/stylz.wav && test -s assets/sfx_clean/pop2.wav && hyperframes --version && "$CHROME_PATH" --version
-      - run: python tests/test_rules.py && python tests/test_noise.py
+      - run: python tests/test_rules.py && python tests/test_noise.py && node tests/test_dm.mjs
       - run: python autoreel.py topics | head -8

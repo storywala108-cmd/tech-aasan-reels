@@ -1,0 +1,14 @@
+{
+  "name": "tech-aasan-dm",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // MODE: off | test (only comments/chats with TEST_CODE) | on
+  "vars": { "MODE": "off", "VERIFY_WORD": "tech-aasan-dm", "TEST_CODE": "aasan5208",
+            "PAGE_ID": "1337674346106373", "IG_ID": "17841471240082589", "IG_NAME": "techaasan.ai" },
+  "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "Bot" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bot"] }],
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

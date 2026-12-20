@@ -18,6 +18,7 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       GH_TOKEN: ${{ github.token }}
       AUTO_POST: ${{ vars.AUTO_POST || 'off' }}
+      DM_BOT: ${{ vars.DM_BOT || 'off' }}
       POST_TIME: ${{ vars.POST_TIME || '18:30' }}
       FORCE_POST: ${{ inputs.force && '1' || '' }}
     steps:
