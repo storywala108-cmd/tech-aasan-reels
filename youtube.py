@@ -86,9 +86,11 @@ def short_text(meta):
     tool, url = meta.get("tool", ""), meta.get("url", "")
     title = meta["title"].replace("#Shorts", "").strip()
     title = (title[:88] + " #Shorts") if len(title) > 88 else title + " #Shorts"
-    cap = meta.get("caption", "")
+    skip = ("DM", "follow", "Follow", "Official page", "🤖", "#", "🔗", "@techaasan")   # IG-only lines and repeats stay out
+    cap = "\n".join(l for l in meta.get("caption", "").splitlines() if not any(s in l for s in skip)).strip()
+    cap = "\n".join(x for i, x in enumerate(cap.split("\n")) if x.strip() or (i and cap.split("\n")[i - 1].strip()))
     desc = "\n".join([f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
-                      "", "🤖 Voice और script AI से बनी है।", "#Shorts #TechAasan #AITools"]).strip()
+                      "", "🤖 Voice और script AI से बनी है।", "#Shorts #TechAasan #AITools #FreeAITools"]).strip()
     return title, desc
 
 
