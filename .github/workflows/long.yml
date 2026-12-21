@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_LONG_KEY: ${{ secrets.GEMINI_LONG_KEY }}   # own Google project: never the reels key/limit
       ASSETS_KEY: ${{ secrets.ASSETS_KEY }}
       GH_TOKEN: ${{ github.token }}
       VOICE: ${{ vars.VOICE || 'Puck' }}

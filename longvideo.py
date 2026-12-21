@@ -10,6 +10,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 import autoreel as R  # noqa: E402  (reuses: source loading, voice, language rules)
 from engine import common as C, audio as A, qa as Q, longscenes as L  # noqa: E402
 
+_own_key = (os.environ.get("GEMINI_LONG_KEY") or "").replace(chr(0xFEFF), "").strip()
+def _long_env(_orig=C.env):
+    """Long videos use ONLY their own Gemini key (own Google project, own free limit), never the reels key."""
+    e = dict(_orig()); k = _own_key or e.get("GEMINI_LONG_KEY", "")
+    if not k: raise SystemExit("GEMINI_LONG_KEY missing: long videos never borrow the reels key")
+    e["GEMINI_API_KEY"] = k; e.pop("GEMINI_API_KEY_2", None); return e
+C.env = _long_env
+
 
 def ask(prompt, log, temp, tries=8):
     """Long videos make many AI calls in a row: on a busy/limit answer wait a minute and try again, never give up early."""
