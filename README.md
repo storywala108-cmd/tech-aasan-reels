@@ -9,3 +9,9 @@ Makes one Gen-Z Hinglish reel a day about a free AI tool and posts it to Instagr
 
 Secrets: `GEMINI_API_KEY`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`
 Variables: `AUTO_MAKE` (on/off), `AUTO_POST` (on/off, default off), `POST_TIME` (IST slots, 13:00,19:00 = 2 reels a day), `STOCK_TARGET` (5), `VOICE` (Puck), `TOPIC_SHEET_CSV` (optional)
+
+## YouTube (Tech आसान channel on rk2082)
+- youtube.py: upload long videos (YT_UPLOAD=on, privacy YT_PRIVACY default private) and reply to new comments with the tool link every 30 min (YT_REPLY=on). Both OFF by default.
+- Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Google Cloud project 'Tech Aasan YouTube', OAuth app 'Tech Aasan Uploader', in production, unverified). YouTube has no DMs and the API cannot pin comments: link is the first description line + reply.
+- Videos stay private until Google's API audit approves the project (form: YouTube API Services audit).
+

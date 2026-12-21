@@ -3,14 +3,18 @@ on:
   workflow_dispatch:
     inputs:
       url: {description: "official page of the tool", required: true, default: "https://github.com/microsoft/markitdown"}
-permissions: {contents: read}
-concurrency: {group: long, cancel-in-progress: false}
+permissions: {contents: write}
+concurrency: {group: long, cancel-in-progress: false}   # one long video at a time
 jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
       GEMINI_LONG_KEY: ${{ secrets.GEMINI_LONG_KEY }}   # own Google project: never the reels key/limit
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
       ASSETS_KEY: ${{ secrets.ASSETS_KEY }}
       GH_TOKEN: ${{ github.token }}
       VOICE: ${{ vars.VOICE || 'Puck' }}
@@ -24,6 +28,12 @@ jobs:
         with: {path: ~/.cache/huggingface, key: whisper-large-v3-turbo}
       - run: bash .github/workflows/_setup.sh && sudo apt-get install -y -qq fonts-dejavu-core >/dev/null && docker pull -q python:3.12-slim
       - run: python longvideo.py make --url "${{ inputs.url }}"
+      - name: Upload to YouTube (only when YT_UPLOAD is on; private until approved)
+        if: vars.YT_UPLOAD == 'on'
+        run: python youtube.py upload --dir "$(ls -d output/long/*/ | tail -1)"
+      - name: Save state
+        if: always() && vars.YT_UPLOAD == 'on'
+        run: bash .github/workflows/_state.sh youtube
       - name: Keep the result for 7 days
         if: always()
         uses: actions/upload-artifact@v4

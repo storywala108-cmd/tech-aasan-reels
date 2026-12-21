@@ -262,8 +262,8 @@ def make(url, local=False, only=None):
     C.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final])
     stamp = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
-    desc = "\n".join([s["title"], "", f"इस video में {s['tool']} को शुरू से समझेंगे: क्या है, कैसे चलाएँ और क्या ध्यान रखें।", "", "Chapters:"]
-                     + [f"{stamp(t)} {n}" for t, n in marks] + ["", f"🔗 Official page: {url}", "🤖 इस video की voice और script AI से बनी है; दिखाए गए commands cloud पर सच में चलाए गए।",
+    desc = "\n".join([f"🔗 {s['tool']} का official link: {url}", "", s["title"], "", f"इस video में {s['tool']} को शुरू से समझेंगे: क्या है, कैसे चलाएँ और क्या ध्यान रखें।", "", "Chapters:"]
+                     + [f"{stamp(t)} {n}" for t, n in marks] + ["", "🤖 इस video की voice और script AI से बनी है; दिखाए गए commands cloud पर सच में चलाए गए।",
                                                                  "", "#TechAasan #AITools #FreeAITools #HindiTutorial"])
     C.jsave(os.path.join(d, "meta.json"), {"id": rid, "title": s["title"][:100], "tool": s["tool"], "url": url, "duration": round(C.duration(final), 1), "description": desc, "look": look})
     log(f"READY {d} {C.duration(final) / 60:.1f} min: {s['title']}"); return d

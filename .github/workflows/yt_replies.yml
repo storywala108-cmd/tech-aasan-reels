@@ -1,0 +1,27 @@
+name: YouTube comment replies
+on:
+  schedule:
+    - cron: "17,47 * * * *"     # every 30 min: new comments get the tool's link
+  workflow_dispatch:
+permissions: {contents: write, issues: write}
+concurrency: {group: state, cancel-in-progress: false}
+jobs:
+  reply:
+    if: vars.YT_REPLY == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_REPLY: ${{ vars.YT_REPLY || 'off' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python youtube.py replies
+      - name: Save state
+        if: always()
+        run: bash .github/workflows/_state.sh yt-replies
+      - name: Alert on failure
+        if: failure()
+        run: bash .github/workflows/_alert.sh "YouTube replies failed"
