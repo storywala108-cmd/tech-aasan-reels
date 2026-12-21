@@ -1,0 +1,39 @@
+name: Make long YouTube guide (sample, no upload)
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "official page of the tool", required: true, default: "https://github.com/microsoft/markitdown"}
+permissions: {contents: read}
+concurrency: {group: long, cancel-in-progress: false}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ASSETS_KEY: ${{ secrets.ASSETS_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      VOICE: ${{ vars.VOICE || 'Puck' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-large-v3-turbo}
+      - run: bash .github/workflows/_setup.sh && sudo apt-get install -y -qq fonts-dejavu-core >/dev/null && docker pull -q python:3.12-slim
+      - run: python longvideo.py make --url "${{ inputs.url }}"
+      - name: Keep the result for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-video
+          retention-days: 7
+          path: |
+            output/long/*/video.mp4
+            output/long/*/thumb.png
+            output/long/*/meta.json
+            output/long/*/script.json
+            output/long/*/run.json
+            output/long/*/ch*/qa_sheet*.png
