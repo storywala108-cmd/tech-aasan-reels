@@ -5,6 +5,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import { runDm } from './dm-core.mjs';
 import privacy from './privacy.html';
+import home from './home.html';
+import terms from './terms.html';
 
 const GRAPH = 'https://graph.facebook.com/v26.0';
 const POSTED = 'https://raw.githubusercontent.com/storywala108-cmd/tech-aasan-reels/main/state/posted.json';
@@ -31,9 +33,10 @@ const bot = (env) => env.BOT.get(env.BOT.idFromName('bot'));
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
-    if (req.method === 'GET' && u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8',
+    const page = { '/': home, '/privacy': privacy, '/terms': terms }[u.pathname];
+    if (req.method === 'GET' && page) return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8',
       'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'strict-transport-security': 'max-age=31536000',
-      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
     if (!same(u.pathname.slice(1), env.HOOK_PATH)) return plain('Not found', 404);
     if (req.method === 'GET') {
       const q = u.searchParams;
