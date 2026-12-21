@@ -495,6 +495,9 @@ def cmd_publish():
     res = publish.post_everywhere(reel, cover, meta, log)
     js("posted.json", (posted + [{"id": rid, "day": today, "at": now().isoformat(), "title": meta["title"], "keyword": meta["keyword"], "url": meta["url"], "tool": meta.get("tool", ""), "dm": meta.get("dm", ""), **res}])[-600:])
     if res.get("fb_reel") or res.get("ig_reel"):
+        try:                                   # YouTube Short of the same reel: one try, never blocks IG/FB
+            import youtube; youtube.upload_short(reel, cover, meta)
+        except Exception as e: log(f"YouTube Short not uploaded: {str(e)[:160]}")
         for p in PARTS: gh("release", "delete-asset", "stock", f"{rid}__{p}", "-y", check=False)
     if not (res.get("fb_reel") and res.get("ig_reel")): raise SystemExit(f"partly failed: {res}")
 

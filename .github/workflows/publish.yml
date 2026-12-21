@@ -17,6 +17,11 @@ jobs:
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_SHORTS: ${{ vars.YT_SHORTS || 'off' }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
       AUTO_POST: ${{ vars.AUTO_POST || 'off' }}
       DM_BOT: ${{ vars.DM_BOT || 'off' }}
       POST_TIME: ${{ vars.POST_TIME || '13:00,19:00' }}

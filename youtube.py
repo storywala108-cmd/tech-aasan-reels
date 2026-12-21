@@ -78,12 +78,33 @@ def channel():
 # ---------------- upload ----------------
 def upload(d, privacy=None):
     meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+    return send(os.path.join(d, "video.mp4"), os.path.join(d, "thumb.png"), meta, meta["title"], meta["description"], privacy)
+
+
+def short_text(meta):
+    """Reel -> Short. The reel promises a DM; YouTube has none, so the description says where the link is instead."""
+    tool, url = meta.get("tool", ""), meta.get("url", "")
+    title = meta["title"].replace("#Shorts", "").strip()
+    title = (title[:88] + " #Shorts") if len(title) > 88 else title + " #Shorts"
+    cap = meta.get("caption", "")
+    desc = "\n".join([f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
+                      "", "🤖 Voice और script AI से बनी है।", "#Shorts #TechAasan #AITools"]).strip()
+    return title, desc
+
+
+def upload_short(reel, cover, meta, privacy=None):
+    if env("YT_SHORTS", "off") != "on":
+        return log("YT_SHORTS is off: no Short uploaded")
+    title, desc = short_text(meta)
+    return send(reel, cover, meta, title, desc, privacy, short=True)
+
+
+def send(video, thumb, meta, title, description, privacy=None, short=False):
     done = jl("yt_videos.json", {})
     if meta["id"] in [v.get("rid") for v in done.values()]:
         return log("already uploaded, skipping (never upload twice)")
     privacy = privacy or env("YT_PRIVACY", "private")
-    video = os.path.join(d, "video.mp4")
-    snippet = {"title": meta["title"][:100], "description": meta["description"][:4900], "categoryId": "28",   # Science & Technology
+    snippet = {"title": title[:100], "description": description[:4900], "categoryId": "28",   # Science & Technology
                "defaultLanguage": "hi", "defaultAudioLanguage": "hi",
                "tags": [t for t in ["Tech Aasan", meta.get("tool", ""), "AI tools", "Hindi tutorial", "free AI tools"] if t][:10]}
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,   # AI voice: honest label
@@ -97,11 +118,11 @@ def upload(d, privacy=None):
                                  headers={"Authorization": "Bearer " + token(), "Content-Type": "video/mp4"})
     r = json.load(urllib.request.urlopen(req, timeout=3600))      # one try only: never post twice
     vid = r["id"]
-    done[vid] = {"rid": meta["id"], "url": meta.get("url", ""), "tool": meta.get("tool", ""), "at": time.strftime("%Y-%m-%d %H:%M")}
+    done[vid] = {"rid": meta["id"], "url": meta.get("url", ""), "tool": meta.get("tool", ""), "short": short, "at": time.strftime("%Y-%m-%d %H:%M")}
     js("yt_videos.json", done)
     log(f"uploaded: https://youtu.be/{vid} ({r['status'].get('uploadStatus')}, {r['status'].get('privacyStatus')})")
-    th = os.path.join(d, "thumb.png")
-    if os.path.exists(th):
+    th = thumb
+    if th and os.path.exists(th) and not short:
         try:
             call("POST", "/thumbnails/set", {"videoId": vid}, raw=open(th, "rb").read(), ctype="image/png",
                  base="https://www.googleapis.com/upload/youtube/v3")
