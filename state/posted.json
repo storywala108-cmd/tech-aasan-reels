@@ -12,5 +12,19 @@
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4056009013579742329",
   "tool": "VoiceStudio",
   "dm": "VoiceStudio का link:\nhttps://github.com/debpalash/VoiceStudio\n\nकैसे शुरू करें:\n1. App open करो\n2. अपनी recording डालो\n3. Text लिखो और Speech generate करो\n\nध्यान रखना: commercial use से पहले Model Manager में model की license देखो"
+ },
+ {
+  "id": "20261221-162426",
+  "day": "2026-12-21",
+  "at": "2026-12-21T17:27:53.861055+05:30",
+  "title": "Office Documents अब AI से बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/iOfficeAI/OfficeCLI",
+  "tool": "OfficeCLI",
+  "dm": "OfficeCLI का link:\nhttps://github.com/iOfficeAI/OfficeCLI\n\nकैसे शुरू करें:\n1. Command चलाओ\n2. Docs बनाओ\n3. Live Preview\n\nध्यान रखना: License Terms Check Repo (Verify open license)",
+  "fb_reel": "https://www.facebook.com/reel/2630729080737010/",
+  "ig_reel": "https://www.instagram.com/reel/DhNa8fJOCeD/",
+  "fb_story": "2712177869200261",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4057017796775313153"
  }
 ]
