@@ -37,21 +37,23 @@ g = good(); g.update(tool="VoxCPM"); m = R.dm_text(g, "https://github.com/a/b")
 assert "https://github.com/a/b" in m and "1. a" in m and len(m.encode()) <= 850
 g["scenes"][3]["items"] = [{"text": "क" * 400}] * 3; assert len(R.dm_text(g, "https://github.com/a/b").encode()) <= 850
 assert "कुछ भी लिखो" in inspect.getsource(R.caption) and "follow" in inspect.getsource(R.caption)
-# posting: never when off, never twice a day, never before time
+# posting: never when off, one reel per time slot (13:00 and 19:00), never before time
 calls = []; store = {"posted.json": []}
 sys.modules["publish"] = types.SimpleNamespace(post_everywhere=lambda *a: calls.append(1) or {"fb_reel": "u", "ig_reel": "u"})
 R.jl = lambda n, d: store.get(n, d); R.js = lambda n, o: store.__setitem__(n, o); R.log = lambda m: None
 R.stock_list = lambda: ["a", "b"]; R.gh = lambda *a, **k: ""; R.preflight = lambda p: 40
 R.C.jload = lambda p, d=None: {"title": "t", "keyword": "K", "url": "u"}
-clock = [datetime.datetime(2026, 12, 20, 18, 0, tzinfo=R.IST)]; R.now = lambda: clock[0]
+clock = [datetime.datetime(2026, 12, 20, 12, 0, tzinfo=R.IST)]; R.now = lambda: clock[0]
 for k in ("AUTO_POST", "FORCE_POST", "POST_TIME"): os.environ.pop(k, None)
 R.cmd_publish(); assert not calls, "posted while AUTO_POST is off"
 os.environ["AUTO_POST"] = "on"; R.cmd_publish(); assert not calls, "posted before time"
-clock[0] = clock[0].replace(hour=21); R.cmd_publish(); R.cmd_publish(); assert len(calls) == 1, "must post exactly once a day"
+clock[0] = clock[0].replace(hour=14); R.cmd_publish(); R.cmd_publish(); assert len(calls) == 1, "one reel for the first slot"
+clock[0] = clock[0].replace(hour=21); R.cmd_publish(); R.cmd_publish(); assert len(calls) == 2, "one more for the second slot, never a third"
+store["posted.json"].pop(); calls.pop(); R.stock_list = lambda: ["a", "b"]
 assert '"day": "2026-12-20"' in json.dumps(store["posted.json"])
-clock[0] = clock[0].replace(day=21); R.cmd_publish(); assert len(calls) == 2 and store["posted.json"][1]["id"] == "b", "same reel posted twice"
+clock[0] = clock[0].replace(day=21, hour=14); R.cmd_publish(); assert len(calls) == 2 and store["posted.json"][1]["id"] == "b", "same reel posted twice"
 # a reel that promises a DM waits until the bot is live, then goes first
 R.stock_list = lambda: ["a", "b", "c", "d"]; store["made.json"] = [{"id": "d", "keyword": "DM"}]; os.environ.pop("DM_BOT", None)
-clock[0] = clock[0].replace(day=22); R.cmd_publish(); assert store["posted.json"][-1]["id"] == "c"
+clock[0] = clock[0].replace(day=22, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == "c"
 store["posted.json"].pop(); os.environ["DM_BOT"] = "on"; R.cmd_publish(); assert store["posted.json"][-1]["id"] == "d"
 print("all rules hold")

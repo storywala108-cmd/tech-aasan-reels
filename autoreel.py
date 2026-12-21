@@ -470,15 +470,20 @@ def cmd_stock():
     if not have: raise SystemExit("no reel could be made - see the log")
 
 
-# ---------------------------------------------------------------- publish: at most once a day, never twice
+# ---------------------------------------------------------------- publish: one reel per time slot (owner 2026-12-21: 2 a day), never twice
+POST_TIMES = "13:00,19:00"
+
+
 def cmd_publish():
     import publish
     force = E("FORCE_POST") == "1"
     if E("AUTO_POST", "off") != "on" and not force: return log("AUTO_POST is off - nothing posted")
-    posted = jl("posted.json", []); today = now().strftime("%Y-%m-%d"); hh, mm = map(int, E("POST_TIME", "18:30").split(":"))
+    posted = jl("posted.json", []); today = now().strftime("%Y-%m-%d")
+    slots = sorted(tuple(map(int, t.split(":"))) for t in E("POST_TIME", POST_TIMES).replace(" ", "").split(",") if t)
     if not force:
-        if any(p["day"] == today for p in posted): return log("already posted today")
-        if (now().hour, now().minute) < (hh, mm): return log("not due yet")
+        due = sum((now().hour, now().minute) >= t for t in slots); done = sum(p["day"] == today for p in posted)
+        if not due: return log("not due yet")
+        if done >= due: return log(f"already posted {done} today ({len(slots)} slots)")
     have = [i for i in stock_list() if i not in {p["id"] for p in posted}]
     new = {m["id"] for m in jl("made.json", []) if m.get("keyword") == "DM"}      # reels with the DM ending go first,
     if E("DM_BOT", "off") != "on": have = [i for i in have if i not in new]       # but never before the DM bot is live

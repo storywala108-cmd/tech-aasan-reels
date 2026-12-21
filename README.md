@@ -8,4 +8,4 @@ Makes one Gen-Z Hinglish reel a day about a free AI tool and posts it to Instagr
 - `tests/test_rules.py`: language, fact and once-a-day rules
 
 Secrets: `GEMINI_API_KEY`, `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`
-Variables: `AUTO_MAKE` (on/off), `AUTO_POST` (on/off, default off), `POST_TIME` (IST, 18:30), `STOCK_TARGET` (3), `VOICE` (Puck), `TOPIC_SHEET_CSV` (optional)
+Variables: `AUTO_MAKE` (on/off), `AUTO_POST` (on/off, default off), `POST_TIME` (IST slots, 13:00,19:00 = 2 reels a day), `STOCK_TARGET` (5), `VOICE` (Puck), `TOPIC_SHEET_CSV` (optional)

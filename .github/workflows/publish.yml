@@ -19,14 +19,16 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       AUTO_POST: ${{ vars.AUTO_POST || 'off' }}
       DM_BOT: ${{ vars.DM_BOT || 'off' }}
-      POST_TIME: ${{ vars.POST_TIME || '18:30' }}
+      POST_TIME: ${{ vars.POST_TIME || '13:00,19:00' }}
       FORCE_POST: ${{ inputs.force && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - id: due
         run: |
           D=$(TZ=Asia/Kolkata date +%F); T=$(TZ=Asia/Kolkata date +%H:%M)
-          if [ "$FORCE_POST" = 1 ] || { [[ ! "$T" < "$POST_TIME" ]] && ! grep -q "\"day\": \"$D\"" state/posted.json 2>/dev/null; }; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+          due=0; for s in ${POST_TIME//,/ }; do [[ ! "$T" < "$s" ]] && due=$((due+1)); done
+          done=$(grep -o "\"day\": \"$D\"" state/posted.json 2>/dev/null | wc -l)
+          if [ "$FORCE_POST" = 1 ] || [ "$done" -lt "$due" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
       - if: steps.due.outputs.go == '1'
         uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
