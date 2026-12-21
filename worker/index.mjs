@@ -44,7 +44,10 @@ export default {
     if (env.MODE !== 'off') await bot(env).wake(1500);
     return plain('ok');
   },
-  async scheduled(_e, env) { if (env.MODE !== 'off') await bot(env).wake(0); },
+  async scheduled(e, env, ctx) {
+    ctx.waitUntil(timer(env, e.scheduledTime).catch(() => {}));
+    if (env.MODE !== 'off') await bot(env).wake(0);
+  },
 };
 
 export class Bot extends DurableObject {
@@ -86,4 +89,26 @@ export class Bot extends DurableObject {
     log(`run done (${env.MODE}): ${r.sent} sent, ${r.failed} failed`);
     if (r.more) await s.setAlarm(Date.now() + 5000);
   }
+}
+
+
+// GitHub's own schedule starts late (often hours). This 5-minute cron starts the jobs on time instead.
+// Posting: at each slot and twice more as backup; the workflow itself posts at most once per slot.
+// YouTube replies: every 30 min (the workflow does nothing while YT_REPLY is off).
+const REPO = 'storywala108-cmd/tech-aasan-reels';
+async function dispatch(env, wf) {
+  if (!env.GH_DISPATCH_TOKEN) return;
+  await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/dispatches`, {
+    method: 'POST', body: JSON.stringify({ ref: 'main' }),
+    headers: { authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'tech-aasan-timer' } });
+}
+export function due(ms, slots = '13:00,19:00') {
+  const ist = new Date(ms + 330 * 60000), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const post = slots.split(',').some(s => { const [h, mi] = s.split(':').map(Number), d = m - (h * 60 + mi); return [0, 30, 90].some(x => d >= x && d < x + 5); });
+  return { post, replies: m % 30 >= 15 && m % 30 < 20 };
+}
+async function timer(env, ms) {
+  const d = due(ms, env.POST_SLOTS || '13:00,19:00');
+  if (d.post) await dispatch(env, 'publish.yml');
+  if (d.replies) await dispatch(env, 'yt_replies.yml');
 }
