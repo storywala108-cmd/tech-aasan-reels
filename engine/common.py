@@ -93,7 +93,9 @@ def duration(path):
     return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).strip())
 
 # ---------------- Gemini ----------------
-TEXT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"]
+# free limit = 20 calls a day PER MODEL, so more models = more reels (2026-12-22: three models ran dry and the stock fell to 1)
+TEXT_MODELS = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest",
+               "gemini-4-helium", "gemini-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]
 _bench = {}
 

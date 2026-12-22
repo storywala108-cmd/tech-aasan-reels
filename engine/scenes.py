@@ -10,7 +10,7 @@ LOOKS = {  # accent, good, bad, ink, bg centre / middle / edge, card, orb 1 / or
     "ember":  dict(y="#ffb02e", g="#5ee68a", r="#ff5348", ink="#1d0c08", b0="#93301b", b1="#4a1710", b2="#1d0c08", card="rgba(74,24,16,.94)", o1="#ff6a3d", o2="#ffd21f"),
     "ocean":  dict(y="#ffe45c", g="#4df0a0", r="#ff6464", ink="#03201f", b0="#0b7a78", b1="#064644", b2="#03201f", card="rgba(5,62,60,.94)", o1="#19d3c5", o2="#7dff9b"),
 }
-TYPES = ("hook", "shot", "compare", "reveal", "steps", "number", "points", "catch", "cta")
+TYPES = ("hook", "shot", "compare", "reveal", "steps", "number", "points", "catch", "tip", "cta")
 
 CSS = """*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:%(b2)s}
 :root{--y:%(y)s;--g:%(g)s;--r:%(r)s;--ink:%(ink)s}
@@ -126,10 +126,10 @@ def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=
                 b += f'<div class="chip fit" id="{q}h{k}" data-max="430" style="left:{px}px;top:{py}px{";background:var(--y)" if k == 0 else ""}">{E(c)}</div>'
                 a(f'pop("#{q}h{k}",{s + .25 + k * .2:.3f});')
             a(f'pop("#{q}v",{t1 - .15:.3f});count("{q}v",{t1 - .15:.3f},{min(t1 + .7, e - .35):.3f},{json.dumps(str(x["value"]))});'); sfx.append((t1, "pop"))
-        elif t == "catch":
+        elif t in ("catch", "tip"):              # tip = the friendly version (owner 2026-12-22), catch only for old scripts
             t1, t2 = round(s + .3, 3), cue(i, {"cue": x.get("tip_cue")}, 1, 2); t2 = min(max(t2, t1 + .5), e - .5)
-            b = (f'<div class="card" id="{q}c" style="left:90px;top:540px;width:900px;height:340px;border-color:var(--r);display:grid;place-items:center;align-content:center"><div class="fit" data-max="800" style="font-size:58px;line-height:1.3">{E(x.get("title", ""))}</div><div class="num fit" id="{q}v" data-max="800" style="font-size:130px;line-height:1.25;color:var(--y)">{E(x.get("value", ""))}</div></div>'
-                 f'<div class="card row" id="{q}t" style="left:90px;top:910px;width:900px;height:290px;border-color:var(--g)"><div class="ic" style="background:var(--g)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="{C.ICONS["shield"]}"/></svg></div><div class="tx"><div class="fit" data-max="660" style="font-size:60px;line-height:1.3">{E(x.get("tip", ""))}</div></div></div>')
+            b = (f'<div class="card" id="{q}c" style="left:90px;top:540px;width:900px;height:340px;border-color:var({"--r" if t == "catch" else "--y"});display:grid;place-items:center;align-content:center"><div class="fit" data-max="800" style="font-size:58px;line-height:1.3">{E(x.get("title", ""))}</div><div class="num fit" id="{q}v" data-max="800" style="font-size:130px;line-height:1.25;color:var(--y)">{E(x.get("value", ""))}</div></div>'
+                 f'<div class="card row" id="{q}t" style="left:90px;top:910px;width:900px;height:290px;border-color:var(--g)"><div class="ic" style="background:var(--g)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="{C.ICONS["shield" if t == "catch" else "check"]}"/></svg></div><div class="tx"><div class="fit" data-max="660" style="font-size:60px;line-height:1.3">{E(x.get("tip", ""))}</div></div></div>')
             a(f'pop("#{q}c",{t1},{{y:120}});pop("#{q}t",{t2},{{y:140}});'); sfx += [(t1, "pop"), (t2, "pop")]
         elif t == "cta":
             kw = str(x["keyword"]).upper()[:12]; t1, t2 = cue(i, {"cue": kw.split()[0]}, 1, 3), cue(i, {"cue": "follow"}, 2, 3); t2 = min(max(t2 - .7, t1 + .9), e - .7)

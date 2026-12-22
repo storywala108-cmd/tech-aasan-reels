@@ -7,7 +7,7 @@ W = lambda t: [[a, b] for a, b in (x.split("|") for x in t.split())]
 L = "अपनी|अपनी voice|वॉइस का|का AI|ए free|फ्री clone|क्लोन बनाओ|बनाओ और|और video|वीडियो में|में use|यूज़ करो!|करो! अभी|अभी try|ट्राय करो!|करो!"
 def good():
     f = {"hook": dict(card="x", stamp="y"), "shot": dict(note="n"), "reveal": dict(name="VoxCPM2", big="₹0", badge="44K+ stars"), "steps": dict(items=[{"text": "a"}] * 3),
-         "number": dict(value="30"), "catch": dict(title="t", value="8 GB", tip="z"), "cta": dict(keyword="VOICE")}
+         "number": dict(value="30"), "tip": dict(title="Pro Tip", value="8 GB", tip="z"), "cta": dict(keyword="VOICE")}
     return {"scenes": [dict(type=t, head=["अब", "b"], words=W(L), **v) for t, v in f.items()],
             "facts": [{"claim": "c", "quote": q} for q in ("30-Language Multilingual", "free for commercial use", "brand-new voice", "VRAM ~8 GB")]}
 def bad(fn):
@@ -26,6 +26,26 @@ assert R.tidy({"scenes": [{"words": [["करो", "करो"], ["।", "।"]]
 assert R.tidy({"scenes": [{"line": "sign~up|साइन~अप करो|करो ।|।"}]})["scenes"][0]["words"] == [["sign-up", "साइन अप"], ["करो।", "करो।"]]
 assert any("cut-off" in x for x in bad(lambda s: s["scenes"][0].update(card="Paid Voice Sub")))
 assert any("icon phone" in x for x in bad(lambda s: s["scenes"][3]["items"].__setitem__(0, {"text": "Video Dubbing", "icon": "phone"})))
+# owner 2026-12-22: no "catch" talk, a helpful tip instead; what is needed goes calmly into the caption and the DM
+assert any("scares" in x for x in bad(lambda s: s["scenes"][5].update(title="Important Catch")))
+assert any("scares" in x for x in bad(lambda s: s["scenes"][1]["words"].extend(W("पैसे|पैसे देने|देने पड़ेंगे|पड़ेंगे"))))
+assert not R.SCARE.search("हर महीने पैसे देना बंद करो!")
+assert any("helpful trick" in x for x in bad(lambda s: s["scenes"][5].update(tip="Paid Access")))
+assert any("tip missing" in x for x in bad(lambda s: s["scenes"][5].update(type="points", items=[{"text": "a"}])))
+AI = R.C.gemini_json; say = lambda **k: setattr(R.C, "gemini_json", lambda *a, **q: k)
+say(kind="free", what="code", quote="free for commercial use", note="Laptop पर चलता है"); assert R.access_way(SRC)["note"] == "Laptop पर चलता है"
+say(kind="open", what="app", quote="", note=""); assert R.access_way(SRC)["kind"] == "open" and R.access_way(SRC)["note"]
+say(kind="free", what="code", quote="totally free for ever", note="")
+try: R.access_way(SRC); raise SystemExit("free without proof")
+except RuntimeError: pass
+# a paid tool: never "free", the plan is told once, at the very end (owner's own words)
+def paid(fn=lambda s: None):
+    s = good(); s["scenes"] = [x for x in s["scenes"]]; [x.update(words=W("अब|अब ये|ये नया|नया tool|टूल देखो|देखो!")) for x in s["scenes"]]; s["scenes"][2]["big"] = "NEW"
+    s["scenes"][5]["words"] = W("और|और इसके|इसके लिए|लिए बस|बस ये|ये एक|एक paid|पेड plan|प्लान लगेगा!|लगेगा!"); fn(s); return R.access_problems(s, "paid")
+assert paid() == [], paid()
+assert paid(lambda s: s["scenes"][2].update(big="FREE")) and paid(lambda s: s["scenes"][5].update(words=W("बस|बस करो|करो")))
+assert paid(lambda s: s["scenes"][0]["words"].extend(W("paid|पेड plan|प्लान"))) and R.access_problems(good(), "open") and not R.access_problems(good(), "free")
+R.C.gemini_json = AI
 assert R.RISKY.search("uncensored face swap") and not R.RISKY.search("meeting notes app")
 assert R.DEAD.search("Chatterbox is retired research and is no longer maintained")
 assert not R.caption_ok({"hook": "ElevenLabs ka mehenga subscription band karo!", "body": "Voicebox is totally free and safe"}), "Roman Hindi caption"
@@ -33,7 +53,7 @@ assert R.caption_ok({"hook": "ElevenLabs का महंगा subscription ब
 # the ending is always the owner's own line, and the DM fits into one Instagram message
 e = R.tidy({"scenes": [{"type": "cta", "line": "x|x", "keyword": "VOICE"}]})["scenes"][0]
 assert " ".join(w[0] for w in e["words"]) == "मुझे comment में कुछ भी लिख दो, मैं तुमको DM कर दूँगा! बस पहले follow कर लेना!", e
-g = good(); g.update(tool="VoxCPM"); m = R.dm_text(g, "https://github.com/a/b")
+g = good(); g.update(tool="VoxCPM"); m = R.dm_text(g, "https://github.com/a/b", "Laptop पर चलता है"); assert "Laptop पर" in m
 assert "https://github.com/a/b" in m and "1. a" in m and len(m.encode()) <= 850
 g["scenes"][3]["items"] = [{"text": "क" * 400}] * 3; assert len(R.dm_text(g, "https://github.com/a/b").encode()) <= 850
 assert "कुछ भी लिखो" in inspect.getsource(R.caption) and "follow" in inspect.getsource(R.caption)
@@ -56,4 +76,7 @@ clock[0] = clock[0].replace(day=21, hour=14); R.cmd_publish(); assert len(calls)
 R.stock_list = lambda: ["a", "b", "c", "d"]; store["made.json"] = [{"id": "d", "keyword": "DM"}]; os.environ.pop("DM_BOT", None)
 clock[0] = clock[0].replace(day=22, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == "c"
 store["posted.json"].pop(); os.environ["DM_BOT"] = "on"; R.cmd_publish(); assert store["posted.json"][-1]["id"] == "d"
+# old-style stock is only a filler: the new style (and a fresh launch first of all) goes out before it
+store["posted.json"] = []; store["made.json"] = [{"id": "a", "keyword": "DM"}, {"id": "c", "keyword": "DM", "style": 2}, {"id": "d", "keyword": "DM", "style": 2, "kind": "news"}]; R.stock_list = lambda: ["a", "c", "d"]
+for day, want in ((23, "d"), (24, "c"), (25, "a")): clock[0] = clock[0].replace(day=day, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == want, want
 print("all rules hold")

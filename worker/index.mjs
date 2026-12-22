@@ -108,10 +108,13 @@ async function dispatch(env, wf) {
 export function due(ms, slots = '13:00,19:00') {
   const ist = new Date(ms + 330 * 60000), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   const post = slots.split(',').some(s => { const [h, mi] = s.split(':').map(Number), d = m - (h * 60 + mi); return [0, 30, 90].some(x => d >= x && d < x + 5); });
-  return { post, replies: m % 30 >= 15 && m % 30 < 20 };
+  // a new reel right after the free AI limit resets (13:30 IST) and four more times; a full stock ends the run at once
+  const make = ['02:05', '06:05', '10:05', '14:05', '20:05'].some(s => { const [h, mi] = s.split(':').map(Number), d = m - (h * 60 + mi); return d >= 0 && d < 5; });
+  return { post, make, replies: m % 30 >= 15 && m % 30 < 20 };
 }
 async function timer(env, ms) {
   const d = due(ms, env.POST_SLOTS || '13:00,19:00');
   if (d.post) await dispatch(env, 'publish.yml');
+  if (d.make) await dispatch(env, 'make.yml');
   if (d.replies) await dispatch(env, 'yt_replies.yml');
 }
