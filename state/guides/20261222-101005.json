@@ -1,0 +1,60 @@
+{
+ "tool": "AI Job Search",
+ "title": "AI से Job ढूँढो, CV बनवाओ, Interview की तैयारी",
+ "url": "https://github.com/ai-job-search-dev/ai-job-search",
+ "note": "Claude का paid plan या API credits चाहिए, laptop पर चलता है",
+ "intro": "इस guide के बाद तुम अपने laptop पर AI Job Search चला पाओगे, और हर job के लिए अलग CV और cover letter तैयार करवा पाओगे।",
+ "steps": [
+  {
+   "title": "ज़रूरी चीज़ें install करो",
+   "text": "Laptop पर Claude Code, Python 3.10 या नया, Bun और LaTeX चाहिए। Windows पर LaTeX के लिए Basic MiKTeX और Mac या Linux पर TinyTeX चलेगा। Claude Code के लिए Claude का paid plan या API credits लगते हैं।"
+  },
+  {
+   "title": "अपनी private copy बनाओ",
+   "text": "नीचे दी हुई commands एक-एक करके चलाओ। Fork मत करना, क्योंकि GitHub पर fork सबको दिखता है और इसमें तुम्हारा नाम, phone और नौकरी की जानकारी रहती है।"
+  },
+  {
+   "title": "Profile भरो: /setup",
+   "text": "उस folder में claude लिखकर Claude Code खोलो और /setup चलाओ। अपना CV डाल दो या सवालों के जवाब दे दो, वो खुद तुम्हारी profile बना लेगा।"
+  },
+  {
+   "title": "Jobs ढूँढो: /scrape",
+   "text": "/scrape चलाओ। वो तुम्हारी profile से मिलती jobs ढूँढता है। किसी खास job site के लिए community portals वाला हिस्सा official page पर देखो।"
+  },
+  {
+   "title": "CV और cover letter: /apply",
+   "text": "जो job पसंद आए उसका link या पूरा text देकर /apply चलाओ। वो बताता है कि job तुम्हारे लिए कितनी सही है, फिर CV और cover letter तैयार करता है।"
+  },
+  {
+   "title": "खुद पढ़ो, फिर भेजो",
+   "text": "CV की हर line पढ़ो। जो काम तुमने नहीं किया वो उसमें नहीं होना चाहिए। सब सही लगे तो company की site पर खुद भेजो।"
+  },
+  {
+   "title": "Interview की तैयारी: /interview",
+   "text": "Interview का call आए तो /interview चलाओ। वो उसी job और तुम्हारे CV के हिसाब से तैयारी करवाता है।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Private copy बनाने की commands",
+   "text": "gh repo clone ai-job-search-dev/ai-job-search\ncd ai-job-search\ngit remote rename origin upstream\ngh repo create ai-job-search --private --source=. --remote=origin --push"
+  },
+  {
+   "use": "/setup के बाद profile सुधारने के लिए",
+   "text": "मेरी profile एक बार पढ़ो और बताओ कि कौन सी 5 बातें कमज़ोर या अधूरी हैं। हर एक के लिए मुझसे एक सवाल पूछो। जो मैंने नहीं बताया वो अपने मन से मत जोड़ना।"
+  },
+  {
+   "use": "सही jobs छाँटने के लिए",
+   "text": "मुझे [job का नाम] की jobs चाहिए, [शहर या remote] में, [अनुभव] साल के अनुभव वाली। हर job के लिए बताओ कि वो मुझसे कितनी मिलती है और क्या कमी है। ऊपर की 5 ही दिखाओ।"
+  },
+  {
+   "use": "CV की आख़िरी जाँच",
+   "text": "इस CV को job के text से मिलाओ। बताओ: कौन सी ज़रूरी skill छूटी है, कौन सी line साबित नहीं हो सकती, और कौन सी line छोटी हो सकती है। झूठी skill या नंबर कभी मत जोड़ना।"
+  }
+ ],
+ "tips": [
+  "हर हफ़्ते कम jobs पर, पर अच्छे CV के साथ apply करो।",
+  "हर job का text save कर लो, interview में काम आएगा।",
+  "अपनी जानकारी वाला folder हमेशा private रखो।"
+ ]
+}

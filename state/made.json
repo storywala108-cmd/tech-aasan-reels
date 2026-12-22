@@ -79,5 +79,14 @@
   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "kind": "tool",
   "style": 2
+ },
+ {
+  "key": "ai-job-search-dev/ai-job-search",
+  "id": "20261222-101005",
+  "title": "AI से Job ढूँढो, CV बनवाओ, Interview की तैयारी",
+  "keyword": "DM",
+  "url": "https://github.com/ai-job-search-dev/ai-job-search",
+  "kind": "tool",
+  "style": 3
  }
 ]
