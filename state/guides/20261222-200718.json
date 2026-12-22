@@ -1,0 +1,48 @@
+{
+ "tool": "Meta Muse AI agent",
+ "title": "Meta Muse AI: India's New Super Agent!",
+ "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
+ "note": "अभी launch हुआ! Free में iOS app पर Muse से Zomato order या BookMyShow tickets book करें।",
+ "intro": "Meta Muse AI agent (free tier) का उपयोग करके तुम एक ही chat में अलग-अलग apps के काम आसानी से कर सकते हो।\nइस guide में सीखो कि कैसे अपने favorite brands को connect करके daily tasks और bookings आसानी से पूरी करनी हैं।",
+ "steps": [
+  {
+   "title": "Meta Muse AI agent शुरू करो",
+   "text": "अगर तुम iOS user हो तो अपने device पर Meta Muse AI agent (free tier) खोलकर chat शुरू करो। Android users के लिए यह सेवा coming soon है।"
+  },
+  {
+   "title": "Brands Connect करो",
+   "text": "अपनी conversation में brand का नाम mention करो या app settings में जाकर connectors की full list check करके favorite brands connect करो।"
+  },
+  {
+   "title": "Services और Shopping के लिए Request लिखो",
+   "text": "Zomato, Swiggy, Blinkit या BigBasket से groceries और food order करने के लिए prompt लिखो। Shopping के लिए Aditya Birla Lifestyle Brands, Ultrahuman या Woohoo discover कर सकते हो।"
+  },
+  {
+   "title": "Travel और Entertainment Search करो",
+   "text": "MakeMyTrip, ixigo, Paytm Travel से flights, trains, hotels ढूँढो या BookMyShow और District से movies और live events सर्च करो।"
+  },
+  {
+   "title": "Approval और Booking की जाँच करो",
+   "text": "कोई भी purchase, booking या email भेजने से पहले Meta Muse AI agent (free tier) तुम्हें दिखाएगा कि वह क्या करने वाला है और तुमसे approval माँगेगा। Review करके approve कर दो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Food और Groceries order करने के लिए",
+   "text": "[Zomato] से [biryani] order करो या [Blinkit] से [groceries] की cart बनाओ।"
+  },
+  {
+   "use": "Travel bookings ढूँढने के लिए",
+   "text": "[MakeMyTrip] पर [Goa] के लिए [flights and hotels] search करो जो [dates] और [budget] के हिसाब से फिट हों।"
+  },
+  {
+   "use": "Home services और Entertainment के लिए",
+   "text": "[BookMyShow] पर मेरे पास की [movie showtimes] ढूँढो या [Urban Company] से [cleaning] के लिए professional book करो।"
+  }
+ ],
+ "tips": [
+  "तुम जब चाहो app settings में जाकर अपने connected brands को disconnect कर सकते हो।",
+  "Meta Muse AI agent (free tier) कभी भी तुम्हारे passwords या payment information नहीं देखता।",
+  "यह Muse Secure VM पर चलता है जिससे तुम्हारा data और credentials safe रहते हैं।"
+ ]
+}

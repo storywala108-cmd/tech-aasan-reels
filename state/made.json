@@ -99,5 +99,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
+  "id": "20261222-200718",
+  "title": "Meta Muse AI: India's New Super Agent!",
+  "keyword": "DM",
+  "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
+  "kind": "news",
+  "area": "",
+  "style": 3
  }
 ]
