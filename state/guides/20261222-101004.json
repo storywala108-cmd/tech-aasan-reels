@@ -1,0 +1,60 @@
+{
+ "tool": "Muse Video 2",
+ "title": "Meta का नया AI: बस लिखो, Video तैयार",
+ "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+ "note": "India में Muse अभी iPhone पर है (18+), Android app जल्द आएगा",
+ "intro": "इस guide के बाद तुम Muse Video 2 में अपनी कहानी लिखकर sound वाला video बना पाओगे, और लंबी कहानी को scenes में बाँट पाओगे।",
+ "steps": [
+  {
+   "title": "Muse app खोलो",
+   "text": "India में Muse app अभी iPhone पर है और 18 साल से ऊपर वालों के लिए है। App Store से install करके login करो। Android app बाद में आएगा।"
+  },
+  {
+   "title": "पहले Ideas tab देखो",
+   "text": "Idea ना हो तो Ideas tab खोलो। वहाँ पहले से बने presets मिलते हैं, उनमें से एक चुनकर शुरू कर सकते हो।"
+  },
+  {
+   "title": "कहानी एक line में लिखो",
+   "text": "कौन है, कहाँ है और क्या हो रहा है, ये तीन बातें लिखो। जैसे: एक छोटा robot बारिश में चाय की दुकान चला रहा है।"
+  },
+  {
+   "title": "Sound और camera बताओ",
+   "text": "लिखो कि कौन सी आवाज़ आए, जैसे बारिश या बाज़ार का शोर, और camera पास से दिखाए या दूर से। एक clip 30 second तक की बनती है।"
+  },
+  {
+   "title": "लंबी कहानी को scenes में बाँटो",
+   "text": "Scene 1, Scene 2, Scene 3 करके लिखो। Muse अलग-अलग scenes की clips बनाकर उन्हें जोड़ सकता है।"
+  },
+  {
+   "title": "Character वही रखो",
+   "text": "एक image या video reference में दे दो, इससे अगले scene में वही character और style रखने में मदद मिलती है। किसी और की photo बिना पूछे मत डालो।"
+  },
+  {
+   "title": "देखो और share करो",
+   "text": "Video आवाज़ के साथ पूरा देखो। ठीक लगे तो वहीं से अपनी chat या feed पर share कर दो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "छोटी मज़ेदार कहानी",
+   "text": "एक [character] [जगह] में [काम] कर रहा है। अचानक [मज़ेदार घटना] होती है और वो हँस पड़ता है। Camera पहले दूर से, फिर चेहरे के पास। आवाज़: [बारिश/बाज़ार/हँसी]। Style: रंगीन 3D cartoon। Vertical 9:16।"
+  },
+  {
+   "use": "3 scenes वाली कहानी",
+   "text": "एक ही character के साथ 3 scenes बनाओ और जोड़ दो। Character: [कपड़े, उम्र, रंग]। Scene 1: [शुरुआत]। Scene 2: [परेशानी]। Scene 3: [अच्छा अंत]। हर scene में वही character और वही style रहे। हल्की music और असली जैसी आवाज़ें।"
+  },
+  {
+   "use": "Product का video",
+   "text": "[product] का एक साफ़ और सुंदर video बनाओ। Product [मेज़/पत्थर] पर रखा है, सुबह की रोशनी है, camera धीरे-धीरे उसके चारों ओर घूमता है। Background [रंग]। हल्की music, screen पर कोई text नहीं।"
+  },
+  {
+   "use": "बच्चों की सीख वाली कहानी",
+   "text": "[जानवर] की एक छोटी कहानी बनाओ जो [सीख, जैसे मिल-बाँटकर खाना] सिखाए। वो पहले गलती करता है, फिर दोस्त की मदद से समझ जाता है। Style: नरम रंगों वाला cartoon, जंगल की आवाज़ें, हिंदी में छोटे dialogues।"
+  }
+ ],
+ "tips": [
+  "एक clip में एक ही घटना रखो, इससे video साफ़ बनता है।",
+  "Character के कपड़े और रंग हर scene में एक जैसे शब्दों में लिखो।",
+  "AI से बना video post करते समय AI label लगा दो।"
+ ]
+}

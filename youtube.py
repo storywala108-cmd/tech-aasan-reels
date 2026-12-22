@@ -83,13 +83,13 @@ def upload(d, privacy=None):
 
 def short_text(meta):
     """Reel -> Short. The reel promises a DM; YouTube has none, so the description says where the link is instead."""
-    tool, url = meta.get("tool", ""), meta.get("url", "")
+    tool, url = meta.get("tool", ""), meta.get("url", ""); guide = meta.get("guide", "")
     title = meta["title"].replace("#Shorts", "").strip()
     title = (title[:88] + " #Shorts") if len(title) > 88 else title + " #Shorts"
     skip = ("DM", "follow", "Follow", "Official page", "🤖", "#", "🔗", "@techaasan")   # IG-only lines and repeats stay out
     cap = "\n".join(l for l in meta.get("caption", "").splitlines() if not any(s in l for s in skip)).strip()
     cap = "\n".join(x for i, x in enumerate(cap.split("\n")) if x.strip() or (i and cap.split("\n")[i - 1].strip()))
-    desc = "\n".join([f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
+    desc = "\n".join([f"📘 पूरी guide (steps + prompts): {guide}" if guide else "", f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
                       "", "🤖 Voice और script AI से बनी है।", "#Shorts #TechAasan #AITools #FreeAITools"]).strip()
     return title, desc
 
@@ -120,7 +120,7 @@ def send(video, thumb, meta, title, description, privacy=None, short=False):
                                  headers={"Authorization": "Bearer " + token(), "Content-Type": "video/mp4"})
     r = json.load(urllib.request.urlopen(req, timeout=3600))      # one try only: never post twice
     vid = r["id"]
-    done[vid] = {"rid": meta["id"], "url": meta.get("url", ""), "tool": meta.get("tool", ""), "short": short, "at": time.strftime("%Y-%m-%d %H:%M")}
+    done[vid] = {"rid": meta["id"], "url": meta.get("guide") or meta.get("url", ""), "tool": meta.get("tool", ""), "short": short, "at": time.strftime("%Y-%m-%d %H:%M")}
     js("yt_videos.json", done)
     log(f"uploaded: https://youtu.be/{vid} ({r['status'].get('uploadStatus')}, {r['status'].get('privacyStatus')})")
     th = thumb
@@ -135,7 +135,7 @@ def send(video, thumb, meta, title, description, privacy=None, short=False):
 
 
 # ---------------- comment replies ----------------
-REPLY = "{tool} का official link: {url}\nपूरा तरीका video में step by step है। कोई सवाल हो तो यहीं पूछो 🙏"
+REPLY = "{tool} की पूरी जानकारी: {url}\nपूरा तरीका video में step by step है। कोई सवाल हो तो यहीं पूछो 🙏"
 GENERIC = "इस video में दिखाए tool का link description की पहली line में है 🙏"
 
 

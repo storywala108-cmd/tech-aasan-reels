@@ -1,0 +1,60 @@
+{
+ "tool": "Claude Opus 5.6",
+ "title": "Claude Opus 5.6 आ गया: Images, Videos, 3D सब",
+ "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+ "note": "Opus 5.6 Claude के paid plans में मिलता है, free plan में Sonnet 5.6 मिलता है",
+ "intro": "इस guide के बाद तुम Opus 5.6 से image, छोटा video, 3D model और website बनवा पाओगे, और हर बार सही prompt लिख पाओगे।",
+ "steps": [
+  {
+   "title": "Claude खोलो",
+   "text": "Phone में Claude app खोलो या laptop पर claude.ai खोलो, और अपने account से login करो।"
+  },
+  {
+   "title": "Opus 5.6 चुनो",
+   "text": "Chat box के पास model का नाम दिखता है। उस पर tap करो और list में से Opus 5.6 चुनो। ये paid plan वाले accounts में दिखता है।"
+  },
+  {
+   "title": "पहले बताओ कि बनाना क्या है",
+   "text": "एक line में साफ़ लिखो: image, video, 3D model या website। साथ में बताओ कि ये किसके लिए है, जैसे दुकान, YouTube channel या school project।"
+  },
+  {
+   "title": "Detail जोड़ो",
+   "text": "Size (जैसे 9:16), रंग, style, लिखा जाने वाला text और भाषा बता दो। नीचे के ready prompts में बस [ ] की जगह अपनी बात लिखनी है।"
+  },
+  {
+   "title": "पहला result देखो और बदलाव बोलो",
+   "text": "पहली बार में सब perfect होना ज़रूरी नहीं है। साफ़ बोलो कि क्या बदलना है, जैसे: title बड़ा करो, background गहरा नीला करो, बाकी सब वैसा ही रहने दो।"
+  },
+  {
+   "title": "जाँचकर इस्तेमाल करो",
+   "text": "Text की spelling, नाम और numbers खुद एक बार पढ़ लो। फिर file save करो और post कर दो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Reel के लिए छोटा animated video",
+   "text": "एक 9:16 vertical animated video बनाओ, करीब 15 second का। Topic: [तुम्हारा topic]। पहले 2 second में बड़ा hook text: \"[hook line]\"। फिर 3 points एक-एक करके आएँ: [point 1], [point 2], [point 3]। रंग: [रंग]। Text बड़ा और साफ़ हो और कोई text एक दूसरे के ऊपर ना आए।"
+  },
+  {
+   "use": "Post या thumbnail की image",
+   "text": "[topic] के लिए एक [1:1 या 16:9] image बनाओ। बीच में [मुख्य चीज़] हो, ऊपर बड़े अक्षरों में \"[title]\" लिखा हो। Style: साफ़, modern, गहरा background और [रंग] highlight। Text phone पर भी आसानी से पढ़ा जाए।"
+  },
+  {
+   "use": "3D model",
+   "text": "[चीज़ का नाम] का एक 3D model बनाओ जिसे मैं घुमाकर देख सकूँ। लंबाई [x], चौड़ाई [y], ऊँचाई [z]। रंग [रंग]। बनाने से पहले मुझसे वो 3 सवाल पूछो जिनका जवाब तुम्हें चाहिए।"
+  },
+  {
+   "use": "दुकान या काम की website",
+   "text": "मेरे [business का नाम और काम] के लिए एक page की website बनाओ। Sections: ऊपर नाम और एक line, हमारी services, photos की जगह, समय और पता, और WhatsApp का बड़ा button। भाषा: [हिंदी या English]। Phone पर सबसे पहले अच्छी दिखे। रंग: [रंग]।"
+  },
+  {
+   "use": "Result पसंद ना आए तब",
+   "text": "ये अच्छा है, बस ये [1-2 बदलाव] कर दो और बाकी सब बिल्कुल वैसा ही रहने दो। बदलने के बाद खुद जाँचो कि कोई text कटा या एक दूसरे के ऊपर तो नहीं है।"
+  }
+ ],
+ "tips": [
+  "एक बार में एक ही बड़ी चीज़ माँगो, फिर उसमें सुधार करवाओ।",
+  "जैसा design चाहिए उसकी अपनी photo या screenshot साथ में डाल दो।",
+  "Prompt के आख़िर में लिखो: शुरू करने से पहले जो समझ ना आए वो मुझसे पूछ लो।"
+ ]
+}

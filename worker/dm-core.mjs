@@ -10,8 +10,8 @@ const NO = /^\s*(no+|nope|nahi+n?|नहीं|नही|ना)(?![\p{L}\p{M}])
 const SPAM = /(https?:\/\/|www\.|t\.me|crypto|bitcoin|porn)/i;
 
 export const texts = (me) => ({
-  ask: (g) => `${MARK} Thank you! ❤️ ${g.tool} का link और steps तैयार हैं।\n\nक्या तुमने ${me} को follow कर लिया? 👇`,
-  notYet: () => `${MARK} अभी follow नहीं दिख रहा। पहले ${me} को follow करो, फिर YES दबाओ, मैं तुरंत link भेज दूँगा।`,
+  ask: (g) => `${MARK} Thank you! ❤️ ${g.tool} की पूरी guide तैयार है।\n\nक्या तुमने ${me} को follow कर लिया? 👇`,
+  notYet: () => `${MARK} अभी follow नहीं दिख रहा। पहले ${me} को follow करो, फिर YES दबाओ, मैं तुरंत पूरी guide भेज दूँगा।`,
   guide: (g) => `${MARK} ${g.dm}\n\nDaily ऐसे ही free AI tools मिलेंगे। ❤️`,
   fb: (g) => `${MARK} ${g.dm}\n\nDaily ऐसे ही free AI tools के लिए Page "Tech आसान" को follow कर लो। ❤️`,
 });

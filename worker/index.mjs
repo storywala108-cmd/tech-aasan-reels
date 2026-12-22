@@ -7,6 +7,7 @@ import { runDm } from './dm-core.mjs';
 import privacy from './privacy.html';
 import home from './home.html';
 import terms from './terms.html';
+import { guidePage } from './guide.mjs';
 
 const GRAPH = 'https://graph.facebook.com/v26.0';
 const POSTED = 'https://raw.githubusercontent.com/storywala108-cmd/tech-aasan-reels/main/state/posted.json';
@@ -37,6 +38,14 @@ export default {
     if (req.method === 'GET' && page) return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8',
       'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'strict-transport-security': 'max-age=31536000',
       'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+    const g = /^\/g\/([\w-]{1,40})$/.exec(u.pathname);          // the full guide of one reel, promised in its ending
+    if (req.method === 'GET' && g) {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/state/guides/${g[1]}.json`, { cf: { cacheTtl: 120, cacheEverything: true } });
+      if (!r.ok) return plain('यह guide अभी नहीं मिली, थोड़ी देर बाद फिर खोलो।', 404);
+      return new Response(guidePage(await r.json()), { headers: { 'content-type': 'text/html; charset=utf-8', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+        'x-robots-tag': 'noindex', 'cache-control': 'public, max-age=300', 'strict-transport-security': 'max-age=31536000',
+        'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+    }
     if (!same(u.pathname.slice(1), env.HOOK_PATH)) return plain('Not found', 404);
     if (req.method === 'GET') {
       const q = u.searchParams;

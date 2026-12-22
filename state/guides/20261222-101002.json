@@ -1,0 +1,56 @@
+{
+ "tool": "HyperFrames",
+ "title": "बिना Editing सीखे AI से Video बनाओ",
+ "url": "https://github.com/heygen-com/hyperframes",
+ "note": "Free account चाहिए, free plan browser और app दोनों में चलता है",
+ "intro": "इस guide के बाद तुम HyperFrames Studio में सिर्फ़ लिखकर अपना पहला video बना पाओगे, और बिना editing सीखे उसे बदल भी पाओगे।",
+ "steps": [
+  {
+   "title": "Official page से Studio खोलो",
+   "text": "ऊपर वाला button दबाओ और page में Try it free in your browser वाला link खोलो। Browser वाले Studio में कुछ install नहीं करना पड़ता।"
+  },
+  {
+   "title": "Free account बनाओ",
+   "text": "HeyGen का free account बनाकर sign in करो। Free plan browser और app दोनों में चलता है, और नए web account को शुरू में एक बार credits भी मिलते हैं।"
+  },
+  {
+   "title": "तय करो कि क्या बनाना है",
+   "text": "तीन तरीके हैं: video को शब्दों में बताओ, अपनी clip डालो, या किसी video को नए तरीके से दोबारा बनाओ। पहली बार के लिए शब्दों में बताना सबसे आसान है।"
+  },
+  {
+   "title": "Prompt लिखो",
+   "text": "Video किसके लिए है, कितना लंबा, 9:16 या 16:9, कौन सी भाषा और कौन से points, ये सब लिखो। नीचे के ready prompts copy कर सकते हो।"
+  },
+  {
+   "title": "जो पसंद ना आए वो बोलकर बदलो",
+   "text": "बोलो कि title बड़ा करो, cut तेज़ करो या captions नए लगाओ। वो सिर्फ़ उतना ही हिस्सा बदलता है, पूरा video दोबारा नहीं बनाना पड़ता।"
+  },
+  {
+   "title": "जाँचो और download करो",
+   "text": "पूरा video एक बार आवाज़ के साथ देखो, spelling पढ़ो, फिर video निकालकर Instagram या YouTube पर डाल दो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Instagram Reel",
+   "text": "[topic] पर 30 second की 9:16 reel बनाओ, हिंदी में। पहले 2 second में बड़ा hook: \"[hook line]\"। फिर 3 points: [1], [2], [3]। हर point पर बड़ा text और एक icon। आख़िर में: \"ऐसे और videos के लिए follow करो\"। Captions साथ-साथ चलें।"
+  },
+  {
+   "use": "YouTube video, बिना face दिखाए",
+   "text": "[topic] समझाने वाला 16:9 video बनाओ, करीब [2] minute का, आसान हिंदी में। हिस्से: problem, क्यों होता है, 3 आसान तरीके, और आख़िर में छोटा summary। हर हिस्से में नया scene हो और text कम, बड़ा और साफ़ हो।"
+  },
+  {
+   "use": "अपनी clip पर captions",
+   "text": "मेरी इस clip पर बड़े captions लगाओ, एक बार में 3-4 शब्द। जो शब्द बोला जा रहा हो वो [पीले] रंग में चमके। Captions चेहरे के ऊपर ना आएँ और clip की आवाज़ वैसी ही रहे।"
+  },
+  {
+   "use": "दुकान या product का ad",
+   "text": "[दुकान/product का नाम] का 20 second का 9:16 ad बनाओ। शुरुआत ग्राहक की परेशानी से: \"[परेशानी]\"। फिर हमारा हल: [हल]। आख़िर में नाम, phone number [number] और \"आज ही message करो\"।"
+  }
+ ],
+ "tips": [
+  "पहले 15-20 second का छोटा video बनाओ, style पसंद आए तभी लंबा बनाओ।",
+  "एक बार में एक ही बदलाव बोलो, इससे result साफ़ आता है।",
+  "Claude Code इस्तेमाल करते हो तो official page पर उसके लिए skills वाला तरीका भी दिया है।"
+ ]
+}

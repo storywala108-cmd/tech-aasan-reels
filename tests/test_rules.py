@@ -8,8 +8,10 @@ L = "अपनी|अपनी voice|वॉइस का|का AI|ए free|फ�
 def good():
     f = {"hook": dict(card="x", stamp="y"), "shot": dict(note="n"), "reveal": dict(name="VoxCPM2", big="₹0", badge="44K+ stars"), "steps": dict(items=[{"text": "a"}] * 3),
          "number": dict(value="30"), "tip": dict(title="Pro Tip", value="8 GB", tip="z"), "cta": dict(keyword="VOICE")}
-    return {"scenes": [dict(type=t, head=["अब", "b"], words=W(L), **v) for t, v in f.items()],
+    sc = [dict(type=t, head=["अब", "b"], words=W(L), **v) for t, v in f.items()]; sc[4]["words"] = W(L.replace("AI|ए", "guide|गाइड")); sc[-1]["words"] = R.tidy({"scenes": [{"type": "cta"}]})["scenes"][0]["words"]
+    return {"scenes": sc,
             "facts": [{"claim": "c", "quote": q} for q in ("30-Language Multilingual", "free for commercial use", "brand-new voice", "VRAM ~8 GB")]}
+def bad_promise(fn): s = good(); fn(s); return not R.promise_ok(s)
 def bad(fn):
     s = good(); fn(s); return R.check_script(s, SRC)
 assert R.check_script(good(), SRC) == [], R.check_script(good(), SRC)
@@ -46,17 +48,31 @@ assert paid() == [], paid()
 assert paid(lambda s: s["scenes"][2].update(big="FREE")) and paid(lambda s: s["scenes"][5].update(words=W("बस|बस करो|करो")))
 assert paid(lambda s: s["scenes"][0]["words"].extend(W("paid|पेड plan|प्लान"))) and R.access_problems(good(), "open") and not R.access_problems(good(), "free")
 R.C.gemini_json = AI
+# owner 2026-12-22: the guide promise (follow + comment -> DM) is in EVERY reel, clearly, never missed
+assert R.promise_ok(good()) and bad_promise(lambda s: s["scenes"].pop()) and bad_promise(lambda s: s["scenes"][-1].update(words=W("Bye|बाय"))) and bad_promise(lambda s: s["scenes"][4].update(words=W(L)))
+assert any("tease" in x for x in bad(lambda s: s["scenes"][4].update(words=W(L))))
+assert "पूरे steps direct DM" in " ".join(w[0] for w in R.tidy({"scenes": [{"type": "cta", "want": "steps"}]})["scenes"][0]["words"])
+try: R.produce("x", {"scenes": []}); raise SystemExit("a reel without the promise was made")
+except RuntimeError: pass
+GD = {"intro": "x", "steps": [{"title": "Site खोलो", "text": "Official site खोलो और app को अपने laptop में install करो"}] * 5, "prompts": [{"use": "Reel", "text": "Make a 30 second reel about [your topic] with captions"}] * 3, "tips": ["a", "b"]}
+assert R.guide_problems(GD, SRC) == [] and R.guide_problems({**GD, "steps": GD["steps"][:2]}, SRC) and R.guide_problems({**GD, "tips": ["see https://evil.example/x", "b"]}, SRC) and R.guide_problems({**GD, "tips": ["ये free है", "b"]}, SRC, "open")
+assert "/g/1" in R.dm_text({**good(), "tool": "X"}, "https://github.com/a/b", "n", "https://w/g/1") and "https://github.com/a/b" in R.dm_text({**good(), "tool": "X"}, "https://github.com/a/b", "", "https://w/g/1")
+# owner 2026-12-22: not every reel the same: cartoon scenes mixed with motion graphics, another host/place/blend each time
+from engine import toon as T
+P = [T.plan(good(), n) for n in range(8)]
+assert all(2 <= len(p["scenes"]) < len(good()["scenes"]) - 1 for p in P) and len({(p["girl"], p["fit"], tuple(p["scenes"].items())) for p in P}) >= 6
+assert all(good()["scenes"][i]["type"] in T.OK for p in P for i in p["scenes"])
 assert R.RISKY.search("uncensored face swap") and not R.RISKY.search("meeting notes app")
 assert R.DEAD.search("Chatterbox is retired research and is no longer maintained")
 assert not R.caption_ok({"hook": "ElevenLabs ka mehenga subscription band karo!", "body": "Voicebox is totally free and safe"}), "Roman Hindi caption"
 assert R.caption_ok({"hook": "ElevenLabs का महंगा subscription बंद करो!", "body": "Voicebox free है और laptop पर चलता है"})
 # the ending is always the owner's own line, and the DM fits into one Instagram message
 e = R.tidy({"scenes": [{"type": "cta", "line": "x|x", "keyword": "VOICE"}]})["scenes"][0]
-assert " ".join(w[0] for w in e["words"]) == "मुझे comment में कुछ भी लिख दो, मैं तुमको DM कर दूँगा! बस पहले follow कर लेना!", e
+assert " ".join(w[0] for w in e["words"]) == "अगर पूरी guide चाहिए, तो मुझे follow करके कुछ भी comment कर दो, मैं तुमको पूरी guide direct DM कर दूँगा!", e
 g = good(); g.update(tool="VoxCPM"); m = R.dm_text(g, "https://github.com/a/b", "Laptop पर चलता है"); assert "Laptop पर" in m
 assert "https://github.com/a/b" in m and "1. a" in m and len(m.encode()) <= 850
 g["scenes"][3]["items"] = [{"text": "क" * 400}] * 3; assert len(R.dm_text(g, "https://github.com/a/b").encode()) <= 850
-assert "कुछ भी लिखो" in inspect.getsource(R.caption) and "follow" in inspect.getsource(R.caption)
+assert "कुछ भी comment करो" in inspect.getsource(R.caption) and "follow" in inspect.getsource(R.caption)
 # posting: never when off, one reel per time slot (13:00 and 19:00), never before time
 calls = []; store = {"posted.json": []}
 sys.modules["publish"] = types.SimpleNamespace(post_everywhere=lambda *a: calls.append(1) or {"fb_reel": "u", "ig_reel": "u"})
@@ -77,6 +93,6 @@ R.stock_list = lambda: ["a", "b", "c", "d"]; store["made.json"] = [{"id": "d", "
 clock[0] = clock[0].replace(day=22, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == "c"
 store["posted.json"].pop(); os.environ["DM_BOT"] = "on"; R.cmd_publish(); assert store["posted.json"][-1]["id"] == "d"
 # old-style stock is only a filler: the new style (and a fresh launch first of all) goes out before it
-store["posted.json"] = []; store["made.json"] = [{"id": "a", "keyword": "DM"}, {"id": "c", "keyword": "DM", "style": 2}, {"id": "d", "keyword": "DM", "style": 2, "kind": "news"}]; R.stock_list = lambda: ["a", "c", "d"]
+store["posted.json"] = []; store["made.json"] = [{"id": "a", "keyword": "DM"}, {"id": "c", "keyword": "DM", "style": 3}, {"id": "d", "keyword": "DM", "style": 3, "kind": "news"}]; R.stock_list = lambda: ["a", "c", "d"]
 for day, want in ((23, "d"), (24, "c"), (25, "a")): clock[0] = clock[0].replace(day=day, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == want, want
 print("all rules hold")

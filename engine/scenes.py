@@ -1,7 +1,7 @@
 """Data-driven reel: any script JSON -> one HyperFrames composition. Own designs, 4 looks in rotation.
 Scene = {type, head:[line1, line2], words:[[caption, spoken], ...], ...fields}. Items appear on the word in their "cue"."""
 import html, json, os, re, shutil
-from . import common as C
+from . import common as C, toon as T
 
 E = lambda t: html.escape(str(t))
 LOOKS = {  # accent, good, bad, ink, bg centre / middle / edge, card, orb 1 / orb 2
@@ -58,13 +58,13 @@ def norm(w):
     return re.sub(r"[^\w\u0900-\u097f]", "", str(w)).lower()
 
 
-def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=None):
+def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=None, mix=None):
     """words[i] = [[start, end, caption], ...]; returns (hf folder, total seconds, sfx events, cover time)"""
     hf = os.path.join(d, "hf"); os.makedirs(hf, exist_ok=True); C.copy_assets(os.path.join(hf, "assets"))
     sc = script["scenes"]; n = len(sc)
     st = [0.0] + [round(words[i][0][0] - .1, 3) for i in range(1, n)]
     en = st[1:] + [round(vdur + .8, 3)]; total = en[-1]
-    H, J, sfx = [], [], []; cover_t = en[0] - .25
+    H, J, sfx = [], [], []; cover_t = en[0] - .25; tp = T.plan(script, mix) if mix is not None else {"scenes": {}}
 
     def img(src):
         if not src or not os.path.exists(src): return None
@@ -82,7 +82,11 @@ def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=
         tone = {"reveal": "g", "compare": "r"}.get(t, "")
         hd = [h for h in x.get("head", []) if h][:2]
         head = "".join(f'<div class="fit {"k " + tone if k == len(hd) - 1 else ""}" data-max="960">{E(h)}</div>' for k, h in enumerate(hd))
-        if t == "hook":
+        bg = ""
+        if i in tp["scenes"]:                    # a cartoon scene with the drawn host
+            bg, js, fx, cv, b = T.scene(q, x, tp, tp["scenes"][i], s, e, words[i], lambda it, k, m, i=i: cue(i, it, k, m))
+            J += js; sfx += fx; cover_t = cv or cover_t
+        elif t == "hook":
             ic = x.get("icon") if x.get("icon") in C.ICONS else "robot"
             b = (f'<div class="a" id="{q}i" style="left:390px;top:560px;width:300px;height:300px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="170" height="170"><path fill="currentColor" d="{C.ICONS[ic]}"/></svg></div>'
                  f'<div class="a bars" id="{q}l" style="left:70px;top:610px;width:280px;height:200px;justify-content:flex-end"></div><div class="a bars" id="{q}r" style="left:730px;top:610px;width:280px;height:200px"></div>'
@@ -133,14 +137,17 @@ def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=
             a(f'pop("#{q}c",{t1},{{y:120}});pop("#{q}t",{t2},{{y:140}});'); sfx += [(t1, "pop"), (t2, "pop")]
         elif t == "cta":
             kw = str(x["keyword"]).upper()[:12]; t1, t2 = cue(i, {"cue": kw.split()[0]}, 1, 3), cue(i, {"cue": "follow"}, 2, 3); t2 = min(max(t2 - .7, t1 + .9), e - .7)
+            fw = [w[0] for w in words[i] if norm(w[2]) == "follow"]; first = bool(fw) and fw[0] < t1       # "follow करके ... comment": the follow card comes first, on top
             p = img(profile)
-            b = (f'<div class="card" id="{q}c" style="left:90px;top:540px;width:900px;height:360px;background:#fff;color:var(--ink);border-color:#fff"><div class="a" style="left:44px;top:28px;font-size:54px;line-height:1.3">Comments</div><div class="a" style="left:44px;top:122px;width:812px;height:4px;background:#e3e7f5"></div><div class="a" style="left:44px;top:190px;width:110px;height:110px;border-radius:50%;background:#4f8dff"></div>'
+            b = (f'<div class="card" id="{q}c" style="left:90px;top:{860 if first else 540}px;width:900px;height:360px;background:#fff;color:var(--ink);border-color:#fff"><div class="a" style="left:44px;top:28px;font-size:54px;line-height:1.3">Comments</div><div class="a" style="left:44px;top:122px;width:812px;height:4px;background:#e3e7f5"></div><div class="a" style="left:44px;top:190px;width:110px;height:110px;border-radius:50%;background:#4f8dff"></div>'
                  f'<div class="a num" style="left:180px;top:190px;width:500px;height:110px;border-radius:55px;background:#eef1fb;font-size:58px;line-height:110px;padding-left:40px"><span id="{q}v"></span></div><div class="a num" id="{q}b" style="left:700px;top:190px;width:160px;height:110px;border-radius:55px;background:#4f8dff;color:#fff;font-size:44px;line-height:110px;text-align:center">Post</div></div>'
-                 f'<div class="card" id="{q}f" style="left:90px;top:930px;width:900px;height:290px">' + (f'<img class="a" src="{p}" style="left:44px;top:48px;width:190px;height:190px;border-radius:50%;border:6px solid var(--y)">' if p else "")
+                 f'<div class="card" id="{q}f" style="left:90px;top:{540 if first else 930}px;width:900px;height:290px">' + (f'<img class="a" src="{p}" style="left:44px;top:48px;width:190px;height:190px;border-radius:50%;border:6px solid var(--y)">' if p else "")
                  + f'<div class="a" style="left:270px;top:36px;font-size:72px;line-height:1.3">{E(brand[0])} <span style="color:var(--y)">{E(brand[1])}</span></div><div class="a" id="{q}g" style="left:270px;top:150px;width:560px;height:100px;border-radius:26px;background:var(--y);color:var(--ink);font-size:58px;line-height:100px;text-align:center">Follow करो</div></div>')
-            a(f'pop("#{q}c",{s + .1},{{y:100}});type("{q}v",{t1 - .1:.3f},{t1 + .6:.3f},{json.dumps(kw)});tl.to("#{q}b",{{scale:.86,duration:.12,yoyo:true,repeat:1}},{t1 + .75:.3f});pop("#{q}f",{t2:.3f},{{y:140}});tl.to("#{q}g",{{scale:1.07,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"}},{t2 + .5:.3f});')
+            t0 = s + .1
+            if first: t0, t2 = max(round(fw[0] + .35, 3), t1 - .7), s + .15
+            a(f'pop("#{q}c",{t0:.3f},{{y:100}});type("{q}v",{t1 - .1:.3f},{t1 + .6:.3f},{json.dumps(kw)});tl.to("#{q}b",{{scale:.86,duration:.12,yoyo:true,repeat:1}},{t1 + .75:.3f});pop("#{q}f",{t2:.3f},{{y:140}});tl.to("#{q}g",{{scale:1.07,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"}},{(fw[0] - .05) if first else t2 + .5:.3f});')
             sfx += [(t1 + .8, "notif"), (t2, "pop")]
-        H.append(f'<div class="scene" id="{q}"><div class="hd">{head}</div>{b}</div>')
+        H.append(f'<div class="scene{" toon" if bg else ""}" id="{q}">{bg}<div class="hd">{head}</div>{b}</div>')
         if i == 0: a(f'tl.set("#{q}",{{opacity:1}},0);tl.fromTo("#{q} .hd",{{scale:1.12}},{{scale:1,duration:.5,ease:"power3.out"}},0);')
         else:
             a(f'tl.fromTo("#{q}",{{opacity:0,scale:1.08}},{{opacity:1,scale:1,duration:.24,ease:"power3.out",immediateRender:false}},{s});tl.fromTo("#{q} .hd",{{y:-60,opacity:0}},{{y:0,opacity:1,duration:.38,ease:"back.out(1.6)",immediateRender:true}},{s + .04:.3f});'); sfx.append((s, "whoosh"))
@@ -162,9 +169,9 @@ def build(d, script, words, vdur, look, brand=("Tech", "आसान"), profile=
         for k, w in enumerate(ws):
             J.append(f'tl.set("#w{g}_{k}",{{backgroundColor:"{L["y"]}",color:"{L["ink"]}",textShadow:"none"}},{max(t0, w[0]):.3f});')
             if k + 1 < len(ws): J.append(f'tl.set("#w{g}_{k}",{{backgroundColor:"rgba(0,0,0,0)",color:"#ffffff"}},{ws[k + 1][0]:.3f});')
-    page = (f'<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>{C.fonts_css()}{CSS % L}</style></head><body>'
+    page = (f'<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920"><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>{C.fonts_css()}{CSS % L}{T.CSS}</style></head><body>'
             f'<div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="1080" data-height="1920"><div id="bg"></div><div id="grid"></div><div id="o1" class="orb"></div><div id="o2" class="orb"></div><div id="dusts"></div>'
-            f'<div id="brand">{E(brand[0])} <b>{E(brand[1])}</b></div>{"".join(H)}<div id="caps">{"".join(caps)}</div><div id="pb"></div></div><script>const TOTAL={total:.3f};{JS_HEAD}' + "\n".join(J) + JS_TAIL + "</script></body></html>")
+            f'{"".join(H)}<div id="brand">{E(brand[0])} <b>{E(brand[1])}</b></div><div id="caps">{"".join(caps)}</div><div id="pb"></div></div><script>const TOTAL={total:.3f};{JS_HEAD}{T.JS}' + "\n".join(J) + JS_TAIL + "</script></body></html>")
     open(os.path.join(hf, "index.html"), "w", encoding="utf-8").write(page)
     return hf, total, sfx, cover_t
 

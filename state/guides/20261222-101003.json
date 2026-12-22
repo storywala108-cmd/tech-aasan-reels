@@ -1,0 +1,64 @@
+{
+ "tool": "Concat",
+ "title": "CapCut जैसा Free App, बिना Watermark",
+ "url": "https://github.com/jub0t/Concat",
+ "note": "Windows, Mac, Linux और Android पर चलता है, download सिर्फ़ official site से करना",
+ "intro": "इस guide के बाद तुम Concat install करके अपनी पहली reel edit कर पाओगे, और चाहो तो उसे Claude से जोड़कर AI से भी edit करवा पाओगे।",
+ "steps": [
+  {
+   "title": "सही जगह से download करो",
+   "text": "ऊपर वाला button दबाओ और official page के Download हिस्से में website या GitHub Releases वाला link खोलो। अपने system की file लो: Windows, Mac, Linux या Android।"
+  },
+  {
+   "title": "Install करो",
+   "text": "Setup file चलाओ। App अभी beta में है और Windows build signed नहीं है, इसलिए Windows रोके तो पहले पक्का करो कि file official page से ही ली है, फिर More info और Run anyway चुनो।"
+  },
+  {
+   "title": "AI models एक बार download करो",
+   "text": "App की Settings में जाकर captions और background हटाने वाले models download कर लो। उसके बाद ये बिना internet के भी चलते हैं, और तुम्हारा video कहीं upload नहीं होता।"
+  },
+  {
+   "title": "नया project बनाओ",
+   "text": "Reel के लिए 9:16 size रखो, अपनी clip app में डालो और timeline पर रख दो। जो हिस्सा नहीं चाहिए उसे split करके हटा दो।"
+  },
+  {
+   "title": "Captions और background",
+   "text": "Auto-captions चलाओ, फिर एक बार पढ़कर spelling ठीक करो। Background हटाना हो तो clip चुनकर background removal लगाओ।"
+  },
+  {
+   "title": "Export करो",
+   "text": "Reel के लिए 1080p काफ़ी है। Clip 4K में बनी हो तो 4K चुनो। Video बिना watermark के निकलेगा।"
+  },
+  {
+   "title": "Claude से जोड़ो (Claude Desktop, Windows)",
+   "text": "Claude Desktop में Settings, फिर Developer, फिर Edit Config खोलो। नीचे दिया हुआ config copy करके डालो, save करो और Claude Desktop दोबारा खोलो। Path अपने computer के हिसाब से जाँच लो।"
+  },
+  {
+   "title": "AI से edit करवाओ",
+   "text": "Claude में लिखो कि कौन सी file edit करनी है और क्या-क्या करना है। Claude अपना अलग project बनाकर edit करता है, इसलिए वो project app में खुला मत रखो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Claude Desktop का config (Windows)",
+   "text": "{\n  \"mcpServers\": {\n    \"concat\": {\n      \"command\": \"C:\\\\Program Files\\\\Concat\\\\concat.exe\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}"
+  },
+  {
+   "use": "Mac पर Claude Code से जोड़ने की command",
+   "text": "claude mcp add concat -- /Applications/Concat.app/Contents/MacOS/concat --mcp"
+  },
+  {
+   "use": "Clip से reel बनवाना",
+   "text": "Concat में नया 9:16 project बनाओ। ये file import करो: [file का पूरा path]। शुरू का [3] second हटा दो, बीच की लंबी चुप्पी काट दो और video को [30] second में ले आओ। Export करने से पहले मुझे एक frame दिखाओ।"
+  },
+  {
+   "use": "Title और captions लगवाना",
+   "text": "इस project में ऊपर बड़ा title लगाओ: \"[title]\", पहले 3 second के लिए। नीचे captions लगाओ: [text या समय के साथ lines]। Text चेहरे के ऊपर ना आए। फिर project save करो और 1080p में export करो।"
+  }
+ ],
+ "tips": [
+  "Edit शुरू करने से पहले अपनी original clip की एक copy अलग रख लो।",
+  "Computer धीमा हो तो पहले छोटी clip से शुरू करो।",
+  "AI से edit करवाने के बाद video पूरा देखकर ही post करो।"
+ ]
+}
