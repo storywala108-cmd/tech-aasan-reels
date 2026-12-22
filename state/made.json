@@ -89,5 +89,15 @@
   "kind": "tool",
   "style": 3,
   "area": "work"
+ },
+ {
+  "key": "openmontageinc/openmontage",
+  "id": "20261222-141917",
+  "title": "Prompt से पूरा Video बनाओ: OpenMontage Tool",
+  "keyword": "DM",
+  "url": "https://github.com/OpenMontageInc/OpenMontage",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]

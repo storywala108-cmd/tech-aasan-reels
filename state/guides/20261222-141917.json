@@ -1,0 +1,56 @@
+{
+ "tool": "OpenMontage",
+ "title": "Prompt से पूरा Video बनाओ: OpenMontage Tool",
+ "url": "https://github.com/OpenMontageInc/OpenMontage",
+ "note": "Computer पर Python, FFmpeg, Node.js और एक AI coding assistant चाहिए",
+ "intro": "इस guide के end तक तुम्हारे पास अपने laptop पर OpenMontage setup होगा और तुम सिर्फ एक prompt से अपना पहला complete video बना पाओगे। बिना किसी paid setup के, इसके zero API keys video production pipelines से script, narration, subtitles और final render सब ready मिलेगा।",
+ "steps": [
+  {
+   "title": "Prerequisites check करो",
+   "text": "सबसे पहले अपने laptop पर Python 3.10+, FFmpeg और Node.js install करो। साथ ही एक AI coding assistant जैसे Claude Code, Cursor, Copilot, Windsurf या Codex ready रखो।"
+  },
+  {
+   "title": "OpenMontage clone और setup करो",
+   "text": "Terminal में OpenMontage का repository clone करके `cd OpenMontage` करो और फिर `make setup` run करो। अगर तुम्हारे पास `make` नहीं है, तो README में दिए गए manual commands से environment और dependencies install कर सकते हो।"
+  },
+  {
+   "title": "AI coding assistant में open करो",
+   "text": "अब इस OpenMontage folder को अपने AI coding assistant (जैसे Claude Code) में open करो। यहीं से तुम plain language में अपना video बनाने का command दोगे।"
+  },
+  {
+   "title": "Reference video या prompt दो",
+   "text": "तुम कोई YouTube video, Short, Reel, TikTok या local clip paste करके वैसा ही video बनाने को बोल सकते हो, या सीधा एक नया prompt दे सकते हो। Agent खुद research, script, voiceover और editing plan तैयार कर देगा।"
+  },
+  {
+   "title": "Backlot पर approve करो",
+   "text": "जब production शुरू होगा, तो Backlot Living Storyboard अपने आप open हो जाएगा जहाँ तुम हर stage और scene को live देख सकते हो। Final render से पहले तुम chat में reply करके visuals को approve कर सकते हो।"
+  },
+  {
+   "title": "Final video render पाओ",
+   "text": "Approval के बाद system खुद self-review करता है और FFmpeg, Remotion या HyperFrames की मदद से final video render कर देता है। Run पूरा होने पर तुम `▶ REPLAY RUN` से पूरा process replay भी कर सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Reference Reel या Short से नया video बनाने के लिए",
+   "text": "Here's a [YouTube Short / Reel] I love: [paste link or describe clip]. Make me something like this, but about [your topic] for [target audience]."
+  },
+  {
+   "use": "Zero API keys video production pipelines से animated explainer बनाने के लिए",
+   "text": "Make a [45]-second animated explainer about [your topic], with narration and captions."
+  },
+  {
+   "use": "Real footage documentary montage बनाने के लिए",
+   "text": "Make a [60]-second documentary montage about [your theme]. Use real footage only, no narration, [elegiac] tone, with music."
+  },
+  {
+   "use": "Data-driven explainer video बनाने के लिए",
+   "text": "Make a data-driven explainer about [your data topic] around the world."
+  }
+ ],
+ "tips": [
+  "Blank prompt से शुरू करने के बदले कोई reference Reel या YouTube Short paste करो, इससे agent pacing और hook समझकर बहुत fast plan बनाता है।",
+  "अगर तुम्हें real-footage video चाहिए, तो prompt में 'documentary montage' और 'use real footage only' ज़रूर लिखो।",
+  "तुरंत test करने के लिए तुम `make demo` run करके zero-key demo videos render करके देख सकते हो।"
+ ]
+}
