@@ -32,6 +32,8 @@ def get(url, as_json=False, timeout=40, limit=1_500_000):
 
 def page_text(url):
     t = get(url)
+    part = max(re.findall(r"(?is)<(?:article|main)\b.*?</(?:article|main)>", t), key=len, default="")      # menus and footers only eat the space for facts
+    if len(re.sub(r"<[^>]+>", "", part)) > 1500: t = part
     t = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", t)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
 
