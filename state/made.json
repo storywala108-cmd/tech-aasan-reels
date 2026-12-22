@@ -60,5 +60,23 @@
   "url": "https://github.com/heygen-com/hyperframes",
   "kind": "tool",
   "style": 3
+ },
+ {
+  "key": "jub0t/concat",
+  "id": "20261222-101003",
+  "title": "CapCut जैसा Free App, बिना Watermark",
+  "keyword": "DM",
+  "url": "https://github.com/jub0t/Concat",
+  "kind": "tool",
+  "style": 3
+ },
+ {
+  "key": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+  "id": "20261222-101004",
+  "title": "Meta का नया AI: बस लिखो, Video तैयार",
+  "keyword": "DM",
+  "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+  "kind": "news",
+  "style": 3
  }
 ]

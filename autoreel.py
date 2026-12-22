@@ -623,11 +623,16 @@ def stock_put(rid, d):
     stock_list(); gh("release", "upload", "stock", *fs, "--clobber"); log(f"stocked {rid}")
 
 
+def ready():
+    """stock that may really be posted: reels held back by hand do not count"""
+    return [i for i in stock_list() if i not in jl("hold.json", [])]
+
+
 def cmd_stock():
-    target, tries = int(E("STOCK_TARGET", "3")), 4; have = stock_list(); made = 0
+    target, tries = int(E("STOCK_TARGET", "3")), 4; have = ready(); made = 0
     while len(have) < target and made < int(E("MAKE_PER_RUN", "1")) and tries:
         tries -= 1
-        try: make_one(); made += 1; have = stock_list()
+        try: make_one(); made += 1; have = ready()
         except Exception as e:
             log(f"MAKE FAILED: {e}"); log(traceback.format_exc()[-1200:])
             if "Gemini did not answer" in str(e): log("the free AI quota is used up - the next run tries again"); break
