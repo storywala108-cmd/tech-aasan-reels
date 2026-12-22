@@ -57,6 +57,7 @@ def own_topics():
 # owner 2026-12-22: content creation first (reels, videos, Claude kits), then free coding / app building
 SEARCHES = [("topic:ai-video", 500), ("topic:video-generation", 500), ("topic:text-to-video", 500), ("topic:video-editing", 500), ("topic:claude-skills", 500), ("claude skill video", 300), ("youtube automation ai", 500),
             ("topic:image-generation", 1500), ("topic:text-to-speech", 1500), ("topic:subtitles", 500), ("topic:vibe-coding", 1000), ("ai website builder", 1000), ("topic:ai-tools", 1500), ("topic:ai", 3000)]
+WORK = [("ai resume", 300), ("ai job search", 300), ("topic:resume", 1000), ("ai office documents", 500), ("ai excel", 500), ("ai presentation", 500), ("topic:note-taking", 2000), ("ai meeting notes", 500), ("topic:pdf", 3000), ("ai study", 500), ("topic:productivity", 5000)]   # owner 2026-12-22: also important everyday jobs
 FEEDS = ("https://openai.com/news/rss.xml", "https://blog.google/technology/ai/rss/", "https://about.fb.com/news/feed/")   # makers' own news, never rumours
 
 
@@ -80,10 +81,10 @@ def news_candidates(used, days=10):
     return out
 
 
-def github_candidates(used):
+def github_candidates(used, searches=None):
     since = (now() - datetime.timedelta(days=45)).strftime("%Y-%m-%d"); born = (now() - datetime.timedelta(days=420)).strftime("%Y-%m-%d")
     out = {}
-    for q, stars in SEARCHES:
+    for q, stars in searches or SEARCHES:
         try:
             r = get("https://api.github.com/search/repositories?sort=stars&order=desc&per_page=30&q=" +
                     urllib.parse.quote(f"{q} stars:>{stars} pushed:>{since} created:>{born} archived:false"), True)
@@ -144,6 +145,8 @@ def choose(used):
             "2) building an app, website or automation free with AI, without being a programmer; 3) other everyday jobs that were hard and AI now does free. "
             "Skip libraries, frameworks, datasets, research, company news and anything only a professional programmer could use.\n"
             + (f"The last reels were about: {recent}. Pick things that do a DIFFERENT job than these.\n" if recent else ""))
+    tools = [x for x in jl("made.json", []) if x.get("kind") != "news"]; work = len(tools) >= 2 and not any(x.get("area") == "work" for x in tools[-2:])
+    if work: want += "THIS TIME pick from point 3: an important everyday job many people have (finding a job, CV and interview, office documents, Excel, presentations, notes, PDFs, study, turning long videos into Shorts).\n"
     if (jl("made.json", []) or [{}])[-1].get("kind") != "news":          # a fresh launch at most every second reel
         news = news_candidates(used)
         if news:
@@ -152,13 +155,13 @@ def choose(used):
             by = {x["url"]: x for x in news}; hit = [by[u] for u in r.get("picks", []) if u in by]
             if hit: return {"url": hit[0]["url"], "title": hit[0]["title"], "day": hit[0]["day"], "key": hit[0]["url"].lower(), "kind": "news",
                             "note": f"FRESH LAUNCH of {hit[0]['day']}: say that it just came out (\"अभी launch हुआ\") and show ONE thing people can get done with it (its free part first, if it has one)."}
-    cands = github_candidates(used)
+    cands = github_candidates(used, WORK if work else SEARCHES)
     if not cands: raise RuntimeError("no fresh topic found")
     r = C.gemini_json(want + "From this list pick the 6 best.\n" + json.dumps([{k: c[k] for k in ("repo", "desc", "stars")} for c in cands[:110]], ensure_ascii=False) + '\nReturn JSON {"picks":["owner/name", ...]}', log, .5)
     ok = {c["repo"]: c for c in cands}
     picks = [ok[p] for p in r.get("picks", []) if p in ok]
     if not picks: raise RuntimeError("no suitable topic")
-    return {**picks[0], "note": "", "key": picks[0]["repo"].lower()}
+    return {**picks[0], "note": "", "area": "work" if work else "create", "key": picks[0]["repo"].lower()}
 
 
 # ---------------------------------------------------------------- script
@@ -595,7 +598,7 @@ def make_one(local=False, skip=frozenset()):
     meta = {"id": rid, "guide": link, "title": s["title"][:90], "tool": s["tool"], "keyword": "DM", "access": fw["kind"], "part": fw["what"], "dm": dm_text(s, topic["url"], fw["note"], link), "url": topic["url"], "look": look, "duration": round(dur, 1), "facts": s["facts"], "caption": caption(s, topic["url"], fw["note"], fw["kind"])}
     C.jsave(os.path.join(d, "meta.json"), meta); log(f"READY {rid} {dur:.1f}s {s['title']}")
     if not local:
-        stock_put(rid, d); js("made.json", (made + [{"key": topic["key"], "id": rid, "title": s["title"], "keyword": "DM", "url": topic["url"], "kind": topic.get("kind", "tool"), "style": 3}])[-600:])
+        stock_put(rid, d); js("made.json", (made + [{"key": topic["key"], "id": rid, "title": s["title"], "keyword": "DM", "url": topic["url"], "kind": topic.get("kind", "tool"), "area": topic.get("area", ""), "style": 3}])[-600:])
     return rid, d
 
 
@@ -644,6 +647,12 @@ def cmd_stock():
 POST_TIMES = "13:00,19:00"
 
 
+def post_order(have, made):
+    """a fresh launch does not wait; everything else goes in the order of made.json, so every finished reel gets its turn (owner 2026-12-22)"""
+    pos = {m["id"]: k for k, m in enumerate(made)}; hot = {m["id"] for m in made if m.get("kind") == "news"}
+    return sorted(have, key=lambda i: (i not in hot, pos.get(i, 10 ** 6), i))
+
+
 def cmd_publish():
     import publish
     force = E("FORCE_POST") == "1"
@@ -659,9 +668,7 @@ def cmd_publish():
     if E("DM_BOT", "off") != "on": have = [i for i in have if i not in new]       # but never before the DM bot is live
     have = [i for i in have if i not in jl("hold.json", [])]                      # reels kept back by hand
     if not have: raise SystemExit("nothing to post: stock is empty, or the DM bot is off")
-    hot = {m["id"] for m in jl("made.json", []) if m.get("kind") == "news"}       # a fresh launch does not wait in the queue
-    now_style = {m["id"] for m in jl("made.json", []) if m.get("style") == 3}      # owner 2026-12-22: old-style reels only fill a slot when no new one is ready
-    rid = sorted(have, key=lambda i: (i not in hot, i not in now_style, i not in new, i))[0]; d = os.path.join(OUT, "post"); os.makedirs(d, exist_ok=True)
+    rid = post_order(have, jl("made.json", []))[0]; d = os.path.join(OUT, "post"); os.makedirs(d, exist_ok=True)
     gh("release", "download", "stock", "-p", f"{rid}__*", "-D", d, "--clobber")
     reel, cover, mf = (os.path.join(d, f"{rid}__{p}") for p in PARTS); meta = C.jload(mf); preflight(reel)
     res = publish.post_everywhere(reel, cover, meta, log)

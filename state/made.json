@@ -14,13 +14,6 @@
   "url": "https://github.com/jamiepine/voicebox"
  },
  {
-  "key": "mutonby/openshorts",
-  "id": "20261220-075117",
-  "title": "Turn Long Videos Into Viral Shorts Free",
-  "keyword": "SHORTS",
-  "url": "https://github.com/mutonby/openshorts"
- },
- {
   "key": "ai-job-search-dev/ai-job-search",
   "id": "20261220-150552",
   "title": "Job Application Automation Tool",
@@ -35,20 +28,20 @@
   "url": "https://github.com/iOfficeAI/OfficeCLI"
  },
  {
-  "key": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-  "id": "20261222-100717",
-  "title": "Meta का नया Muse 2 अभी Launch हुआ!",
-  "keyword": "DM",
-  "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-  "kind": "news",
-  "style": 2
- },
- {
   "key": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
   "id": "20261222-101001",
   "title": "Claude Opus 5.6 आ गया: Images, Videos, 3D सब",
   "keyword": "DM",
   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "kind": "news",
+  "style": 3
+ },
+ {
+  "key": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+  "id": "20261222-101004",
+  "title": "Meta का नया AI: बस लिखो, Video तैयार",
+  "keyword": "DM",
+  "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "kind": "news",
   "style": 3
  },
@@ -71,12 +64,20 @@
   "style": 3
  },
  {
+  "key": "mutonby/openshorts",
+  "id": "20261220-075117",
+  "title": "Turn Long Videos Into Viral Shorts Free",
+  "keyword": "SHORTS",
+  "url": "https://github.com/mutonby/openshorts",
+  "area": "work"
+ },
+ {
   "key": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-  "id": "20261222-101004",
-  "title": "Meta का नया AI: बस लिखो, Video तैयार",
+  "id": "20261222-100717",
+  "title": "Meta का नया Muse 2 अभी Launch हुआ!",
   "keyword": "DM",
   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-  "kind": "news",
-  "style": 3
+  "kind": "tool",
+  "style": 2
  }
 ]

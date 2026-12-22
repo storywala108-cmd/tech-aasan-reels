@@ -93,7 +93,7 @@ clock[0] = clock[0].replace(day=21, hour=14); R.cmd_publish(); assert len(calls)
 R.stock_list = lambda: ["a", "b", "c", "d"]; store["made.json"] = [{"id": "d", "keyword": "DM"}]; os.environ.pop("DM_BOT", None)
 clock[0] = clock[0].replace(day=22, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == "c"
 store["posted.json"].pop(); os.environ["DM_BOT"] = "on"; R.cmd_publish(); assert store["posted.json"][-1]["id"] == "d"
-# old-style stock is only a filler: the new style (and a fresh launch first of all) goes out before it
+# a fresh launch goes first, then every finished reel in the order of made.json, old style too (owner 2026-12-22)
 store["posted.json"] = []; store["made.json"] = [{"id": "a", "keyword": "DM"}, {"id": "c", "keyword": "DM", "style": 3}, {"id": "d", "keyword": "DM", "style": 3, "kind": "news"}]; R.stock_list = lambda: ["a", "c", "d"]
-for day, want in ((23, "d"), (24, "c"), (25, "a")): clock[0] = clock[0].replace(day=day, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == want, want
+for day, want in ((23, "d"), (24, "a"), (25, "c")): clock[0] = clock[0].replace(day=day, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == want, want
 print("all rules hold")
