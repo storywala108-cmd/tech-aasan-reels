@@ -42,5 +42,23 @@
   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
   "kind": "news",
   "style": 2
+ },
+ {
+  "key": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "id": "20261222-101001",
+  "title": "Claude Opus 5.6 आ गया: Images, Videos, 3D सब",
+  "keyword": "DM",
+  "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "kind": "news",
+  "style": 3
+ },
+ {
+  "key": "heygen-com/hyperframes",
+  "id": "20261222-101002",
+  "title": "बिना Editing सीखे AI से Video बनाओ",
+  "keyword": "DM",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "kind": "tool",
+  "style": 3
  }
 ]
