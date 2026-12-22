@@ -59,6 +59,7 @@ assert R.guide_problems(GD, SRC) == [] and R.guide_problems({**GD, "steps": GD["
 assert "/g/1" in R.dm_text({**good(), "tool": "X"}, "https://github.com/a/b", "n", "https://w/g/1") and "https://github.com/a/b" in R.dm_text({**good(), "tool": "X"}, "https://github.com/a/b", "", "https://w/g/1")
 # owner 2026-12-22: not every reel the same: cartoon scenes mixed with motion graphics, another host/place/blend each time
 from engine import toon as T
+assert len(R.Q.HI_NUM) == 100 and R.Q.hindi_numbers("5.6 को 59, 1080 और 4K") == "पाँच पॉइंट छह को उनसठ, 1080 और चारK"
 P = [T.plan(good(), n) for n in range(8)]
 assert all(2 <= len(p["scenes"]) < len(good()["scenes"]) - 1 for p in P) and len({(p["girl"], p["fit"], tuple(p["scenes"].items())) for p in P}) >= 6
 assert all(good()["scenes"][i]["type"] in T.OK for p in P for i in p["scenes"])

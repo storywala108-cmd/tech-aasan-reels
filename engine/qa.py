@@ -6,6 +6,18 @@ from . import common as C, audio as A
 
 DECORATIVE = re.compile(r"#s\d+z\d|#ins0")   # floating "z Z" letters overlap on purpose
 
+HI_NUM = ("शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस "
+          "तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ "
+          "साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी "
+          "नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे").split()
+
+
+def hindi_numbers(text):
+    """45 -> पैंतालीस, 5.6 -> पाँच पॉइंट छह (numbers up to 99; longer ones stay as they are)"""
+    f = lambda m: " पॉइंट ".join(HI_NUM[int(x)] for x in m.group(0).split("."))
+    return re.sub(r"(?<![\d.,])\d{1,2}(?:\.\d{1,2})?(?!\d|,\d|\.\d)", f, text)
+
+
 def _pcm(path, sr=48000, ss=None):
     cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(ss)] if ss is not None else []) + ["-i", path, "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.int16).astype(np.float32) / 32768
@@ -77,6 +89,7 @@ def report(video, voice=None, lines=None, lang="hi", hf_dir=None, out_prefix=Non
         from rapidfuzz import fuzz
         ww, _ = C.transcribe_words(video, C.LANGS[lang][2])
         said = " ".join(w[2] for w in ww)
+        if lang == "hi": said = hindi_numbers(said)      # Whisper writes "45", the script says "पैंतालीस"
         sc = [round(max(fuzz.partial_ratio(l.replace("...", " "), said),
                         fuzz.partial_ratio(_lat(l), _lat(said)))) for l in lines]
         lim = 60 if lang in ("hi", "en", "mr", "bho", "mwr") else 50   # Whisper spells Dravidian/eastern scripts loosely
