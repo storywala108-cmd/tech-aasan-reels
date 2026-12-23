@@ -119,5 +119,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "hugohe3/ppt-master",
+  "id": "20261223-200806",
+  "title": "Document से AI PPT Decks बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/hugohe3/ppt-master",
+  "kind": "tool",
+  "area": "work",
+  "style": 3
  }
 ]

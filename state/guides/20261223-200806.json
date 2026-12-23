@@ -1,0 +1,48 @@
+{
+ "tool": "ppt-master",
+ "title": "Document से AI PPT Decks बनाओ!",
+ "url": "https://github.com/hugohe3/ppt-master",
+ "note": "Python 3.10-3.14 down setup करें, favorite agent app use करें और अपना AI model API key connect करें",
+ "intro": "इस guide को follow करके तुम अपने documents से automatic, completely editable PowerPoint presentations तैयार कर पाओगे।\nतुम्हें बस Python install करके एक AI agent tool में अपना document drop करना होगा।",
+ "steps": [
+  {
+   "title": "Python Install करो",
+   "text": "सबसे पहले अपनी मशीन पर Python 3.10–3.14 install करो। Windows users install करते वक्त \"Add to PATH\" checkbox को ज़रूर select करें।"
+  },
+  {
+   "title": "Agent Tool चुनो",
+   "text": "कोई भी agent-capable AI tool जैसे कि Claude Code, Cursor, या VS Code extension open करो। यह tool एक AI chat window की तरह काम करेगा जो files को read और write कर सकता है।"
+  },
+  {
+   "title": "ppt-master Setup करो",
+   "text": "GitHub से project download करो या `git clone` command का उपयोग करो। इसके बाद `pip install -r requirements.txt` run करके सारी dependencies install कर लो।"
+  },
+  {
+   "title": "Agent Open करो",
+   "text": "अपने Agent tool के chat panel को open करो। यह tool local machine पर चलता है इसलिए तुम्हारा data बिलकुल safe रहेगा।"
+  },
+  {
+   "title": "Document Drop करो",
+   "text": "अपना PDF या DOCX document chat में drop कर दो। AI automatic content analyze करके native shapes और editable charts वाली presentation बना देगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Document से Direct Editable Deck बनाने के लिए",
+   "text": "Make a deck from this [path/to/document.pdf]"
+  },
+  {
+   "use": "किसी Topic पर Presentation जनरेट करने के लिए",
+   "text": "Generate a native PowerPoint deck about [your topic here]"
+  },
+  {
+   "use": "Outline पहले Confirm करने के लिए",
+   "text": "Create a deck based on [document.pdf] but confirm the outline and design constraints with me upfront before generating the full file."
+  }
+ ],
+ "tips": [
+  "Generating native editable PowerPoint decks from documents locally पूरी तरह free है।",
+  "इसमें native shapes और data charts मिलते हैं जिन्हें तुम PowerPoint में direct edit कर सकते हो।",
+  "अगर presentation का style पसंद न आए, तो तुम visual style match करने के लिए reference .pptx file भी दे सकते हो।"
+ ]
+}
