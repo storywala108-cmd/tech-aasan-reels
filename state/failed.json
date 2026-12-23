@@ -1,5 +1,8 @@
 {
  "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/": "script failed the fact/language check",
  "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/": "could not find out whether it is free",
- "https://openai.com/index/introducing-gpt-live-1-2": "script failed the fact/language check"
+ "https://openai.com/index/introducing-gpt-live-1-2": "script failed the fact/language check",
+ "doorlessai/stickman-video-director": "script failed the fact/language check",
+ "nexu-io/open-design": "script failed the fact/language check",
+ "hbai-ltd/toonflow-app": "Command '['/usr/bin/google-chrome', '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=940,530', '--virtual-time-budget=12000', '--screenshot=/home"
 }

@@ -1,0 +1,57 @@
+{
+ "tool": "OpenMotion",
+ "title": "AI से Motion Graphics वीडियो बनाओ, वो भी Free!",
+ "url": "https://github.com/nexu-io/openmotion",
+ "note": "Git, npm और Node.js वाला computer चाहिए; अपनी media files use करें या अपनी API keys जोड़ें.",
+ "intro": "इस guide के end में तुम OpenMotion Studio और local video creation pipeline की मदद से किसी भी reference video को अपने brand kit के साथ recreate कर पाओगे। फिर उसे Studio में edit करके सीधा MP4 export कर सकोगे।",
+ "steps": [
+  {
+   "title": "Desktop App या Local Setup करो",
+   "text": "तुम GitHub Releases (desktop-v*) से macOS या Windows के लिए OpenDesign installer download कर सकते हो। अगर locally run करना है, तो Git, npm और Node.js 26.11.1 के साथ repo clone करके npm ci, npm run build:studio और npm start चलाओ।"
+  },
+  {
+   "title": "अपना Agent Connect करो",
+   "text": "अपने local agent (जैसे Claude Code, Codex, या WorkBuddy) में main Skill install करने के लिए npx skills add nexu-io/openmotion --skill openmotion चलाओ। इसके बाद agent को Cloud MCP connect करने का instruction दो और OAuth authorization पूरा करो।"
+  },
+  {
+   "title": "Template Library या Reference चुनो",
+   "text": "Startup पर मिले studioUrl या previewUrl को खोलो और Template library में जाओ। यहाँ से तुम 300+ Motion.md guides और reference videos browse कर सकते हो और किसी card पर Recreate template चुन सकते हो।"
+  },
+  {
+   "title": "Brand Kit और Motion.md सेट करो",
+   "text": "Motion.md के Brand Kit section में अपना logo, fonts, screenshots, camera footage, script और music add करो। Reference video की shot order, timing और transitions इसी Markdown format में रहती हैं।"
+  },
+  {
+   "title": "Shots Rebuild करो और Studio में Edit करो",
+   "text": "तुम्हारा agent HTML, CSS और JavaScript से scenes rebuild करके उन्हें OpenMotion Studio की editable timeline पर arrange करेगा। Studio में तुम clips arrange कर सकते हो, captions और motion बदल सकते हो, और original के साथ cuts compare कर सकते हो।"
+  },
+  {
+   "title": "MP4 Export करो",
+   "text": "जब preview सही लगे, तो Studio से अपना video सीधा MP4 format में render और export कर लो। तुम अपना HTML source और media भी आगे की revisions के लिए safe रख सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Agent में OpenMotion Cloud MCP connect करने के लिए",
+   "text": "Read https://github.com/nexu-io/openmotion/blob/main/docs/install.md and follow the instructions to connect OpenMotion in the current agent."
+  },
+  {
+   "use": "Skill से video creation शुरू करने के लिए",
+   "text": "Use OpenMotion to connect Cloud MCP, then help me make a video about [mera topic/product]."
+  },
+  {
+   "use": "Reference video को अपने brand kit से recreate करने के लिए",
+   "text": "Is reference video [reference link ya template name] ko recreate karo. Ismein mera brand kit [brand name, logo, colors] aur copy [meri script] use karo, aur shots ko editable timeline par arrange karo."
+  },
+  {
+   "use": "Studio में existing video revise करने के लिए",
+   "text": "Keep the reveal we approved. Replace the middle scene with [meri screen recording ya clip], tighten the opening using [timecodes], and hold our final CTA for [kitne seconds] more seconds."
+  }
+ ],
+ "tips": [
+  "अपनी खुद की footage, images और audio use करके तुम बिना किसी media-generation API के भी local video creation pipeline में काम कर सकते हो।",
+  "OpenMotion Studio और local video creation pipeline में कोई software subscription या per-render fee नहीं है।",
+  "अगर तुम्हारे पास कोई HyperFrames project ZIP है, तो तुम All projects → Import projects में जाकर उसे import कर सकते हो और Studio में edit जारी रख सकते हो।",
+  "Provider credentials तुम्हारे workspace में video project से अलग रखी जाती हैं, और agent की revisions को तुम Studio में preview करके control कर सकते हो।"
+ ]
+}

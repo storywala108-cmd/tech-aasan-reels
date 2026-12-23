@@ -109,5 +109,15 @@
   "kind": "news",
   "area": "",
   "style": 3
+ },
+ {
+  "key": "nexu-io/openmotion",
+  "id": "20261223-142544",
+  "title": "AI से Motion Graphics वीडियो बनाओ, वो भी Free!",
+  "keyword": "DM",
+  "url": "https://github.com/nexu-io/openmotion",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]
