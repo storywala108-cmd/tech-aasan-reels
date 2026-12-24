@@ -129,5 +129,15 @@
   "kind": "tool",
   "area": "work",
   "style": 3
+ },
+ {
+  "key": "https://openai.com/index/animating-worlds",
+  "id": "20261224-141022",
+  "title": "OpenAI का GPT-Ada: Code से 3D Animation!",
+  "keyword": "DM",
+  "url": "https://openai.com/index/animating-worlds",
+  "kind": "news",
+  "area": "",
+  "style": 3
  }
 ]

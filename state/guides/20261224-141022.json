@@ -1,0 +1,57 @@
+{
+ "tool": "GPT-Ada",
+ "title": "OpenAI का GPT-Ada: Code से 3D Animation!",
+ "url": "https://openai.com/index/animating-worlds",
+ "note": "अभी launch हुआ: AI से पूरी तरह editable animations बना सकते हैं। अभी access सिर्फ selected orgs के लिए है",
+ "intro": "इस guide को पढ़कर तुम OpenAI Voyager program के माध्यम से GPT-Ada model का उपयोग करके 3D animations और physics simulations बनाना सीख जाओगे। तुम simple prompts और code की मदद से fully editable characters, environments, lighting और sound match करना जान जाओगे।",
+ "steps": [
+  {
+   "title": "OpenAI Voyager access प्राप्त करें",
+   "text": "GPT-Ada का access पाने के लिए OpenAI Voyager program का हिस्सा बनना होगा। इसके लिए official website पर \"Get in touch\" link के ज़रिए apply करें।"
+  },
+  {
+   "title": "Prompts लिखकर 3D Scene बनाएँ",
+   "text": "Model को simple text prompts दें। यह model code generate करके professional 3D tools के ज़रिए characters, environments, और camera movements तैयार कर देता है।"
+  },
+  {
+   "title": "Scene Control और Editing करें",
+   "text": "तुम scene की lighting, camera angles, weather, और character appearance को अलग-अलग edit कर सकते हो। चाहो तो conversation के ज़रिए refine करो या खुद hand-edit करो।"
+  },
+  {
+   "title": "Physics Simulation समझें",
+   "text": "GPT-Ada realistic physics calculate करता है। यह 9 million grid cells पर underwater currents और 0.14 mm resolution पर surface tension व gravity simulate कर सकता है।"
+  },
+  {
+   "title": "Action के साथ Sound Match करें",
+   "text": "Model scene के action, timing और physics के हिसाब से sound effects match करता है। Audio timeline का उपयोग करके individual sound details को fine-tune करें।"
+  },
+  {
+   "title": "3D World को Game में बदलें",
+   "text": "Game development के लिए GPT-Ada का उपयोग करके अपने animated 3D world को direct एक playable game में adapt किया जा सकता है।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Environment और Lighting set करने के लिए",
+   "text": "Light the [valley] at [sunset] and fill the scene with [trees]."
+  },
+  {
+   "use": "Character customization और Details के लिए",
+   "text": "Give the [dinosaur] [three horns], add [snow and a feathered crest], and paint the markings [blue]."
+  },
+  {
+   "use": "Camera movement और Lens controls के लिए",
+   "text": "Start with a [drop of dew] and [pull back to reveal a city in the clouds]."
+  },
+  {
+   "use": "Object Physics simulate करने के लिए",
+   "text": "Carry a [red scarf] from a [market stall] to a [mountain goat's horns]."
+  }
+ ],
+ "tips": [
+  "अगर Mesh structure देखना हो, तो UI में keyboard की arrow keys का उपयोग करके film choose करें और Enter press करें।",
+  "Scene elements (lighting, materials, code) independently editable होते हैं, इसलिए पूरा production दोबारा बनाए बिना बदलाव किए जा सकते हैं।",
+  "Sound panel में \"Solo\" बटन दबाकर किसी specific audio track को isolated रूप से follow कर सकते हो।",
+  "ध्यान रहे कि GPT-Ada एक paid plan और limited preview (OpenAI Voyager) के तहत ही available है।"
+ ]
+}
