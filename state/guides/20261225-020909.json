@@ -1,0 +1,57 @@
+{
+ "tool": "explainer-video",
+ "title": "Free में 100+ Viral YouTube 3D Styles बनाओ!",
+ "url": "https://github.com/doorlessai/explainer-video",
+ "note": "Claude Code, Cursor या terminal का उपयोग करें। यह MIT license के साथ open source और free है।",
+ "intro": "इस guide के अंत में तुम्हारे computer पर explainer-video का पूरा setup तैयार होगा और तुम अपना पहला crisp 1080p MP4 video (voice, captions और sound के साथ) local render कर पाओगे। यह 132 Three.js, WebGL और Canvas code templates का use करता है, जहाँ explainer-video templates बिल्कुल free हैं और बिना AI video API cost के Vox, Kurzgesagt, Fern और 3Blue1Brown जैसे viral styles में video बनाते हैं।",
+ "steps": [
+  {
+   "title": "Coding agent चुनो",
+   "text": "Explainer Video locally Claude Code, OpenAI Codex, Google Antigravity या Cursor के साथ काम करता है। इसके लिए किसी paid image या video API key की ज़रूरत नहीं है।"
+  },
+  {
+   "title": "One-line CLI से install करो",
+   "text": "अपने terminal में यह command run करके skills.sh के ज़रिए skill add करो: npx skills add doorlessai/explainer-video"
+  },
+  {
+   "title": "या Agent को prompt भेजकर install करो",
+   "text": "अगर तुम manual command नहीं चलाना चाहते, तो अपने coding agent (जैसे Claude Code या Cursor) को यह prompt भेजो: Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md."
+  },
+  {
+   "title": "Manual setup का विकल्प (optional)",
+   "text": "अगर full engine manually clone करना है, तो terminal में यह commands एक-एक करके चलाओ: git clone https://github.com/doorlessai/explainer-video.git और फिर cd explainer-video और फिर npm install चलाओ। इसके बाद अपने tool के हिसाब से link करो: Google Antigravity के लिए agy plugin install . और Claude Code के लिए ln -s \"$PWD/skills/explainer-video\" ~/.claude/skills/explainer-video और OpenAI Codex या Cursor के लिए ln -s \"$PWD/skills/explainer-video\" ~/.codex/skills/explainer-video"
+  },
+  {
+   "title": "अपना video prompt लिखो",
+   "text": "अब अपने agent में explainer-video को call करके बताओ कि तुम्हें कैसा video चाहिए—duration, aspect ratio (16:9 या 9:16), style का नाम, narration, captions और 1080p MP4 output।"
+  },
+  {
+   "title": "1080p MP4 render करो",
+   "text": "तुम्हारा agent चुने हुए template के Three.js, WebGL या Canvas code से crisp text, charts और 3D visuals के साथ final 1080p MP4 (voice, captions और sound के साथ) तैयार कर देगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "YouTube 3D & Animation Explainer video बनाने के लिए",
+   "text": "Using explainer-video, create a [25]-second [16:9] film in the [wealth-scale-skyscraper] style comparing [Topic A vs Topic B], with narration, captions, Foley, and -14 LUFS 1080p MP4 output."
+  },
+  {
+   "use": "Developer Product या Open-Source 3D Launch video के लिए",
+   "text": "Using explainer-video, read the core highlights of my project [project name / path] and direct a [20]-second [16:9] 3D product launch film in the [saas-spatial-tour or macbook-3d-showcase] style, export 1080p MP4."
+  },
+  {
+   "use": "Coding agent से पूरा tool install करवाने के लिए",
+   "text": "Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md."
+  },
+  {
+   "use": "Shorts/Reels (9:16) के लिए explainer video बनाने के लिए",
+   "text": "Using explainer-video, create a [30]-second [9:16] film in the [style name] style explaining [your topic], with crisp captions, voiceover, sound, and 1080p MP4 output."
+  }
+ ],
+ "tips": [
+  "हर explainer-video template natively 16:9 (YouTube) और 9:16 (Shorts/Reels) दोनों में auto reframe होता है, तो बस prompt में ratio बदलना काफ़ी है।",
+  "ये explainer-video templates pure Three.js और Canvas code में बने हैं, इसलिए AI video models की तरह text या numbers garbled नहीं होते—बिल्कुल crisp आते हैं।",
+  "README में 8 collections के अंदर 132 styles हैं (जैसे @Vox, @kurzgesagt, @3blue1brown, @fern-tv, @BranchEducation से inspired), तो अपने topic के हिसाब से सही style नाम prompt में लिखो।",
+  "सारा rendering locally होता है और इसमें auto overlap QA भी मिलता है, जिससे video साफ-सुथरा निकलता है।"
+ ]
+}

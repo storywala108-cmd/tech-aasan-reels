@@ -139,5 +139,15 @@
   "kind": "news",
   "area": "",
   "style": 3
+ },
+ {
+  "key": "doorlessai/explainer-video",
+  "id": "20261225-020909",
+  "title": "Free में 100+ Viral YouTube 3D Styles बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/doorlessai/explainer-video",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]
