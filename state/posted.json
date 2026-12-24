@@ -115,5 +115,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhUrHeQhQ0i/",
   "fb_story": "1241512031641180",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4059059233251830952"
+ },
+ {
+  "id": "20261224-141022",
+  "day": "2026-12-24",
+  "at": "2026-12-24T19:04:29.111199+05:30",
+  "title": "OpenAI का GPT-Ada: Code से 3D Animation!",
+  "keyword": "DM",
+  "url": "https://openai.com/index/animating-worlds",
+  "tool": "GPT-Ada",
+  "dm": "GPT-Ada की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261224-141022\n\nOfficial link: https://openai.com/index/animating-worlds\n\nℹ️ अभी launch हुआ: AI से पूरी तरह editable animations बना सकते हैं। अभी access सिर्फ selected orgs के लिए है",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261224-141022",
+  "fb_reel": "https://www.facebook.com/reel/1368339268712773/",
+  "ig_reel": "https://www.instagram.com/reel/DhVUVcIxHbS/",
+  "fb_story": "1176075941829291",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4059240641488869998"
  }
 ]
