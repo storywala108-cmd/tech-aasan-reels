@@ -97,3 +97,12 @@ store["posted.json"].pop(); os.environ["DM_BOT"] = "on"; R.cmd_publish(); assert
 store["posted.json"] = []; store["made.json"] = [{"id": "a", "keyword": "DM"}, {"id": "c", "keyword": "DM", "style": 3}, {"id": "d", "keyword": "DM", "style": 3, "kind": "news"}]; R.stock_list = lambda: ["a", "c", "d"]
 for day, want in ((23, "d"), (24, "a"), (25, "c")): clock[0] = clock[0].replace(day=day, hour=14); R.cmd_publish(); assert store["posted.json"][-1]["id"] == want, want
 print("all rules hold")
+
+# hashtags: topic tags first, 5 on Instagram, no "free" on paid tools, and a dead YouTube API never stops a post (owner 2026-12-24)
+import re, hashtags as H, youtube as Y
+def dead(*a, **k): raise RuntimeError("quota")
+M = {"id": "x", "title": "AI से Job ढूँढो, CV बनवाओ", "tool": "AI Job Search", "access": "paid", "url": "https://e.x", "caption": "hook\n\nbody\n\n#Old #Tags"}
+m = H.apply(M, dead, lambda *_: None); assert re.findall(r"#\w+", m["caption"]) == ["#" + t for t in m["tags"][:5]] and "#Old" not in m["caption_fb"] and m["caption"].startswith("hook\n\nbody")
+assert "jobsearch" in m["tags"] and not any("free" in t.lower() for t in m["tags"]); t, d = Y.short_text(m); assert "#Shorts" in t and len(t) <= 100 and "#jobsearch" in d
+assert len(Y.short_text({**M, "title": "क" * 120})[0]) <= 100
+print("hashtags hold")

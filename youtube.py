@@ -78,6 +78,9 @@ def channel():
 # ---------------- upload ----------------
 def upload(d, privacy=None):
     meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+    import hashtags
+    meta = hashtags.apply(meta, call, log)
+    if meta.get("tags"): meta["description"] = hashtags.in_caption(meta["description"], meta["tags"][:8] + ["HindiTutorial", "TechAasan"])
     return send(os.path.join(d, "video.mp4"), os.path.join(d, "thumb.png"), meta, meta["title"], meta["description"], privacy)
 
 
@@ -85,12 +88,13 @@ def short_text(meta):
     """Reel -> Short. The reel promises a DM; YouTube has none, so the description says where the link is instead."""
     tool, url = meta.get("tool", ""), meta.get("url", ""); guide = meta.get("guide", "")
     title = meta["title"].replace("#Shorts", "").strip()
-    title = (title[:88] + " #Shorts") if len(title) > 88 else title + " #Shorts"
+    import hashtags
+    tags = meta.get("tags") or hashtags.pick(meta, None, lambda *_: None); title = hashtags.in_title(title, tags)
     skip = ("DM", "follow", "Follow", "Official page", "🤖", "#", "🔗", "@techaasan")   # IG-only lines and repeats stay out
     cap = "\n".join(l for l in meta.get("caption", "").splitlines() if not any(s in l for s in skip)).strip()
     cap = "\n".join(x for i, x in enumerate(cap.split("\n")) if x.strip() or (i and cap.split("\n")[i - 1].strip()))
     desc = "\n".join([f"📘 पूरी guide (steps + prompts): {guide}" if guide else "", f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
-                      "", "🤖 Voice और script AI से बनी है।", "#Shorts #TechAasan #AITools #FreeAITools"]).strip()
+                      "", "🤖 Voice और script AI से बनी है।", " ".join("#" + t for t in tags[:3] + ["Shorts"] + tags[3:9] + ["viral", "TechAasan"])]).strip()
     return title, desc
 
 
@@ -108,7 +112,7 @@ def send(video, thumb, meta, title, description, privacy=None, short=False):
     privacy = privacy or env("YT_PRIVACY", "private")
     snippet = {"title": title[:100], "description": description[:4900], "categoryId": "28",   # Science & Technology
                "defaultLanguage": "hi", "defaultAudioLanguage": "hi",
-               "tags": [t for t in ["Tech Aasan", meta.get("tool", ""), "AI tools", "Hindi tutorial", "free AI tools"] if t][:10]}
+               "tags": [t for t in ["Tech Aasan", meta.get("tool", ""), "AI tools hindi", *(meta.get("tags") or [])] if t][:14]}
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,   # AI voice: honest label
               "embeddable": True, "license": "youtube"}
     size = os.path.getsize(video)

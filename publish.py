@@ -57,7 +57,7 @@ def fb_reel(file, cover, meta, log):
     if not up.get("success"):
         raise RuntimeError(f"FB upload: {up}")
     fin = http(f"{GRAPH}/{page}/video_reels", "POST", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-               "title": meta["title"][:100], "description": meta["caption"], "access_token": tok}, timeout=180)
+               "title": meta["title"][:100], "description": meta.get("caption_fb") or meta["caption"], "access_token": tok}, timeout=180)
     if not fin.get("success"):
         raise RuntimeError(f"FB publish answered {fin} (may be posted - not retried)")
     link = None

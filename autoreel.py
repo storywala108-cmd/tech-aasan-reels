@@ -671,11 +671,13 @@ def cmd_publish():
     rid = post_order(have, jl("made.json", []))[0]; d = os.path.join(OUT, "post"); os.makedirs(d, exist_ok=True)
     gh("release", "download", "stock", "-p", f"{rid}__*", "-D", d, "--clobber")
     reel, cover, mf = (os.path.join(d, f"{rid}__{p}") for p in PARTS); meta = C.jload(mf); preflight(reel)
+    import hashtags, youtube
+    meta = hashtags.apply(meta, youtube.call if youtube.env("YT_REFRESH_TOKEN") else None, log)      # what is trending for this topic today
     res = publish.post_everywhere(reel, cover, meta, log)
     js("posted.json", (posted + [{"id": rid, "day": today, "at": now().isoformat(), "title": meta["title"], "keyword": meta["keyword"], "url": meta["url"], "tool": meta.get("tool", ""), "dm": meta.get("dm", ""), "guide": meta.get("guide", ""), **res}])[-600:])
     if res.get("fb_reel") or res.get("ig_reel"):
         try:                                   # YouTube Short of the same reel: one try, never blocks IG/FB
-            import youtube; youtube.upload_short(reel, cover, meta)
+            youtube.upload_short(reel, cover, meta)
         except Exception as e: log(f"YouTube Short not uploaded: {str(e)[:160]}")
         for p in PARTS: gh("release", "delete-asset", "stock", f"{rid}__{p}", "-y", check=False)
     if not (res.get("fb_reel") and res.get("ig_reel")): raise SystemExit(f"partly failed: {res}")
