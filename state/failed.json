@@ -5,5 +5,9 @@
  "doorlessai/stickman-video-director": "script failed the fact/language check",
  "nexu-io/open-design": "script failed the fact/language check",
  "hbai-ltd/toonflow-app": "Command '['/usr/bin/google-chrome', '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=940,530', '--virtual-time-budget=12000', '--screenshot=/home",
- "panniantong/agent-reach": "no good guide: a reel without its guide is not made"
+ "panniantong/agent-reach": "no good guide: a reel without its guide is not made",
+ "vincentwei1021/video-shotcraft": "the reviewer rejected three versions: Scene 7: caption 'reel' (singular) does not match spoken word 'रील्स' (plural 'reels').",
+ "juneyaooo/rea-video": "script failed the fact/language check",
+ "alchaincyf/huashu-design": "could not find out whether it is free",
+ "arcreel/arcreel": "Command '['/usr/bin/google-chrome', '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=940,530', '--virtual-time-budget=12000', '--screenshot=/home"
 }
