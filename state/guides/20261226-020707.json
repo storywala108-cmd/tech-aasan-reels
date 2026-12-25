@@ -1,0 +1,52 @@
+{
+ "tool": "ffmpeg-skill",
+ "title": "AI से Video Edit करो Free में!",
+ "url": "https://github.com/kajisho5/ffmpeg-skill",
+ "note": "कंप्यूटर पर FFmpeg और कोई AI agent चाहिए; कोई account या API key नहीं लगता।",
+ "intro": "इस guide के end तक तुम्हारे पास local AI video editing with FFmpeg पूरी तरह setup होगा, वो भी बिना कुछ upload किए।\nतुम अपने AI agent को बस बोलकर pauses हटाने, video को vertical करने और captions के साथ पहली reel ready कर पाओगे।",
+ "steps": [
+  {
+   "title": "Terminal में Setup चलाओ",
+   "text": "सबसे पहले terminal में `npx ffmpeg-skill setup` चलाओ। ये skill को तुम्हारे AI agents (जैसे Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Muse Code) के लिए set कर देता है और अगर FFmpeg missing हो तो उसे भी ले आता है।"
+  },
+  {
+   "title": "Speech Model Install करो",
+   "text": "Video में captions डालने और 'ums' हटाने के लिए एक बार `npx ffmpeg-skill setup speech` (250 MB) चलाओ। इससे Whisper small तुम्हारी machine पर बिना Python के चल जाता है, और बाकी सब features इसके बिना भी काम करते हैं।"
+  },
+  {
+   "title": "AI Agent को अपना काम बोलो",
+   "text": "अब अपने AI agent को बताओ कि video में क्या बदलना है। तुम `ffmpeg-skill edit` से एक साथ कई बदलाव कर सकते हो, या `ffmpeg-skill make short` से किसी लंबे video को vertical short clip में बदल सकते हो।"
+  },
+  {
+   "title": "Checks और Before-After देखो",
+   "text": "हर file बनने के बाद tool उसे खुद check करता है कि length, frame rate, size और loudness सही है या नहीं। हर clip के साथ एक `.png` picture भी बनती है जिससे तुम एक नज़र में before और after देख सकते हो।"
+  },
+  {
+   "title": "Browser में Final Touch दो",
+   "text": "अगर तुम खुद editing करना चाहते हो, तो `ffmpeg-skill review talk.mp4` चलाओ। ये तुम्हारे browser में खुलता है जहाँ तुम किसी word को हटाकर video cut कर सकते हो, title डाल सकते हो, frame drag कर सकते हो और **Make it** से file save कर सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Pauses हटाकर vertical reel बनाना",
+   "text": "Mere [video_name.mp4] se pauses aur ums hata do, isko 9:16 vertical banao, auto captions add karo aur upar [Mera Title] likho."
+  },
+  {
+   "use": "Video का खास हिस्सा cut करके Reels के लिए ready करना",
+   "text": "[video_name.mp4] ko [0:15] se [0:25] tak cut karo, [--for reels] ke liye ready karo aur ispar [logo.png] lagao."
+  },
+  {
+   "use": "लंबे talk video से short clip निकालना",
+   "text": "[talk.mp4] ko [--max-seconds 8] ke andar ek short clip banao, sirf best sentences rakho aur captions add karo."
+  },
+  {
+   "use": "Video का color और sound ठीक करना",
+   "text": "[video_name.mp4] ki brightness aur contrast thoda badhao, background noise clean karo aur loudness -14 LUFS set karo."
+  }
+ ],
+ "tips": [
+  "तुम्हारी original source file कभी touch नहीं होती, और पहले से मौजूद file तभी replace होती है जब तुम `--overwrite` बोलो।",
+  "अगर तुम्हारे app में shell नहीं है, तो तुम `ffmpeg-skill` को MCP server की तरह भी setup कर सकते हो।",
+  "`make short --page` से पूरा editor और video की एक छोटी copy एक HTML file में बन जाती है, जिसे तुम किसी को भी भेज सकते हो।"
+ ]
+}

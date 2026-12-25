@@ -159,5 +159,15 @@
   "kind": "news",
   "area": "",
   "style": 3
+ },
+ {
+  "key": "kajisho5/ffmpeg-skill",
+  "id": "20261226-020707",
+  "title": "AI से Video Edit करो Free में!",
+  "keyword": "DM",
+  "url": "https://github.com/kajisho5/ffmpeg-skill",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]
