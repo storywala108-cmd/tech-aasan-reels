@@ -1,0 +1,48 @@
+{
+ "tool": "OpenAI Voyager (GPT-Ada)",
+ "title": "OpenAI का Voyager और GPT-Ada Launch!",
+ "url": "https://openai.com/index/voyager",
+ "note": "यह अभी launch हुआ है! इससे Mac और Windows के लिए CRITTERZ Island game download कर सकते हैं।",
+ "intro": "इस guide को पढ़ने के बाद तुम OpenAI Voyager और GPT-Ada का use करके 3D animation scenes और games बनाना सीख जाओगे।\nसाथ ही तुम जानोगे कि single prompt से complex 3D scenes और Unreal Engine games कैसे तैयार किए जाते हैं।",
+ "steps": [
+  {
+   "title": "OpenAI Voyager Program Access करें",
+   "text": "अगर आपकी organization OpenAI Voyager का हिस्सा बनना चाहती है, तो official page पर जाकर 'get in touch' (opens in a new window) link पर click करके संपर्क करें। इस program के ज़रिए companies और researchers को GPT-Ada जैसे AI capabilities का access मिलता है।"
+  },
+  {
+   "title": "GPT-Ada Model को Select करें",
+   "text": "Voyager program में उपलब्ध पहला model GPT-Ada है। 3D Animation and game development capability के लिए इस NEW model का चयन करें।"
+  },
+  {
+   "title": "Single Prompt से 3D Scene Generate करें",
+   "text": "Blender या 3D tool के लिए अपने विचार का written description लिखें। GPT-Ada सिर्फ एक single prompt से realistic, fully editable 3D world, physics simulation और audio tracks तैयार कर देता है।"
+  },
+  {
+   "title": "Unreal Engine Game Development करें",
+   "text": "Game development के लिए GPT-Ada का उपयोग करें। यह model characters, animations, environment और game mechanics खुद build कर देता है, जिससे Unreal Engine में prototyping तेज़ हो जाती है।"
+  },
+  {
+   "title": "CRITTERZ Island Playable Game Download करें",
+   "text": "GPT-Ada द्वारा तैयार किए गए CRITTERZ Island game को Mac (opens in a new window) या Windows (opens in a new window) के लिए उपलब्ध links से download कर सकते हैं।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "3D Animation Scene generate करने के लिए",
+   "text": "Create a fully editable 3D scene of [a rally car on a wet forest road] in Blender, including physics simulation for camera shake and custom audio tracks."
+  },
+  {
+   "use": "Unreal Engine Game Prototyping के लिए",
+   "text": "Generate all characters, animations, environment, and game mechanics for a playable game set in [CRITTERZ Island] inside Unreal Engine."
+  },
+  {
+   "use": "GPU Kernel Optimization के लिए",
+   "text": "Speed up the existing code for [Kimi K3.1-Pro] while preserving model quality on [NVIDIA GB300 NVL72]."
+  }
+ ],
+ "tips": [
+  "3D scenes पूरी तरह से editable होते हैं, इसलिए तुम background weather या lighting बिना पूरे scene को बिगाड़े बदल सकते हो।",
+  "GPT-Ada से बेहतर परिणाम पाने के लिए prompts पर iterate करें, हालाँकि पूरा output single run से भी जनरेट हो सकता है।",
+  "Organizations के लिए Voyager access हेतु सीधे 'get in touch' link का उपयोग करें।"
+ ]
+}

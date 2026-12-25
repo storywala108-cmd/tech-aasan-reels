@@ -149,5 +149,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "https://openai.com/index/voyager",
+  "id": "20261225-140741",
+  "title": "OpenAI का Voyager और GPT-Ada Launch!",
+  "keyword": "DM",
+  "url": "https://openai.com/index/voyager",
+  "kind": "news",
+  "area": "",
+  "style": 3
  }
 ]
