@@ -179,5 +179,15 @@
   "kind": "news",
   "area": "",
   "style": 3
+ },
+ {
+  "key": "aientech/dossier",
+  "id": "20261226-203649",
+  "title": "Dossier: Free Self-Hosted Resume & Job Search Tool",
+  "keyword": "DM",
+  "url": "https://github.com/AienTech/dossier",
+  "kind": "tool",
+  "area": "work",
+  "style": 3
  }
 ]

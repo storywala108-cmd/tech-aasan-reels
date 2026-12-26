@@ -1,0 +1,52 @@
+{
+ "tool": "Dossier",
+ "title": "Dossier: Free Self-Hosted Resume & Job Search Tool",
+ "url": "https://github.com/AienTech/dossier",
+ "note": "Computer पर Docker या Desktop app और Ollama जैसे free local model की जरूरत होगी",
+ "intro": "Dossier setup करके तुम अपना career history एक बार load करोगे। उसके बाद हर job application के लिए tailored resume और cover letter facts के आधार पर automatic बन जाएगा।",
+ "steps": [
+  {
+   "title": "Docker setup करो",
+   "text": "अपने computer पर Docker Desktop install करो। Terminal खोलकर `mkdir ~/dossier && cd ~/dossier` command चलाओ ताकि folder बन जाए।"
+  },
+  {
+   "title": "Files और Secrets बनाओ",
+   "text": "Source से `compose.yml` fetch करो और `.env` file में `POSTGRES_PASSWORD` और `DOSSIER_SECRET` generate करके save करो।"
+  },
+  {
+   "title": "Password set करो",
+   "text": "`hash-password` command चलाकर अपना password चुनो। जो hash मिले उसे `.env` file में `DOSSIER_PASSWORD` के आगे paste कर दो।"
+  },
+  {
+   "title": "App start करो",
+   "text": "`docker compose up -d` run करो। इसके बाद browser में app खोलकर sign in करो और Settings में AI provider चुनो।"
+  },
+  {
+   "title": "Profile load करो",
+   "text": "Basics, skills और experience fill करो। तुम existing resume (PDF/Word) से भी start कर सकते हो, ये profile strength meter से guide करेगा।"
+  },
+  {
+   "title": "Tailored Resume बनाओ",
+   "text": "New application में job posting paste करो। Dossier requirements match करेगा और profile के facts use करके tailored resume draft कर देगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Resume refine करने के लिए",
+   "text": "Please rewrite the experience section for [Job Title] to emphasize my [Specific Skill] while keeping it strictly based on my profile facts."
+  },
+  {
+   "use": "Cover letter का tone बदलने के लिए",
+   "text": "Change the tone of this cover letter to be more [enthusiastic/professional] and ensure the greeting is addressed to [Hiring Manager Name]."
+  },
+  {
+   "use": "Gaps check करने के लिए",
+   "text": "Analyze this job posting for [Company Name] and show me the gaps between my profile and their requirements."
+  }
+ ],
+ "tips": [
+  "Data safe रखने के लिए इसे Ollama के साथ local run करो, इससे तुम्हारा profile data तुम्हारे hardware पर ही रहेगा।",
+  "Self-hosted resume builder and job search app Dossier कभी fake experience नहीं लिखता, missing skills को ये 'gap' की तरह दिखाता है।",
+  "Job Agent feature का use करके daily automatic नई job postings search करो जो तुम्हारे profile के हिसाब से score की गई हों।"
+ ]
+}
