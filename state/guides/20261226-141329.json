@@ -1,0 +1,48 @@
+{
+ "tool": "Google Translate",
+ "title": "Google Translate में नया AI Pronunciation Practice!",
+ "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+ "note": "Android के Google Translate app में India के लिए English और Hindi pronunciation practice उपलब्ध है।",
+ "intro": "इस guide के end तक तुम Google Translate app में pronunciation practice setup करके AI feedback के साथ अपनी speaking skills improve कर पाओगे। बिना किसी झिझक के real बातचीत से पहले अपनी delivery smooth बनाने का पूरा तरीका यहाँ दिया है।",
+ "steps": [
+  {
+   "title": "Google Translate app खोलो",
+   "text": "अपने Android phone पर Google Translate app open करो। ध्यान रहे कि pronunciation practice feature Android पर U.S. और India में English, Spanish और Hindi के लिए available है।"
+  },
+  {
+   "title": "Practice button पर tap करो",
+   "text": "App में 'practice' button ढूँढो और उस पर tap करो। इससे तुम्हारे लिए tailored और interactive listening और speaking practice sessions तैयार हो जाएँगे।"
+  },
+  {
+   "title": "Skill level और goals सेट करो",
+   "text": "अब अपना current skill level और learning goals select करो। इससे app तुम्हारे हिसाब से सही level की practice set कर पाएगा।"
+  },
+  {
+   "title": "Pronunciation practice शुरू करो",
+   "text": "Listening और speaking session के अंदर pronunciation practice चुनकर बोलना शुरू करो। किसी भी real-world conversation, जैसे बाहर dinner order करने या किसी से बात करने से पहले ये बढ़िया warm-up है।"
+  },
+  {
+   "title": "AI instant feedback लो",
+   "text": "जब तुम बोलोगे, तो AI तुम्हारी speech को analyze करके तुरंत instant feedback देगा। इस feedback की मदद से तुम अपनी pronunciation और delivery को और बेहतर बना सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Daily conversation के लिए practice phrases तैयार करने के लिए",
+   "text": "Give me 5 simple [English/Spanish/Hindi] sentences to practice for [ordering dinner / greeting someone / a job interview] with natural delivery."
+  },
+  {
+   "use": "मुश्किल शब्दों की pronunciation आसान करने के लिए",
+   "text": "List 10 common [English/Spanish/Hindi] words related to [travel/work/daily life] that beginners often mispronounce, along with simple phonetic tips."
+  },
+  {
+   "use": "Real-life roleplay के लिए short dialogue बनाने के लिए",
+   "text": "Write a short 4-line dialogue in [English/Spanish/Hindi] between two people talking about [weekend plans / directions / shopping] so I can practice speaking aloud."
+  }
+ ],
+ "tips": [
+  "किसी important real बातचीत से पहले pronunciation practice करके अपनी delivery smooth बना लो।",
+  "अपना skill level और goals सही से सेट करो ताकि sessions तुम्हारे लिए न ज़्यादा आसान हों न ज़्यादा मुश्किल।",
+  "AI से मिलने वाले instant feedback पर ध्यान दो और उसी sentence को दोहराकर अपनी speech improve करो।"
+ ]
+}
