@@ -1,7 +1,7 @@
 """Rules that must never break. Run: python tests/test_rules.py"""
 import copy, datetime, inspect, json, os, sys, types
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import autoreel as R
+import autoreel as R; import research as Z0; Z0.add_seo, _seo = (lambda m, *_: m), Z0.add_seo      # no internet and no change of state/ in these tests
 SRC = "NAME: VoxCPM LICENSE: Apache-2.0 README: 30-Language Multilingual speech. free for commercial use. Create a brand-new voice from a description. VRAM ~8 GB needed. GITHUB STARS: 44297"
 W = lambda t: [[a, b] for a, b in (x.split("|") for x in t.split())]
 L = "अपनी|अपनी voice|वॉइस का|का AI|ए free|फ्री clone|क्लोन बनाओ|बनाओ और|और video|वीडियो में|में use|यूज़ करो!|करो! अभी|अभी try|ट्राय करो!|करो!"
@@ -106,3 +106,14 @@ m = H.apply(M, dead, lambda *_: None); assert re.findall(r"#\w+", m["caption"]) 
 assert "jobsearch" in m["tags"] and not any("free" in t.lower() for t in m["tags"]); t, d = Y.short_text(m); assert "#Shorts" in t and len(t) <= 100 and "#jobsearch" in d
 assert len(Y.short_text({**M, "title": "क" * 120})[0]) <= 100
 print("hashtags hold")
+
+# research + SEO (owner 2026-12-28): never stops anything, no "free" on paid tools, no invented numbers, tag field within YouTube's limit
+import research as Z
+Z.add_seo = _seo; Z.store = lambda r: None; Z.suggest = lambda q: {"youtube": ["ai job search", "free ai job search", "chatgpt job"], "google": []}; Z.find = dead; Z.saved = lambda: None
+answers = [{"titles": ["AI से free में Job ढूँढो आज ही", "AI से 500 Jobs ढूँढो आज ही"], "description": "क" * 150, "tags": []}, {"titles": ["AI से Job ढूँढना हुआ आसान"], "description": "AI से job ढूँढना " * 9, "tags": ["ai job search", "free ai job search"]}]
+Z.ask = lambda p, check, log, name, t=.4: check(answers[0])
+assert Z.add_seo(m, lambda *_: None) == m
+Z.ask = lambda p, check, log, name, t=.4: check(answers[1]); y = Z.add_seo(m, lambda *_: None)
+assert y["yt"]["title"] == "AI से Job ढूँढना हुआ आसान" and y["yt"]["tags"] == ["ai job search"]; t, d = Y.short_text(y); assert t.startswith(y["yt"]["title"] + " #Shorts") and "https://e.x" in d and "body" not in d
+assert sum(len(x) + 3 for x in Y.tag_field({**y, "tags": ["x" * 25 + str(i) for i in range(40)]})) <= 450 and Z.for_choice(None) == ("", [])
+print("research holds")

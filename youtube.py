@@ -87,12 +87,14 @@ def upload(d, privacy=None):
 def short_text(meta):
     """Reel -> Short. The reel promises a DM; YouTube has none, so the description says where the link is instead."""
     tool, url = meta.get("tool", ""), meta.get("url", ""); guide = meta.get("guide", "")
-    title = meta["title"].replace("#Shorts", "").strip()
+    yt = meta.get("yt") or {}; title = (yt.get("title") or meta["title"]).replace("#Shorts", "").strip()      # researched texts (research.py), else the reel's own
     import hashtags
     tags = meta.get("tags") or hashtags.pick(meta, None, lambda *_: None); title = hashtags.in_title(title, tags)
     skip = ("DM", "follow", "Follow", "Official page", "🤖", "#", "🔗", "@techaasan")   # IG-only lines and repeats stay out
     cap = "\n".join(l for l in meta.get("caption", "").splitlines() if not any(s in l for s in skip)).strip()
     cap = "\n".join(x for i, x in enumerate(cap.split("\n")) if x.strip() or (i and cap.split("\n")[i - 1].strip()))
+    note = "\n".join(l for l in cap.splitlines() if l.startswith("ℹ️"))          # what it needs (plan, app, computer) always stays
+    cap = f"{yt['description']}\n\n{note}".strip() if yt.get("description") else cap
     desc = "\n".join([f"📘 पूरी guide (steps + prompts): {guide}" if guide else "", f"🔗 {tool} का official link: {url}" if tool and url else "", "YouTube पर DM नहीं होता, इसलिए link यहीं है, और आपके comment के reply में भी मिलेगा 🙏", "", cap,
                       "", "🤖 Voice और script AI से बनी है।", " ".join("#" + t for t in tags[:3] + ["Shorts"] + tags[3:9] + ["viral", "TechAasan"])]).strip()
     return title, desc
@@ -105,6 +107,15 @@ def upload_short(reel, cover, meta, privacy=None):
     return send(reel, cover, meta, title, desc, privacy, short=True)
 
 
+def tag_field(meta):
+    """search tags: the researched phrases first, then the hashtags; YouTube refuses more than 500 characters in all"""
+    out, seen, size = [], set(), 0
+    for t in ["Tech Aasan", meta.get("tool", "")[:60], "AI tools hindi", *((meta.get("yt") or {}).get("tags") or []), *(meta.get("tags") or [])]:
+        k = t.lower().replace(" ", ""); n = len(t) + 3
+        if k and k not in seen and size + n <= 450 and len(out) < 22: out.append(t); seen.add(k); size += n
+    return out
+
+
 def send(video, thumb, meta, title, description, privacy=None, short=False):
     done = jl("yt_videos.json", {})
     if meta["id"] in [v.get("rid") for v in done.values()]:
@@ -112,7 +123,7 @@ def send(video, thumb, meta, title, description, privacy=None, short=False):
     privacy = privacy or env("YT_PRIVACY", "private")
     snippet = {"title": title[:100], "description": description[:4900], "categoryId": "28",   # Science & Technology
                "defaultLanguage": "hi", "defaultAudioLanguage": "hi",
-               "tags": [t for t in ["Tech Aasan", meta.get("tool", ""), "AI tools hindi", *(meta.get("tags") or [])] if t][:14]}
+               "tags": tag_field(meta)}
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,   # AI voice: honest label
               "embeddable": True, "license": "youtube"}
     size = os.path.getsize(video)

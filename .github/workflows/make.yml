@@ -13,6 +13,11 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ASSETS_KEY: ${{ secrets.ASSETS_KEY }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}          # research.py: views of our own reels, read only
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       GH_TOKEN: ${{ github.token }}
       STOCK_TARGET: ${{ vars.STOCK_TARGET || '3' }}
       TOPIC_SHEET_CSV: ${{ vars.TOPIC_SHEET_CSV }}

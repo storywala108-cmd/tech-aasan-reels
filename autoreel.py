@@ -145,8 +145,12 @@ def choose(used):
             "2) building an app, website or automation free with AI, without being a programmer; 3) other everyday jobs that were hard and AI now does free. "
             "Skip libraries, frameworks, datasets, research, company news and anything only a professional programmer could use.\n"
             + (f"The last reels were about: {recent}. Pick things that do a DIFFERENT job than these.\n" if recent else ""))
+    demand = None
+    try: import research; demand = research.fresh(log)                       # what Indians watch and search now (owner 2026-12-28)
+    except Exception as e: log(f"research left out: {str(e)[:120]}")
     tools = [x for x in jl("made.json", []) if x.get("kind") != "news"]; work = len(tools) >= 2 and not any(x.get("area") == "work" for x in tools[-2:])
     if work: want += "THIS TIME pick from point 3: an important everyday job many people have (finding a job, CV and interview, office documents, Excel, presentations, notes, PDFs, study, turning long videos into Shorts).\n"
+    lines, extra = research.for_choice(demand, work) if demand else ("", []); want += lines
     if (jl("made.json", []) or [{}])[-1].get("kind") != "news":          # a fresh launch at most every second reel
         news = news_candidates(used)
         if news:
@@ -155,7 +159,8 @@ def choose(used):
             by = {x["url"]: x for x in news}; hit = [by[u] for u in r.get("picks", []) if u in by]
             if hit: return {"url": hit[0]["url"], "title": hit[0]["title"], "day": hit[0]["day"], "key": hit[0]["url"].lower(), "kind": "news",
                             "note": f"FRESH LAUNCH of {hit[0]['day']}: say that it just came out (\"अभी launch हुआ\") and show ONE thing people can get done with it (its free part first, if it has one)."}
-    cands = github_candidates(used, WORK if work else SEARCHES)
+    cands = github_candidates(used, WORK if work else SEARCHES); seen = {c["repo"] for c in cands}
+    if extra: cands = [c for c in github_candidates(used, extra) if c["repo"] not in seen][:25] + cands      # after the usual searches, so they can never use up GitHub's limit
     if not cands: raise RuntimeError("no fresh topic found")
     r = C.gemini_json(want + "From this list pick the 6 best.\n" + json.dumps([{k: c[k] for k in ("repo", "desc", "stars")} for c in cands[:110]], ensure_ascii=False) + '\nReturn JSON {"picks":["owner/name", ...]}', log, .5)
     ok = {c["repo"]: c for c in cands}
@@ -632,6 +637,8 @@ def ready():
 
 
 def cmd_stock():
+    try: import research; research.fresh(log)                       # twice a day, also when the stock is full
+    except Exception as e: log(f"research left out: {str(e)[:120]}")
     target, tries = int(E("STOCK_TARGET", "3")), 4; have = ready(); made = 0
     while len(have) < target and made < int(E("MAKE_PER_RUN", "1")) and tries:
         tries -= 1
@@ -673,6 +680,8 @@ def cmd_publish():
     reel, cover, mf = (os.path.join(d, f"{rid}__{p}") for p in PARTS); meta = C.jload(mf); preflight(reel)
     import hashtags, youtube
     meta = hashtags.apply(meta, youtube.call if youtube.env("YT_REFRESH_TOKEN") else None, log)      # what is trending for this topic today
+    try: import research; meta = research.add_seo(meta, log)                                         # today's searched words for the YouTube title, description, tags
+    except Exception as e: log(f"seo left out: {str(e)[:120]}")
     res = publish.post_everywhere(reel, cover, meta, log)
     js("posted.json", (posted + [{"id": rid, "day": today, "at": now().isoformat(), "title": meta["title"], "keyword": meta["keyword"], "url": meta["url"], "tool": meta.get("tool", ""), "dm": meta.get("dm", ""), "guide": meta.get("guide", ""), **res}])[-600:])
     if res.get("fb_reel") or res.get("ig_reel"):
