@@ -199,5 +199,15 @@
   "kind": "news",
   "area": "",
   "style": 3
+ },
+ {
+  "key": "yihui-dev/awesome-opus5-5-videos",
+  "id": "20261227-201614",
+  "title": "Claude Opus 5.5 से Free Video Prompts!",
+  "keyword": "DM",
+  "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]

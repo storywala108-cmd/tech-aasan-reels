@@ -1,0 +1,52 @@
+{
+ "tool": "awesome-opus5-5-videos",
+ "title": "Claude Opus 5.5 से Free Video Prompts!",
+ "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+ "note": "MIT license वाला repo है; prompts Claude Opus 5.5 या किसी AI agent में paste करके use करें।",
+ "intro": "इस guide को पूरा पढ़ने के बाद तुम Claude Opus 5.5 का use करके code-based animation HTML file बना पाओगे।\nसाथ ही तुम 87 free MIT Skills और Opus 5.5 video prompts का सही तरह से इस्तेमाल करना सीख जाओगे।",
+ "steps": [
+  {
+   "title": "Repo खोलें",
+   "text": "सबसे पहले GitHub पर awesome-opus5-5-videos repository खोलें। यहाँ तुम्हें अलग-अलग categories जैसे Motion graphics, Explainers और 3D scenes के prompts मिलेंगे।"
+  },
+  {
+   "title": "Prompt Copy करें",
+   "text": "prompts/ folder या data/videos.json से अपनी पसंद का Opus 5.5 video prompt का text copy कर लो।"
+  },
+  {
+   "title": "Claude Opus 5.5 में Paste करें",
+   "text": "अब इस prompt को Claude Opus 5.5 (Claude Code, Claude app या किसी अन्य agent) में paste कर दो।"
+  },
+  {
+   "title": "Single HTML File बनवाएं",
+   "text": "Claude Opus 5.5 को इस animation result को एक single HTML file में render करने को कहो।"
+  },
+  {
+   "title": "Screen Record करें",
+   "text": "जब HTML file तैयार हो जाए, तो उस page को browser में open करके screen record कर लो और अपना video निकाल लो।"
+  },
+  {
+   "title": "87 Free Skills Install करें",
+   "text": "अगर तुम 87 free MIT Skills का free pack test करना चाहते हो, तो terminal में 'npx skills add yihui-dev/skillry-skills' command चलाओ।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Motion graphics animation बनाने के लिए",
+   "text": "Create a viral motion graphics animation for [topic/brand] using Canvas, SVG, and GSAP. Output the entire code as a single HTML file."
+  },
+  {
+   "use": "3D Scene visual create करने के लिए",
+   "text": "Generate a 3D scene animation of [scene description] using Three.js and GLSL inside a single HTML file."
+  },
+  {
+   "use": "Explainer video animation के लिए",
+   "text": "Design an animated explainer visual for [concept name] using Canvas and SVG elements. Provide the final output in a single HTML file."
+  }
+ ],
+ "tips": [
+  "सभी 418 videos को original और live remakes के साथ देखने के लिए skillry.dev/ai-videos/opus-5-5 पर जाएँ।",
+  "87 free MIT Skills में 24 CreatorMotion, 30 LaunchMotion, 10 Decks और 10 Sites शामिल हैं।",
+  "कुछ prompts केवल partial share किए गए हैं, इसलिए आवश्यकतानुसार prompt को customize करें।"
+ ]
+}
