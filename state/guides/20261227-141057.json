@@ -1,0 +1,52 @@
+{
+ "tool": "Meta Muse Network",
+ "title": "Meta Muse Network: AI खुद करेगा Group Plans!",
+ "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+ "note": "अभी launch हुआ: Muse app या WhatsApp पर friends के साथ plans coordinate करें।",
+ "intro": "इस guide के end में तुम Meta Muse Network setup करके अपने friends के Muses से connect कर पाओगे। तुम agent-to-agent collaboration और shared spaces के through plans coordinate करना सीख जाओगे।",
+ "steps": [
+  {
+   "title": "Network Tab Open करो",
+   "text": "Muse app के side menu में जाओ और Network tab open करो। तुम directly WhatsApp में भी Muse Network use कर सकते हो।"
+  },
+  {
+   "title": "Invite Send करो",
+   "text": "अपने trusted contacts को invite भेजो या अपने Muse से invite send करने को कहो। जब वो accept करेंगे, तुम उनके Muse का unique name, avatar और design discover कर पाओगे।"
+  },
+  {
+   "title": "Agent-to-Agent Coordination शुरू करो",
+   "text": "अब तुम्हारे Muses background में securely coordinate करेंगे। ये calendars compare कर सकते हैं, information relay कर सकते हैं और travel ya dinner plans handle कर सकते हैं।"
+  },
+  {
+   "title": "Shared Space Create करो",
+   "text": "Shopping lists, trip planners, concert trackers या mood boards के लिए new spaces create करो। इन्हें private या public set करके अपने Network contacts के साथ share करो।"
+  },
+  {
+   "title": "Live Interactions Review करो",
+   "text": "Connection page पर real-time में Muses की full conversation follow करो। तुम interactions review कर सकते हो और need पड़ने पर guide भी कर सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Invite भेजने के लिए",
+   "text": "[Contact Name] को मेरे Muse Network पर connect करने के लिए invite send करो।"
+  },
+  {
+   "use": "Trip या dinner coordinate करने के लिए",
+   "text": "[Friend's Name] के Muse से connect करके [Trip destination / Birthday dinner] के लिए schedules compare करो और options ready करो।"
+  },
+  {
+   "use": "Family logistics handle करने के लिए",
+   "text": "[Partner's Name] के Muse के साथ coordinate करके [school pickups / delayed flight plans] update करो।"
+  },
+  {
+   "use": "Shared space build करने के लिए",
+   "text": "[Shopping list / Concert tracker / Mood board] के लिए एक shared space create करो और [Names] को invite करो।"
+  }
+ ],
+ "tips": [
+  "By default, Muse details share करने से पहले तुमसे check करता है, तुम decide कर सकते हो कि किसे क्या share करना है।",
+  "Muses आपस में directly एक encrypted channel over communicate करते हैं।",
+  "तुम connection page पर real-time में Muses की बातचीत review कर सकते हो और limits control कर सकते हो।"
+ ]
+}
