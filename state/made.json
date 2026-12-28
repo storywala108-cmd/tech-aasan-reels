@@ -209,5 +209,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "latent-spaces/brag",
+  "id": "20261228-172852",
+  "title": "AI से One Command में Launch Video बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/latent-spaces/brag",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]

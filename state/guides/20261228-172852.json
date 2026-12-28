@@ -1,0 +1,56 @@
+{
+ "tool": "brag",
+ "title": "AI से One Command में Launch Video बनाओ!",
+ "url": "https://github.com/latent-spaces/brag",
+ "note": "इसे run करने के लिए computer, Node.js, FFmpeg और compatible AI agent की ज़रूरत होगी।",
+ "intro": "इस guide के end में तुम बिना किसी editing के अपने project के लिए एक professional launch video (brag.mp4) बना पाओगे। साथ ही तुम्हें music, motion, और share copy भी ready मिलेगा — और generating launch videos for your project बिल्कुल free है!",
+ "steps": [
+  {
+   "title": "Direct Web Option (letsbrag.app)",
+   "text": "अगर तुम खुद setup नहीं करना चाहते, तो सीधे letsbrag.app पर जाओ। वहाँ अपने site का link paste करो और 20-second का launch video music, motion और share copy के साथ पाओ।"
+  },
+  {
+   "title": "Requirements Check करो",
+   "text": "अगर तुम इसे खुद run करना चाहते हो, तो तुम्हारे system में Node.js 22+ और FFmpeg PATH पर होना चाहिए। साथ ही Hyperframes CLI को npx hyperframes doctor command से check कर लो।"
+  },
+  {
+   "title": "Agent में /brag Install करो",
+   "text": "Claude Code में /plugin marketplace add latent-spaces/brag और /plugin install brag@brag run करो। Codex के लिए codex plugin marketplace add latent-spaces/brag और codex plugin add brag@brag use करो, या किसी भी agent के लिए npx skills add https://github.com/latent-spaces/brag --skill brag चलाओ।"
+  },
+  {
+   "title": "पहला Launch Video बनाओ",
+   "text": "अपने project directory में जाओ और अपने agent से कहो let's /brag। यह तुम्हारे project के लिए story, visuals और music खुद design करके video render कर देगा।"
+  },
+  {
+   "title": "Tone और Voiceover Add करो",
+   "text": "अगर तुम video का style बदलना चाहते हो, तो /brag --tone flag का use करो। Voiceover default से off रहता है, इसे on करने के लिए /brag --voice command चलाओ।"
+  },
+  {
+   "title": "Output Folder Check करो",
+   "text": "Process पूरा होने पर तुम्हें एक brag-output/ folder मिलेगा। इसमें तुम्हारे video का plan, composition brief, share copy और final rendered brag.mp4 file होगी।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Basic launch video बनाने के लिए",
+   "text": "let's /brag about [मेरे project का नाम]"
+  },
+  {
+   "use": "Video का tone या style set करने के लिए",
+   "text": "/brag --tone \"[यहाँ अपना desired tone लिखो, जैसे: fake Series A launch from 2016]\""
+  },
+  {
+   "use": "Narration (voiceover) के साथ video बनाने के लिए",
+   "text": "/brag --voice [यहाँ कोई extra instruction हो तो लिखो]"
+  },
+  {
+   "use": "Hyperframes workflow के साथ full video बनाने के लिए",
+   "text": "/brag --full for [मेरे project का नाम]"
+  }
+ ],
+ "tips": [
+  "अगर तुम्हें global install करना है ताकि हर project में /brag चले, तो npx skills add command के साथ -g flag जोड़ दो।",
+  "Windows users ध्यान दें कि symlinks के लिए git config core.symlinks true और Developer Mode या Administrator privileges की जरूरत होती है।",
+  "अगर तुम latest models (जैसे GPT-6.3 Astra, Opus 5.5, Sonnet 5.5, या Fable 5.2) use कर रहे हो, तो /brag अपने आप /brag-slim पर switch हो जाता है।"
+ ]
+}
