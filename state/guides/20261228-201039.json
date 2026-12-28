@@ -1,0 +1,61 @@
+{
+ "tool": "CloudCertPrep",
+ "title": "AWS Exams की Practice: CloudCertPrep",
+ "url": "https://github.com/nastaso/cloudcertprep",
+ "note": "बिना account बनाए Guest mode में practice कर सकते हैं",
+ "intro": "इस guide के end तक तुम बिना किसी signup या ads के अपने browser में CloudCertPrep पर cloud certification practice exams और timed mock tests देना सीख जाओगे। इसमें तुम AWS Cloud Practitioner (CLF-C02), AWS Certified AI Practitioner (AIF-C01) और Microsoft Azure Fundamentals (AZ-900) के questions, domain practice और instant score checking का पूरा flow जान जाओगे।",
+ "steps": [
+  {
+   "title": "Live demo या browser में site खोलो",
+   "text": "अपने browser में CloudCertPrep की website (live demo) open करो। इसे open करने के बाद तुम बिना किसी account या signup के सीधे अपनी तैयारी शुरू कर सकते हो।"
+  },
+  {
+   "title": "अपना certification select करो",
+   "text": "अभी active certifications में से अपना exam चुनो: AWS Cloud Practitioner (CLF-C02, ~1,050 questions), AWS Certified AI Practitioner (AIF-C01, 419 questions), या Microsoft Azure Fundamentals (AZ-900, 454 questions)। AWS Solutions Architect Associate (SAA-C03) अभी coming soon है।"
+  },
+  {
+   "title": "Guest mode से बिना login शुरू करो",
+   "text": "अगर तुम्हें बस practice करनी है, तो Guest mode use करो। इसमें बिना account बनाए पूरा exam और domain practice offline bundled question JSON के साथ चलती है।"
+  },
+  {
+   "title": "Domain practice से basics strong करो",
+   "text": "अपना exam domain select करके domain-by-domain practice शुरू करो। यहाँ तुम्हें हर question पर instant feedback और explanation मिलता है, और spaced repetition पहले गलत हुए या नए questions को priority देता है।"
+  },
+  {
+   "title": "Timed mock exam दो",
+   "text": "जब तैयार महसूस करो, तो full-length timed mock exam start करो जो असली exam format (questions, duration, passing score) से match करता है। हर attempt में options का order shuffle होता है और questions बड़े bank से randomise होकर आते हैं।"
+  },
+  {
+   "title": "अपना score और passing status check करो",
+   "text": "Exam के बाद अपना scaled score देखो—AWS exams के लिए 100 से 1,000 और AZ-900 के लिए 1 से 1,000। Passing threshold CLF-C02, AIF-C01 और AZ-900 के लिए 700 है (SAA-C03 के लिए 720)। AWS exams में all-or-nothing grading होती है, जबकि AZ-900 में points per part मिलता है।"
+  },
+  {
+   "title": "Progress save करने के लिए sign in करो (optional)",
+   "text": "अगर तुम्हें अपनी exam history, domain mastery और per-question review save करना है, तो Google, GitHub या email/password से sign in करो। Sign-in Supabase Auth से होता है और इस पर Cloudflare Turnstile bot protection है।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "गलत हुए question का simple explanation समझने के लिए",
+   "text": "मैं [certification name, जैसे CLF-C02] की तैयारी कर रहा हूँ। CloudCertPrep पर मुझे इस question में confusion है: [question paste करो]। सही answer [correct option] है। इसे आसान Hinglish में एक real-life example के साथ समझाओ ताकि मुझे याद रहे।"
+  },
+  {
+   "use": "Domain practice के लिए quick study plan बनाने के लिए",
+   "text": "मैं CloudCertPrep पर [certification name] के [domain name] में कमज़ोर हूँ। मुझे [number of days] दिन का simple study plan दो जिसमें रोज़ domain practice, explanations पढ़ने और timed mock exam देने का schedule हो।"
+  },
+  {
+   "use": "Mock test score के बाद next steps तय करने के लिए",
+   "text": "CloudCertPrep पर मैंने [certification name] का timed mock exam दिया और मेरा scaled score [your score] आया (passing threshold 700 है)। मेरे सबसे कमज़ोर domains हैं: [domain names]। अब मुझे अगले mock test से पहले क्या revise करना चाहिए?"
+  },
+  {
+   "use": "CloudCertPrep के किसी question में error report करने या PR के लिए",
+   "text": "मैंने CloudCertPrep में [file path, जैसे src/data/clf-c02/domain1.json] में एक question error देखा: [error details]। GitHub पर एक short और clear issue/pull request description लिख दो।"
+  }
+ ],
+ "tips": [
+  "बिना account बनाए तुरंत practice करने के लिए Guest mode का use करो; यह बिना Supabase touch किए चलता है और तुम्हें full exam experience देता है।",
+  "हर बार mock exam देने पर questions बड़े bank से randomise होते हैं और option order shuffle होता है, इसलिए रटने के बजाय concepts और explanations समझो।",
+  "अगर तुम्हें किसी question में गलती दिखे या नया question add करना हो, तो तुम GitHub web UI में सीधे src/data/ के JSON files edit करके PR खोल सकते हो और npm run validate से check कर सकते हो।",
+  "अगर खुद local पर project run करना हो, तो repo clone करके npm install और npm run dev चलाओ—guest exams और domain practice बिना Supabase setup के भी काम करते हैं।"
+ ]
+}
