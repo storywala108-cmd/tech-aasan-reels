@@ -13,5 +13,9 @@
  "career-ops-hq/career-ops": "script failed the fact/language check",
  "genspark-ai/genoffice": "script failed the fact/language check",
  "lingyichen-ai/jadeai": "quality check: Every script line is spoken=weak: lines [2]",
- "iart-ai/motion-skills": "script failed the fact/language check"
+ "iart-ai/motion-skills": "script failed the fact/language check",
+ "flashml-org/freevideo": "script failed the fact/language check",
+ "fendouai/viralforge": "no good guide: a reel without its guide is not made",
+ "openfilm/openfilm": "script failed the fact/language check",
+ "https://openai.com/index/chatgpt-financial-services-updates": "could not find out whether it is free"
 }
