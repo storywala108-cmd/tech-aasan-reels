@@ -235,5 +235,20 @@
   "ig_reel": "https://www.instagram.com/reel/Dhe-UWmRwcx/",
   "fb_story": "1380399554141072",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4061958555262337932"
+ },
+ {
+  "id": "20261223-142544",
+  "day": "2026-12-28",
+  "at": "2026-12-28T19:04:26.218236+05:30",
+  "title": "AI से Motion Graphics वीडियो बनाओ, वो भी Free!",
+  "keyword": "DM",
+  "url": "https://github.com/nexu-io/openmotion",
+  "tool": "OpenMotion",
+  "dm": "OpenMotion की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261223-142544\n\nOfficial link: https://github.com/nexu-io/openmotion\n\nℹ️ Git, npm और Node.js वाला computer चाहिए; अपनी media files use करें या अपनी API keys जोड़ें.",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261223-142544",
+  "fb_reel": "https://www.facebook.com/reel/2571651593323695/",
+  "ig_reel": "https://www.instagram.com/reel/Dhfnj0Hg9X-/",
+  "fb_story": "1194118286601835",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4062139830081980920"
  }
 ]
