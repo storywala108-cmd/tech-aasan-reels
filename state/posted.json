@@ -220,5 +220,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhdGJKty865/",
   "fb_story": "1200616855691304",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4061429934604829676"
+ },
+ {
+  "id": "20261222-141917",
+  "day": "2026-12-28",
+  "at": "2026-12-28T13:04:17.416195+05:30",
+  "title": "Prompt से पूरा Video बनाओ: OpenMontage Tool",
+  "keyword": "DM",
+  "url": "https://github.com/OpenMontageInc/OpenMontage",
+  "tool": "OpenMontage",
+  "dm": "OpenMontage की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261222-141917\n\nOfficial link: https://github.com/OpenMontageInc/OpenMontage\n\nℹ️ Computer पर Python, FFmpeg, Node.js और एक AI coding assistant चाहिए",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261222-141917",
+  "fb_reel": "https://www.facebook.com/reel/1486410416935735/",
+  "ig_reel": "https://www.instagram.com/reel/Dhe-UWmRwcx/",
+  "fb_story": "1380399554141072",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4061958555262337932"
  }
 ]
