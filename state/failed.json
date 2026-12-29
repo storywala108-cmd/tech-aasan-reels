@@ -17,5 +17,7 @@
  "flashml-org/freevideo": "script failed the fact/language check",
  "fendouai/viralforge": "no good guide: a reel without its guide is not made",
  "openfilm/openfilm": "script failed the fact/language check",
- "https://openai.com/index/chatgpt-financial-services-updates": "could not find out whether it is free"
+ "https://openai.com/index/chatgpt-financial-services-updates": "could not find out whether it is free",
+ "zenstory-ai/drama-skills": "the reviewer rejected three versions: Scene 3: spoken word 'क्लाउड' means 'cloud', not the caption word 'Claude' (should be 'क्लॉड').; Scene 4: 'बस idea दो, ये prompts बनाएगा और वीडियो edit भी खुद कर ",
+ "nexu-io/opentv": "script failed the fact/language check"
 }

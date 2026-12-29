@@ -1,0 +1,56 @@
+{
+ "tool": "awesome-short-drama-skills",
+ "title": "AI Short Drama Tools: 121 Curated Skills List!",
+ "url": "https://github.com/UnderleveledBuilder/awesome-short-drama-skills",
+ "note": "Account needed. Full skeleton, characters, and first 5 episodes are free; later parts need credits.",
+ "intro": "इस guide के end तक तुम `awesome-short-drama-skills` से अपने AI agent (Claude Code या Codex) में सही short drama skill install कर लोगे।\nऔर एक line के idea से अपनी पहली short drama script, outline और storyboard ready कर पाओगे।",
+ "steps": [
+  {
+   "title": "Repo को जानो",
+   "text": "`awesome-short-drama-skills` एक curated GitHub list है जिसमें 121 AI short drama skill projects और 16 related open-source platforms हैं। इसमें scriptwriting, adaptation, storyboards और Seedance / Kling / MiniMax के लिए video prompts cover होते हैं।"
+  },
+  {
+   "title": "Install किए बिना try करो",
+   "text": "अगर तुम खुद install नहीं करना चाहते, तो maintainer की website `dramawriter` खोलो। बस एक sentence लिखो—`zenstory`, `山音` और `jtydhr88` तीनों skills एक-एक plan लिखेंगे, जिनमें से तुम blind choose करोगे; यहाँ the first 5 episodes of scripts and outlines बिल्कुल free मिलते हैं।"
+  },
+  {
+   "title": "Skill finder install करो",
+   "text": "अपने agent (जैसे Claude Code या Codex) में यह command run करो: `npx skills add UnderleveledBuilder/awesome-short-drama-skills`। इससे `short-drama-skill-finder` install हो जाएगा जो तुम्हारे काम के हिसाब से सही skill चुनने में मदद करेगा।"
+  },
+  {
+   "title": "Agent से सही skill पूछो",
+   "text": "अब अपने agent को बताओ कि तुम किस platform और किस तरह की कहानी पर काम कर रहे हो। Agent तुम्हें list में से सही matching skill का नाम बता देगा।"
+  },
+  {
+   "title": "अपना chosen skill add करो",
+   "text": "Full pipeline के लिए तुम `npx skills add eternityspring/shuohao-skills` या `npx skills add zenstory-ai/drama-skills` run कर सकते हो। Install करने से पहले उस skill का `SKILL.md` ज़रूर पढ़ लेना क्योंकि कुछ skills में scripts साथ होती हैं।"
+  },
+  {
+   "title": "पहली script और storyboard बनाओ",
+   "text": "Skill install होने के बाद अपना एक line का idea या novel paste करो और agent से episode outline, script और storyboard बनवाओ। चाहो तो recommended combos भी use कर सकते हो—जैसे original drama के लिए `short-drama-factory` → `qianqianwriting` → `screenwriter-skill`।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "अपने project के लिए सही skill ढूँढने के लिए",
+   "text": "मैं [Claude Code / Codex] use करके [novel adaptation / original short drama] बनाना चाहता हूँ। मुझे awesome-short-drama-skills में से सबसे अच्छा skill और उसका install command बताओ।"
+  },
+  {
+   "use": "एक line के idea से script और outline बनवाने के लिए",
+   "text": "मेरा short drama idea है: [अपना 1-line idea यहाँ लिखो]। इसके लिए कहानी का structure, characters और पहले episodes के hooks और outlines लिखो।"
+  },
+  {
+   "use": "Novel को short drama script और storyboard में बदलने के लिए",
+   "text": "इस story/novel को [number of episodes] episodes की short drama script में adapt करो और हर episode के लिए storyboard और video prompts तैयार करो: [अपनी story यहाँ paste करो]"
+  },
+  {
+   "use": "Script को review और improve करने के लिए",
+   "text": "इस short drama script को hooks, dialogue और pacing के हिसाब से review करो और कमियाँ बताओ: [अपनी script यहाँ paste करो]"
+  }
+ ],
+ "tips": [
+  "किसी भी skill को install करने से पहले उसका `SKILL.md` एक बार ज़रूर पढ़ लो, क्योंकि उसमें scripts जुड़ी हो सकती हैं।",
+  "AI से video बनवाने से पहले skill के draft से numbering और self-check tables हटा देना, ताकि output clean मिले।",
+  "अगर तुम्हें पहले से script मिल गई है और सिर्फ Seedance video prompts चाहिए, तो `Seedance2-Storyboard-Generator` के साथ `lanshu-awesome-ai-video-kit` का combo try करो।"
+ ]
+}
