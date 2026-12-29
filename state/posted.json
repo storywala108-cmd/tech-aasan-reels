@@ -250,5 +250,20 @@
   "ig_reel": "https://www.instagram.com/reel/Dhfnj0Hg9X-/",
   "fb_story": "1194118286601835",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4062139830081980920"
+ },
+ {
+  "id": "20261223-200806",
+  "day": "2026-12-29",
+  "at": "2026-12-29T13:34:01.860605+05:30",
+  "title": "Document से AI PPT Decks बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/hugohe3/ppt-master",
+  "tool": "ppt-master",
+  "dm": "ppt-master की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261223-200806\n\nOfficial link: https://github.com/hugohe3/ppt-master\n\nℹ️ Python 3.10-3.14 down setup करें, favorite agent app use करें और अपना AI model API key connect करें",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261223-200806",
+  "fb_reel": "https://www.facebook.com/reel/1196681469400913/",
+  "ig_reel": "https://www.instagram.com/reel/DhhmjSZv5E9/",
+  "fb_story": "1568221721908318",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4062698314108698607"
  }
 ]
