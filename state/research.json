@@ -1,18 +1,18 @@
 {
- "at": "2026-12-29T08:37:00.738547+00:00",
+ "at": "2026-12-29T20:37:07.446824+00:00",
  "page": "Tech आसान",
  "sources": [
   {
    "name": "YouTube competitors",
    "ok": true,
-   "count": 749,
+   "count": 702,
    "note": "18 Indian AI channels, newest Shorts"
   },
   {
    "name": "YouTube Shorts search",
    "ok": true,
    "count": 40,
-   "note": "\"free AI tool hindi\", last 30 days"
+   "note": "\"AI video kaise banaye\", last 30 days"
   },
   {
    "name": "Google Trends India",
@@ -29,19 +29,19 @@
   {
    "name": "GitHub trending",
    "ok": true,
-   "count": 17,
+   "count": 18,
    "note": "tools rising this week"
   },
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 16,
+   "count": 18,
    "note": "AI launches people discuss"
   },
   {
    "name": "Our own reels",
    "ok": true,
-   "count": 33,
+   "count": 36,
    "note": "our YouTube and Facebook views"
   },
   {
@@ -53,133 +53,94 @@
  ],
  "topics": [
   {
-   "topic": "Claude AI से 1 Click में Website बनाएं बिना Coding के",
+   "topic": "Claude AI से बिना कोडिंग वेबसाइट बनाएं",
    "niche": "build",
    "fit": 95,
-   "keyword": "claude ai website builder",
-   "github": "no code website builder ai",
-   "angle": "बिना कोडिंग सीखे अपनी वेबसाइट या पोर्टफोलियो तुरंत तैयार करने के लिए।",
+   "keyword": "website with Claude",
+   "github": "ui ux builder",
+   "angle": "बिना कोडिंग के आसानी से प्रोफेशनल वेबसाइट बनाने के लिए।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: 3D Construction Company Website Made with Claude AI 🏗️ (1846833 views, 132.7x the normal of WebLove)",
-    "YouTube Shorts: How To Build A Website With One Claude Prompt! No Coding Website Builder Using C (35777 views, 18.8x the normal of Kushal Arora)",
-    "YouTube Shorts: Car Dealership Website Made with Claude AI 🏎️ (164904 views, 11.8x the normal of WebLove)"
+    "YouTube Shorts: 3D Construction Company Website Made with Claude AI 🏗️ (1862298 views, 133.2x the normal of WebLove)"
    ],
-   "score": 64
+   "score": 54
   },
   {
-   "topic": "Free AI tools से 2D Animated Reel और Videos बनाएं",
-   "niche": "video",
-   "fit": 92,
-   "keyword": "free ai video generator",
-   "github": "ai video generator free",
-   "angle": "बिना चेहरा दिखाए या घंटों एडिटिंग किए बिना इंस्टाग्राम रील्स और कार्टून वीडियो बनाने के लिए।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: अब Free में बनाओ Unlimited AI Videos 😱 Best AI Video Generator App | New Ai Tool (271690 views, 107.4x the normal of Technical KrishRox)",
-    "YouTube Shorts: 2D Animation Video Kaise Banaye | ChatGPT + Claude #2DAnimation #AIVideo #Cartoo (214231 views in 19 days)",
-    "YouTube Shorts: AI Se Animated Reel Kaise Banaye 🤯 | No Face, No Editing #Shorts (72858 views, 35.1x the normal of ebookwithrahull)"
-   ],
-   "score": 64
-  },
-  {
-   "topic": "ChatGPT Prompts से Exam के लिए Important Questions और Study Notes निकालें",
+   "topic": "ChatGPT से परीक्षा के महत्वपूर्ण प्रश्न निकालें",
    "niche": "study",
    "fit": 90,
-   "keyword": "chatgpt study prompts",
-   "github": "exam preparation ai tools",
-   "angle": "कम समय में परीक्षा की तैयारी और महत्वपूर्ण प्रश्नों का रिवीजन करने के लिए।",
+   "keyword": "exam questions ChatGPT",
+   "github": "document markdown parser",
+   "angle": "छात्रों को परीक्षा की तैयारी में मदद करने के लिए।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: This FREE Website Makes Your Exam Paper in 1 Minute 🤯 | Any Class, Any Chapter # (1102391 views, 38.0x the normal of Shubham Setia)",
-    "YouTube Shorts: Use These 10 ChatGPT Prompts to Study Like a Topper🔥 #chatgpt #studytips (667541 views, 13.2x the normal of Career with Pooja )",
-    "YouTube Shorts: ChatGPT se Exam ke Important Questions Nikalo 🤯 #shorts (45018 views, 21.7x the normal of ebookwithrahull)"
-   ],
-   "score": 64
-  },
-  {
-   "topic": "Claude Code के Free Tokens का उपयोग करके Coding Assistant सेट करें",
-   "niche": "assistant",
-   "fit": 85,
-   "keyword": "claude code free tutorial",
-   "github": "claude code reverse api",
-   "angle": "फ्री में AI कोडिंग असिस्टेंट का इस्तेमाल करके अपना काम आसान करने के लिए।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: How to Use Claude Code for FREE | 7 Million Free Tokens Daily, No Credit Card (284824 views, 183.8x the normal of 11Aicode)",
-    "YouTube Shorts: Claude Code for FREE? 🤯 Use AI Coding Tools Without Paying | Full Tutorial 2026 (63730 views in 13 days)"
-   ],
-   "score": 59
-  },
-  {
-   "topic": "Meta Muse AI का इस्तेमाल करके WhatsApp पर नए Tricks सीखें",
-   "niche": "assistant",
-   "fit": 82,
-   "keyword": "meta muse ai whatsapp",
-   "github": "whatsapp ai assistant agent",
-   "angle": "व्हाट्सएप पर रोजाना के काम AI फीचर्स की मदद से तेजी से पूरा करने के लिए।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: 10 Things Meta Muse AI Can Do For You On WhatsApp! Meta Muse Features Explained  (85629 views, 45.1x the normal of Kushal Arora)",
-    "YouTube Shorts: 10 Things Meta Muse AI Can Do For You On WhatsApp! Meta Muse Features Explained  (85629 views in 11 days)"
-   ],
-   "score": 59
-  },
-  {
-   "topic": "Free AI Certifications से Google और Microsoft के फ्री कोर्स पूरे करें",
-   "niche": "work",
-   "fit": 80,
-   "keyword": "free ai certifications google",
-   "github": "ai agent skills list",
-   "angle": "अपने रिज्यूमे को मजबूत करने और फ्री में AI स्किल्स की डिग्री पाने के लिए।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: 5 Free AI Certifications You Can Finish in 5 Days 🎓 (Microsoft, Google, OpenAI,  (156079 views, 10.3x the normal of Abhijay Arora)"
+    "YouTube Shorts: ChatGPT se Exam ke Important Questions Nikalo 🤯 #shorts (46046 views, 22.0x the normal of ebookwithrahull)"
    ],
    "score": 54
   },
   {
-   "topic": "Photo से Video और Drone Shots बनाने के लिए Free AI Tools",
-   "niche": "image",
-   "fit": 78,
-   "keyword": "photo to video ai free",
-   "github": "image to video ai generator",
-   "angle": "सामान्य तस्वीरों को एक क्लिक में सिनेमैटिक ड्रोन वीडियो या रील में बदलने के लिए।",
+   "topic": "Google Flow से फोटो को वीडियो में बदलें",
+   "niche": "video",
+   "fit": 92,
+   "keyword": "photo to video AI",
+   "github": "ai video generator",
+   "angle": "किसी भी साधारण फोटो को शानदार ड्रोन शॉट वीडियो बनाने के लिए।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: Google Flow Turns Any Photo Into A Video | A Drone Shot (1192752 views, 111.9x the normal of AI Fiesta)"
+    "YouTube Shorts: Google Flow Turns Any Photo Into A Video | A Drone Shot (1193417 views, 110.3x the normal of AI Fiesta)"
    ],
    "score": 54
   },
   {
-   "topic": "Realistic AI Voice और Text to Speech फ्री में जनरेट करें",
-   "niche": "voice",
+   "topic": "Meta Muse AI से WhatsApp फीचर्स इस्तेमाल करें",
+   "niche": "assistant",
    "fit": 88,
-   "keyword": "free ai voice generator",
-   "github": "text to speech ai free",
-   "angle": "बिना पैसे दिए अपनी रील्स के लिए बेहतरीन हिंदी वॉइसओवर तैयार करने के लिए।",
+   "keyword": "Meta Muse AI WhatsApp",
+   "github": "computer use agent",
+   "angle": "व्हाट्सएप पर एआई फीचर्स का आसानी से उपयोग करने के लिए।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: AI Voice Generator Tool Free in 2026 🔥 | Realistic AI Voice Text to Speech (226112 views in 28 days)",
-    "YouTube Shorts: Best FREE AI Voice Generator 🔥 Realistic Text to Speech 😍 (82592 views in 9 days)"
+    "YouTube Shorts: 10 Things Meta Muse AI Can Do For You On WhatsApp! Meta Muse Features Explained  (88681 views, 46.7x the normal of Kushal Arora)"
    ],
-   "score": 44
+   "score": 54
+  },
+  {
+   "topic": "फ्री AI टूल्स से एनिमेटेड रील्स बनाएं",
+   "niche": "video",
+   "fit": 85,
+   "keyword": "animated reel AI",
+   "github": "ai animation tool",
+   "angle": "बिना चेहरा दिखाए और बिना एडिटिंग के आकर्षक रील्स बनाने के लिए।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: AI Se Animated Reel Kaise Banaye 🤯 | No Face, No Editing #Shorts (76382 views, 36.4x the normal of ebookwithrahull)"
+   ],
+   "score": 54
+  },
+  {
+   "topic": "माइक्रोसॉफ्ट और गूगल से फ्री AI सर्टिफिकेशन लें",
+   "niche": "study",
+   "fit": 80,
+   "keyword": "free AI certifications",
+   "github": "learning AI platform",
+   "angle": "कैरियर को बेहतर बनाने के लिए फ्री में सर्टिफिकेट प्राप्त करने के लिए।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: 5 Free AI Certifications You Can Finish in 5 Days 🎓 (Microsoft, Google, OpenAI,  (157906 views, 8.8x the normal of Abhijay Arora)"
+   ],
+   "score": 53
   }
  ],
  "keywords": [
@@ -188,8 +149,8 @@
    "youtube": [
     "free ai tools",
     "free ai tools for video creation",
-    "free ai tools for content creation",
     "free ai tools for video generation",
+    "free ai tools for content creation",
     "free ai tools for students",
     "free ai tools like chatgpt",
     "free ai tools for video editing",
@@ -200,8 +161,8 @@
     "free ai tools for video creation",
     "free ai tools list",
     "free ai tools for video generation",
-    "free ai tools like chatgpt",
     "free ai tools online",
+    "free ai tools like chatgpt",
     "free ai tools for image generation",
     "free ai tools for students"
    ]
@@ -211,12 +172,12 @@
    "youtube": [
     "ai video kaise banaye",
     "ai video kaise banaye free mein",
-    "ai video kaise banaye free mein mobile se",
     "ai video kaise banaye free me",
     "ai video kaise banaye free",
     "ai video kaise banaye long video",
     "ai video kaise banaye photo se",
-    "ai video kaise banaye mobile se"
+    "ai video kaise banaye mobile se",
+    "ai video kaise banaye chatgpt se"
    ],
    "google": [
     "ai video kaise banaye",
@@ -230,87 +191,61 @@
    ]
   },
   {
-   "seed": "claude ai website builder",
+   "seed": "website with Claude",
    "youtube": [
-    "claude ai website builder",
-    "claude code ai website builder"
+    "website with claude",
+    "website with claude code",
+    "website with claude ai",
+    "website with claude free",
+    "website with claude design",
+    "website with claude and higgsfield",
+    "website with claude code hindi",
+    "website with claude fable"
    ],
    "google": [
-    "claude ai website builder",
-    "claude ai website builder free",
-    "claude ai website builder prompt",
-    "claude ai website builder skills",
-    "claude ai website builder reddit",
-    "claude ai website building",
-    "claude ai website design",
-    "claude ai website maker"
+    "website with claude",
+    "website with claude code",
+    "website with claude and higgsfield",
+    "website with claude skills",
+    "website with claude design",
+    "website with claude ai",
+    "website with claude reddit",
+    "website with claude code reddit"
    ]
   },
   {
-   "seed": "free ai video generator",
+   "seed": "exam questions ChatGPT",
    "youtube": [
-    "free ai video generator",
-    "free ai video generator app",
-    "free ai video generator unlimited",
-    "free ai video generator without watermark",
-    "free ai video generator website",
-    "free ai video generator tool",
-    "free ai video generator app for android"
+    "chatgpt exam questions"
    ],
    "google": [
-    "free ai video generator",
-    "free ai video generator from text",
-    "free ai video generator with prompt",
-    "free ai video generator from image",
-    "free ai video generator from script",
-    "free ai video generator app",
-    "free ai video generator unlimited",
-    "free ai video generator with unlimited credits"
+    "sample chatgpt questions",
+    "chatgpt exam questions and answers",
+    "chatgpt exam questions",
+    "chatgpt exam questions prompt"
    ]
   },
   {
-   "seed": "chatgpt study prompts",
+   "seed": "photo to video AI",
    "youtube": [
-    "chatgpt study prompts",
-    "chatgpt study notes prompt",
-    "chatgpt use",
-    "chatgpt use kaise kare",
-    "chatgpt hindi"
+    "photo to video ai",
+    "photo to video ai free app",
+    "photo to video ai gemini",
+    "photo to video ai youtube"
    ],
    "google": [
-    "chatgpt study prompts reddit",
-    "chatgpt research prompts",
-    "chatgpt prompts for research reddit",
-    "chatgpt study questions",
-    "best chatgpt study prompts",
-    "chatgpt bible study prompts",
-    "chatgpt study guide prompts",
-    "chatgpt case study prompts"
+    "photo to video ai",
+    "photo to video ai free",
+    "photo to video ai free online",
+    "photo to video ai generator",
+    "photo to video ai app",
+    "photo to video ai free with prompt",
+    "photo to video ai free generator",
+    "photo to video ai free without login"
    ]
   },
   {
-   "seed": "claude code free tutorial",
-   "youtube": [
-    "claude code free tutorial",
-    "claude code tutorial free version",
-    "claude code free unlimited tutorial",
-    "claude code tutorial free code camp",
-    "free claude code tutorial github",
-    "claude code is now free forever full tutorial",
-    "free llm api claude code tutorial"
-   ],
-   "google": [
-    "claude code free tutorial",
-    "claude code free guide",
-    "claude code free lesson",
-    "free claude code tutorial for product managers",
-    "free claude code tutorial github",
-    "alishahryar1 free claude code tutorial",
-    "best free claude code tutorial"
-   ]
-  },
-  {
-   "seed": "meta muse ai whatsapp",
+   "seed": "Meta Muse AI WhatsApp",
    "youtube": [
     "meta muse ai whatsapp",
     "muse ai da meta no whatsapp como tirar",
@@ -319,397 +254,368 @@
    "google": [
     "meta muse ai whatsapp",
     "meta muse ai whatsapp messaging",
+    "meta ai und muse aus whatsapp entfernen",
     "meta ai und muse in whatsapp deaktivieren",
     "meta ai und muse bei whatsapp entfernen",
-    "meta ai und muse aus whatsapp entfernen",
-    "muse ai meta no whatsapp",
-    "meta ai und muse entfernen whatsapp"
+    "meta ai und muse entfernen whatsapp",
+    "meta ai und muse von whatsapp entfernen",
+    "muse ai meta no whatsapp"
    ]
   },
   {
-   "seed": "free ai certifications google",
+   "seed": "animated reel AI",
    "youtube": [
+    "ai animated reel",
+    "animation ai",
+    "animated reels kaise banaye",
+    "ai reel maker",
+    "ai video creator"
+   ],
+   "google": [
+    "animated reel ai",
+    "animated reel maker ai free",
+    "animated reel maker ai",
+    "ai animated reel generator"
+   ]
+  },
+  {
+   "seed": "free AI certifications",
+   "youtube": [
+    "free ai certifications",
+    "best free ai certification",
+    "5 free ai certifications",
     "free ai course"
    ],
    "google": [
-    "free ai certifications google",
-    "free ai google certification courses",
-    "free gen ai certification google",
-    "free generative ai certification google",
-    "free ai certification courses by google in india",
-    "free ai workshop with certificate google",
-    "free artificial intelligence course with certificate google"
+    "free ai certifications",
+    "free ai certifications online",
+    "free ai certifications by google",
+    "free ai certifications 2026",
+    "free ai certifications for beginners",
+    "free ai certifications for developers",
+    "free ai certifications from anthropic",
+    "free ai certifications claude"
    ]
   }
  ],
  "hashtags": [
   {
    "tag": "#Gemini",
-   "posts": 31,
-   "viewsPerHour": 82094
+   "posts": 30,
+   "viewsPerHour": 79335
   },
   {
    "tag": "#Tech",
-   "posts": 28,
-   "viewsPerHour": 80076
+   "posts": 25,
+   "viewsPerHour": 77426
   },
   {
    "tag": "#ChatGPT",
-   "posts": 56,
-   "viewsPerHour": 43091
+   "posts": 50,
+   "viewsPerHour": 41612
   },
   {
    "tag": "#aitools",
-   "posts": 125,
-   "viewsPerHour": 12812
-  },
-  {
-   "tag": "#jobs",
-   "posts": 38,
-   "viewsPerHour": 11487
+   "posts": 112,
+   "viewsPerHour": 41060
   },
   {
    "tag": "#aivideo",
-   "posts": 34,
-   "viewsPerHour": 11235
+   "posts": 26,
+   "viewsPerHour": 38074
+  },
+  {
+   "tag": "#claudeai",
+   "posts": 44,
+   "viewsPerHour": 35122
+  },
+  {
+   "tag": "#3DAnimation",
+   "posts": 3,
+   "viewsPerHour": 27625
+  },
+  {
+   "tag": "#jobs",
+   "posts": 39,
+   "viewsPerHour": 11410
   },
   {
    "tag": "#google",
    "posts": 39,
-   "viewsPerHour": 11213
+   "viewsPerHour": 11139
   },
   {
    "tag": "#tips",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#careers",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#iim",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#llm",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#agents",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#podcast",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#Entrepreneurship",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#interview",
-   "posts": 37,
-   "viewsPerHour": 11211
+   "posts": 38,
+   "viewsPerHour": 11137
   },
   {
    "tag": "#aishorts",
-   "posts": 7,
-   "viewsPerHour": 10259
+   "posts": 5,
+   "viewsPerHour": 9981
   },
   {
    "tag": "#claude",
-   "posts": 65,
-   "viewsPerHour": 7784
+   "posts": 66,
+   "viewsPerHour": 8117
   },
   {
    "tag": "#webdesign",
    "posts": 42,
-   "viewsPerHour": 6465
+   "viewsPerHour": 6660
   },
   {
-   "tag": "#claudeai",
-   "posts": 43,
-   "viewsPerHour": 5250
+   "tag": "#aihindi",
+   "posts": 15,
+   "viewsPerHour": 5718
+  },
+  {
+   "tag": "#TechShorts",
+   "posts": 7,
+   "viewsPerHour": 5431
+  },
+  {
+   "tag": "#googlegemini",
+   "posts": 7,
+   "viewsPerHour": 5275
   },
   {
    "tag": "#tricks",
    "posts": 3,
-   "viewsPerHour": 4806
+   "viewsPerHour": 4751
   },
   {
    "tag": "#studytips",
-   "posts": 5,
-   "viewsPerHour": 4651
-  },
-  {
-   "tag": "#threejs",
-   "posts": 13,
-   "viewsPerHour": 4008
-  },
-  {
-   "tag": "#freeaitools",
-   "posts": 29,
-   "viewsPerHour": 3341
-  },
-  {
-   "tag": "#aihindi",
-   "posts": 14,
-   "viewsPerHour": 3321
-  },
-  {
-   "tag": "#TechShorts",
-   "posts": 10,
-   "viewsPerHour": 3177
+   "posts": 4,
+   "viewsPerHour": 4631
   }
  ],
  "viral": [
   {
+   "title": "Claude se game banao, bina coding ke 🎮3 step me game ready 💀#claudeai #aitools #htmlgame #shorts",
+   "channel": "Juned Ai",
+   "url": "https://youtu.be/BA5OoqWWEBE",
+   "views": 884489,
+   "perHour": 2226,
+   "times": 191.9,
+   "hours": 397,
+   "short": true
+  },
+  {
    "title": "How to Use Claude Code for FREE | 7 Million Free Tokens Daily, No Credit Card",
    "channel": "11Aicode",
    "url": "https://youtu.be/JOfde3jqKug",
-   "views": 284824,
-   "perHour": 305,
-   "times": 183.8,
-   "hours": 933,
+   "views": 290896,
+   "perHour": 308,
+   "times": 176.1,
+   "hours": 945,
    "short": true
   },
   {
    "title": "3D Construction Company Website Made with Claude AI 🏗️",
    "channel": "WebLove",
    "url": "https://youtu.be/5C6shMOlN0w",
-   "views": 1846833,
-   "perHour": 2440,
-   "times": 132.7,
-   "hours": 757,
+   "views": 1862298,
+   "perHour": 2422,
+   "times": 133.2,
+   "hours": 769,
    "short": true
   },
   {
    "title": "Google Flow Turns Any Photo Into A Video | A Drone Shot",
    "channel": "AI Fiesta",
    "url": "https://youtu.be/Jy3_Jrud-Qk",
-   "views": 1192752,
-   "perHour": 1079,
-   "times": 111.9,
-   "hours": 1106,
+   "views": 1193417,
+   "perHour": 1068,
+   "times": 110.3,
+   "hours": 1118,
    "short": true
   },
   {
    "title": "अब Free में बनाओ Unlimited AI Videos 😱 Best AI Video Generator App | New Ai Tool Free",
    "channel": "Technical KrishRox",
    "url": "https://youtu.be/DezxCAulklI",
-   "views": 271690,
-   "perHour": 433,
-   "times": 107.4,
-   "hours": 628,
+   "views": 278294,
+   "perHour": 435,
+   "times": 108.6,
+   "hours": 640,
    "short": true
   },
   {
    "title": "🤯 Claude AI se YouTube ka kaam 10x aasan | Setup Guide #Shorts",
    "channel": "ebookwithrahull",
    "url": "https://youtu.be/OLZO8wvmOa4",
-   "views": 209460,
-   "perHour": 939,
-   "times": 100.8,
-   "hours": 223,
+   "views": 217022,
+   "perHour": 923,
+   "times": 103.5,
+   "hours": 235,
    "short": true
   },
   {
    "title": "ChatGPT Secret Codes Every Student Must Know🧠 #studytips #chatgpt",
    "channel": "Career with Pooja ",
    "url": "https://youtu.be/I2SJ3oVEhZ8",
-   "views": 2057502,
-   "perHour": 1513,
-   "times": 40.6,
-   "hours": 1360,
+   "views": 2084355,
+   "perHour": 1519,
+   "times": 41.1,
+   "hours": 1372,
    "short": true
   },
   {
    "title": "9 Free AI Tools That Can Replace Paid AI Tools (2026) | Claude Code Free Alternative #shorts",
    "channel": "11Aicode",
    "url": "https://youtu.be/1o1REZUclVo",
-   "views": 78900,
-   "perHour": 306,
-   "times": 50.9,
-   "hours": 258,
+   "views": 82966,
+   "perHour": 307,
+   "times": 50.2,
+   "hours": 270,
    "short": true
   },
   {
    "title": "This FREE Website Makes Your Exam Paper in 1 Minute 🤯 | Any Class, Any Chapter #shorts",
    "channel": "Shubham Setia",
    "url": "https://youtu.be/3LV-JY3-QXI",
-   "views": 1102391,
-   "perHour": 1128,
-   "times": 38.0,
-   "hours": 977,
+   "views": 1119388,
+   "perHour": 1132,
+   "times": 38.3,
+   "hours": 989,
    "short": true
   },
   {
    "title": "10 Things Meta Muse AI Can Do For You On WhatsApp! Meta Muse Features Explained 2027",
    "channel": "Kushal Arora",
    "url": "https://youtu.be/b0FC-AHBG3E",
-   "views": 85629,
-   "perHour": 322,
-   "times": 45.1,
-   "hours": 266,
+   "views": 88681,
+   "perHour": 319,
+   "times": 46.7,
+   "hours": 278,
    "short": true
   },
   {
    "title": "AI Se Animated Reel Kaise Banaye 🤯 | No Face, No Editing #Shorts",
    "channel": "ebookwithrahull",
    "url": "https://youtu.be/aoufscxI_RY",
-   "views": 72858,
-   "perHour": 269,
-   "times": 35.1,
-   "hours": 271,
+   "views": 76382,
+   "perHour": 270,
+   "times": 36.4,
+   "hours": 283,
    "short": true
   },
   {
    "title": "Claude Video Editing | 3 Free GitHub Repos That Turn Claude AI into a Video Editor #shorts",
    "channel": "11Aicode",
    "url": "https://youtu.be/WupHmUdLU7M",
-   "views": 54581,
-   "perHour": 99,
-   "times": 35.2,
-   "hours": 552,
+   "views": 57009,
+   "perHour": 101,
+   "times": 34.5,
+   "hours": 564,
    "short": true
   },
   {
    "title": "1 Click में 3 मिनट का AI Video बनाओ 🔥 Free & Unlimited AI Video Generator | Long Ai Video Generator",
    "channel": "Technical KrishRox",
    "url": "https://youtu.be/Nq_SN26zufc",
-   "views": 67203,
-   "perHour": 154,
-   "times": 26.6,
-   "hours": 435,
+   "views": 70855,
+   "perHour": 158,
+   "times": 27.7,
+   "hours": 447,
    "short": true
   },
   {
    "title": "ChatGPT se Exam ke Important Questions Nikalo 🤯 #shorts",
    "channel": "ebookwithrahull",
    "url": "https://youtu.be/uaF6et-36LQ",
-   "views": 45018,
-   "perHour": 226,
-   "times": 21.7,
-   "hours": 199,
+   "views": 46046,
+   "perHour": 218,
+   "times": 22.0,
+   "hours": 211,
    "short": true
   },
   {
-   "title": "अब Free में बनाओ Unlimited AI Videos 🔥 Free AI Video Generator | Free & Unlimited Ai Video Generator",
-   "channel": "Technical KrishRox",
-   "url": "https://youtu.be/S1t9j0AB3iE",
-   "views": 47743,
-   "perHour": 58,
-   "times": 18.9,
-   "hours": 819,
+   "title": "How To Build A Website With One Claude Prompt! No Coding Website Builder Using Claude AI 2027",
+   "channel": "Kushal Arora",
+   "url": "https://youtu.be/gLSgaqXrmZ8",
+   "views": 38143,
+   "perHour": 109,
+   "times": 20.1,
+   "hours": 349,
    "short": true
   }
  ],
  "shorts": [
   {
+   "title": "AI claude realistic video kaise banaye #claudeai #aivideo #aiprompt #3danimation #aitools",
+   "channel": "Make It Easy",
+   "url": "https://youtu.be/uD0bG8UbuWk",
+   "views": 2191581,
+   "perHour": 27596,
+   "times": 0,
+   "hours": 79,
+   "short": true
+  },
+  {
+   "title": "Trending My Travel Timeline 2026 Ai Video Editing | How to Make Timeline Video Google Map 2026 ",
+   "channel": "Jayanta Bhai",
+   "url": "https://youtu.be/J60Rr9QlEvk",
+   "views": 50843,
+   "perHour": 3221,
+   "times": 0,
+   "hours": 16,
+   "short": true
+  },
+  {
+   "title": "Trending My Travel Timeline 2026 Ai Video Editing | My Travel Timeline 2026 Ai Video Kaise Banaye | ",
+   "channel": "Robin editor yt",
+   "url": "https://youtu.be/MTHtOFQgjeA",
+   "views": 120563,
+   "perHour": 2020,
+   "times": 0,
+   "hours": 60,
+   "short": true
+  },
+  {
    "title": "Long AI Video Kaise Banaye (10 Min) Using Just 1 Click🔥| Ai Video Kaise Banaye || Ai Automation",
    "channel": "Rohittt F90 ",
    "url": "https://youtu.be/d3ATkKc1EDo",
-   "views": 823849,
-   "perHour": 1499,
+   "views": 873598,
+   "perHour": 1555,
    "times": 0,
-   "hours": 550,
-   "short": true
-  },
-  {
-   "title": "OpenAI Skydive Killer Is Here — And It's FREE! ⚡#Shorts",
-   "channel": "Trakin AI Hindi",
-   "url": "https://youtu.be/KjIZMSVoUtU",
-   "views": 154011,
-   "perHour": 944,
-   "times": 0,
-   "hours": 163,
-   "short": true
-  },
-  {
-   "title": "🔥 Unlimited AI Video Generator FREE Without Watermark | Best AI Video App | Ai Video Kaise Banaye",
-   "channel": "Tech Rush",
-   "url": "https://youtu.be/ETXrbWvBqzQ",
-   "views": 201114,
-   "perHour": 747,
-   "times": 0,
-   "hours": 269,
-   "short": true
-  },
-  {
-   "title": "2D Animation Video Kaise Banaye | ChatGPT + Claude #2DAnimation #AIVideo #CartoonVideo #ChatGPT",
-   "channel": "itsVeerOfficial",
-   "url": "https://youtu.be/JdiQQUXNANc",
-   "views": 214231,
-   "perHour": 464,
-   "times": 0,
-   "hours": 462,
-   "short": true
-  },
-  {
-   "title": "अब Free में बनाओ Unlimited AI Videos 😱 Best AI Video Generator App | New Ai Tool Free",
-   "channel": "Technical KrishRox",
-   "url": "https://youtu.be/DezxCAulklI",
-   "views": 271690,
-   "perHour": 433,
-   "times": 0,
-   "hours": 628,
-   "short": true
-  },
-  {
-   "title": "Best FREE AI Voice Generator 🔥 Realistic Text to Speech 😍",
-   "channel": "TALKONITESH ",
-   "url": "https://youtu.be/RXYYi10KDjU",
-   "views": 82592,
-   "perHour": 372,
-   "times": 0,
-   "hours": 222,
-   "short": true
-  },
-  {
-   "title": "Free AI Video Banane Ke Liye 3 Best Apps 🤯 #shorts",
-   "channel": "Apni Kahaniyaan",
-   "url": "https://youtu.be/csp9Tv9rx00",
-   "views": 137201,
-   "perHour": 353,
-   "times": 0,
-   "hours": 389,
-   "short": true
-  },
-  {
-   "title": "AI Se Indian Story Video Kaise Banaye? 🔥 Free AntiGravity AI Tutorial | Hindi",
-   "channel": "Technical Sourav ",
-   "url": "https://youtu.be/jmHzk57u8EM",
-   "views": 44670,
-   "perHour": 350,
-   "times": 0,
-   "hours": 127,
-   "short": true
-  },
-  {
-   "title": "Google ke 5 FREE AI Tools jo sabko pata hone chahiye 🤯 #shorts",
-   "channel": "Chetan Sharma",
-   "url": "https://youtu.be/k6Aa_jB0C6I",
-   "views": 169169,
-   "perHour": 339,
-   "times": 0,
-   "hours": 499,
-   "short": true
-  },
-  {
-   "title": "AI Voice Generator Tool Free in 2026 🔥 | Realistic AI Voice Text to Speech",
-   "channel": "Havi Decode",
-   "url": "https://youtu.be/jlBv2zAZAwY",
-   "views": 226112,
-   "perHour": 338,
-   "times": 0,
-   "hours": 670,
+   "hours": 562,
    "short": true
   }
  ],
@@ -718,7 +624,7 @@
   {
    "title": "Claude Opus 5.6 आ गया: Images, Videos, 3D सब #Claude #newai #viral #AI",
    "url": "https://youtu.be/KjJCi0LvH0Q",
-   "views": 345,
+   "views": 346,
    "likes": 0,
    "comments": 0,
    "where": "Our YouTube"
@@ -750,7 +656,7 @@
   {
    "title": "ElevenLabs को भूल जाओ! Try This Free AI Tool #Shorts #voicecloning #AI",
    "url": "https://youtu.be/AbyB-gwc0KQ",
-   "views": 131,
+   "views": 132,
    "likes": 0,
    "comments": 0,
    "where": "Our YouTube"
@@ -760,14 +666,20 @@
   {
    "id": "free",
    "name": "FREE वाला title",
-   "lift": 1.72,
-   "videos": 98
+   "lift": 1.89,
+   "videos": 93
   },
   {
    "id": "number",
    "name": "title में संख्या",
-   "lift": 1.16,
-   "videos": 351
+   "lift": 1.22,
+   "videos": 331
+  },
+  {
+   "id": "product",
+   "name": "मशहूर AI का नाम वाला title",
+   "lift": 1.15,
+   "videos": 248
   },
   {
    "id": "hindi",
@@ -779,342 +691,319 @@
    "id": "question",
    "name": "सवाल वाला title",
    "lift": 1.0,
-   "videos": 248
+   "videos": 241
   },
   {
    "id": "emoji",
    "name": "title में emoji",
    "lift": 1.0,
-   "videos": 426
-  },
-  {
-   "id": "product",
-   "name": "मशहूर AI का नाम वाला title",
-   "lift": 1.0,
-   "videos": 275
+   "videos": 409
   },
   {
    "id": "short",
    "name": "50 अक्षर से छोटा title",
    "lift": 0.82,
-   "videos": 349
+   "videos": 317
   }
  ],
  "competitors": [
   {
    "name": "TechAkshay 2.0",
-   "subs": 458000,
-   "normal": 909419,
+   "subs": 460000,
+   "normal": 873744,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "I Tried To Fool AI in 30 Seconds: Gone Wrong 🤯🤖 #ai #gemini #chatgpt #tech #yt",
     "channel": "TechAkshay 2.0",
     "url": "https://youtu.be/WxQfn2p_mZw",
-    "views": 8911779,
-    "perHour": 10074,
-    "times": 9.8,
-    "hours": 885,
+    "views": 8928542,
+    "perHour": 9958,
+    "times": 10.2,
+    "hours": 897,
     "short": true
    }
   },
   {
    "name": "Shubham Setia",
-   "subs": 94500,
-   "normal": 29048,
+   "subs": 95700,
+   "normal": 29194,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "10 Free Skills Every Girl Can Learn From Home 💪 #shorts",
     "channel": "Shubham Setia",
     "url": "https://youtu.be/w1eMIZqUbn0",
-    "views": 4066643,
-    "perHour": 2539,
-    "times": 140.0,
-    "hours": 1602,
+    "views": 4068087,
+    "perHour": 2521,
+    "times": 139.3,
+    "hours": 1614,
     "short": true
    }
   },
   {
    "name": "Techno Ruhez",
    "subs": 4370000,
-   "normal": 223903,
+   "normal": 242687,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "₹100 Mein Apple Airpods Max ! WTF 🤯 #shorts",
     "channel": "Techno Ruhez",
     "url": "https://youtu.be/cKI7EBXv2qQ",
-    "views": 1487818,
-    "perHour": 2060,
-    "times": 6.6,
-    "hours": 722,
+    "views": 1507107,
+    "perHour": 2053,
+    "times": 6.2,
+    "hours": 734,
     "short": true
    }
   },
   {
    "name": "Kushal Arora",
    "subs": 37000,
-   "normal": 1898,
+   "normal": 1899,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "ChatGPT Can Now Guess Your Password?! 5 Scary Things GPT-6.3 Astra Can Do | ChatGPT Astra 6.3 2027",
     "channel": "Kushal Arora",
     "url": "https://youtu.be/6aQ8GuX9_s0",
-    "views": 135844,
-    "perHour": 480,
-    "times": 71.6,
-    "hours": 283,
+    "views": 138169,
+    "perHour": 468,
+    "times": 72.8,
+    "hours": 295,
     "short": true
    }
   },
   {
    "name": "Trakin AI Hindi",
-   "subs": 24400,
-   "normal": 154011,
+   "subs": 24700,
+   "normal": 97704,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Gemini Ka Ye Feature 99% Log Use Nahi Kar Rahe! #Shorts",
     "channel": "Trakin AI Hindi",
     "url": "https://youtu.be/vM2aNwBI_4I",
-    "views": 283955,
+    "views": 294106,
     "perHour": 840,
-    "times": 1.8,
-    "hours": 338,
+    "times": 3.0,
+    "hours": 350,
     "short": true
    }
   },
   {
    "name": "AI Fiesta",
-   "subs": 226000,
-   "normal": 10661,
+   "subs": 227000,
+   "normal": 10819,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Google Flow Turns Any Photo Into A Video | A Drone Shot",
     "channel": "AI Fiesta",
     "url": "https://youtu.be/Jy3_Jrud-Qk",
-    "views": 1192752,
-    "perHour": 1079,
-    "times": 111.9,
-    "hours": 1106,
+    "views": 1193417,
+    "perHour": 1068,
+    "times": 110.3,
+    "hours": 1118,
     "short": true
    }
   },
   {
    "name": "Career with Pooja ",
-   "subs": 184000,
-   "normal": 50716,
+   "subs": 185000,
+   "normal": 50760,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "SECRET STUDY TIPS to Score 95%+ in Exams🔥 #studymotivation",
     "channel": "Career with Pooja ",
     "url": "https://youtu.be/2fZsgRAKmCU",
-    "views": 2179049,
-    "perHour": 3807,
-    "times": 43.0,
-    "hours": 572,
+    "views": 2208170,
+    "perHour": 3778,
+    "times": 43.5,
+    "hours": 584,
     "short": true
    }
   },
   {
    "name": "Sakcham ",
    "subs": 1350000,
-   "normal": 87019,
+   "normal": 87022,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "If, I Guess Your Name 😱 Then You're Out ⁉️ #shorts",
     "channel": "Sakcham ",
     "url": "https://youtu.be/GtM8_XXFMM0",
-    "views": 905152,
-    "perHour": 2104,
+    "views": 905182,
+    "perHour": 2047,
     "times": 10.4,
-    "hours": 430,
+    "hours": 442,
     "short": true
    }
   },
   {
    "name": "Abhijay Arora",
-   "subs": 113000,
-   "normal": 15164,
+   "subs": 114000,
+   "normal": 17962,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "I Ranked ALL Remote Job Portals",
     "channel": "Abhijay Arora",
     "url": "https://youtu.be/Q8KB16Ntchs",
-    "views": 198767,
-    "perHour": 5417,
-    "times": 13.1,
-    "hours": 37,
+    "views": 237775,
+    "perHour": 4883,
+    "times": 13.2,
+    "hours": 49,
     "short": true
    }
   },
   {
    "name": "ezCommit",
-   "subs": 338000,
-   "normal": 41176,
+   "subs": 339000,
+   "normal": 43244,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Make Money From YouTube Clips Using Claude + OpusClip | Comment \"CLIP\"",
     "channel": "ezCommit",
     "url": "https://youtu.be/P6hhEeyddSM",
-    "views": 1598089,
-    "perHour": 1555,
-    "times": 38.8,
-    "hours": 1028,
+    "views": 1631830,
+    "perHour": 1570,
+    "times": 37.7,
+    "hours": 1040,
     "short": true
    }
   },
   {
    "name": "Abhi Earns",
    "subs": 181000,
-   "normal": 761,
+   "normal": 501,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "How to Make 2D Moral Story Animation Videos with Gemini (FREE) Hindi Kahaniya Ai Video Kaise Banaye",
     "channel": "Abhi Earns",
     "url": "https://youtu.be/3yPJJTGMDrw",
-    "views": 5045,
-    "perHour": 16,
-    "times": 6.6,
-    "hours": 318,
+    "views": 5086,
+    "perHour": 15,
+    "times": 10.2,
+    "hours": 330,
     "short": true
    }
   },
   {
    "name": "WebLove",
    "subs": 11900,
-   "normal": 13918,
+   "normal": 13978,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "3D Construction Company Website Made with Claude AI 🏗️",
     "channel": "WebLove",
     "url": "https://youtu.be/5C6shMOlN0w",
-    "views": 1846833,
-    "perHour": 2440,
-    "times": 132.7,
-    "hours": 757,
+    "views": 1862298,
+    "perHour": 2422,
+    "times": 133.2,
+    "hours": 769,
     "short": true
    }
   },
   {
    "name": "11Aicode",
-   "subs": 4460,
-   "normal": 1550,
+   "subs": 4550,
+   "normal": 1652,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "How to Use Claude Code for FREE | 7 Million Free Tokens Daily, No Credit Card",
     "channel": "11Aicode",
     "url": "https://youtu.be/JOfde3jqKug",
-    "views": 284824,
-    "perHour": 305,
-    "times": 183.8,
-    "hours": 933,
+    "views": 290896,
+    "perHour": 308,
+    "times": 176.1,
+    "hours": 945,
     "short": true
    }
   },
   {
    "name": "ebookwithrahull",
-   "subs": 4710,
-   "normal": 2077,
+   "subs": 4820,
+   "normal": 2096,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "🤯 Claude AI se YouTube ka kaam 10x aasan | Setup Guide #Shorts",
     "channel": "ebookwithrahull",
     "url": "https://youtu.be/OLZO8wvmOa4",
-    "views": 209460,
-    "perHour": 939,
-    "times": 100.8,
-    "hours": 223,
-    "short": true
-   }
-  },
-  {
-   "name": "Kulvant Sagar",
-   "subs": 8160,
-   "normal": 3291,
-   "unit": "views",
-   "shorts": 100,
-   "best": {
-    "title": "Sourav Joshi Ne Defender Se ₹76 Lakh Kama Liye? #shorts #souravjoshivlogs #youtubeincome",
-    "channel": "Kulvant Sagar",
-    "url": "https://youtu.be/wgtuRrRoTnc",
-    "views": 46544,
-    "perHour": 1814,
-    "times": 14.1,
-    "hours": 26,
+    "views": 217022,
+    "perHour": 923,
+    "times": 103.5,
+    "hours": 235,
     "short": true
    }
   },
   {
    "name": "Juned Ai",
-   "subs": 9980,
-   "normal": 4589,
+   "subs": 10100,
+   "normal": 4608,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Claude se game banao, bina coding ke 🎮3 step me game ready 💀#claudeai #aitools #htmlgame #shorts",
     "channel": "Juned Ai",
     "url": "https://youtu.be/BA5OoqWWEBE",
-    "views": 872664,
-    "perHour": 2264,
-    "times": 190.2,
-    "hours": 385,
+    "views": 884489,
+    "perHour": 2226,
+    "times": 191.9,
+    "hours": 397,
     "short": true
    }
   },
   {
    "name": "Technical KrishRox",
-   "subs": 5240,
-   "normal": 2530,
+   "subs": 5310,
+   "normal": 2562,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "अब Free में बनाओ Unlimited AI Videos 😱 Best AI Video Generator App | New Ai Tool Free",
     "channel": "Technical KrishRox",
     "url": "https://youtu.be/DezxCAulklI",
-    "views": 271690,
-    "perHour": 433,
-    "times": 107.4,
-    "hours": 628,
+    "views": 278294,
+    "perHour": 435,
+    "times": 108.6,
+    "hours": 640,
     "short": true
    }
   },
   {
    "name": "TheeTube",
    "subs": 1060000,
-   "normal": 2098,
+   "normal": 2189,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Aadhar card me email id kaise jode | How to update email id in aadhar online | Aadhar email change",
     "channel": "TheeTube",
     "url": "https://youtu.be/QNIUi0hR2Yg",
-    "views": 249727,
-    "perHour": 1297,
-    "times": 119.0,
-    "hours": 193,
+    "views": 271023,
+    "perHour": 1325,
+    "times": 123.8,
+    "hours": 205,
     "short": true
    }
   }
  ],
  "advice": [
-  "FREE वाले title के Shorts बाकी Shorts से 1.72 गुना चले (98 videos पर मापा गया)।",
-  "“3D Construction Company Website Made with Claude AI 🏗️” के आधार पर Title में Construction या 3D Website जैसे वास्तविक उदाहरण का नाम लिखें, इससे व्यूअर्स को भरोसा और स्पष्टता मिलती है।",
-  "“अब Free में बनाओ Unlimited AI Videos 😱 Best AI Video Generat” के अनुसार Reel का Hook 1 Click में Unlimited Video जैसे शब्द और शॉक इमोजी 😱 के साथ शुरू करें ताकि लोग रुककर देखें।",
-  "“Use These 10 ChatGPT Prompts to Study Like a Topper🔥” का ध्यान रखते हुए Study वीडियो में '10 Prompts' जैसा नंबर इस्तेमाल करें, क्योंकि डाटा के मुताबिक टाइटल में Number से reach बढ़ती है।",
-  "“5 Free AI Certifications You Can Finish in 5 Days 🎓 (Microso” के आधार पर Thumbnail में Microsoft और Google जैसे पहचाने जाने वाले ब्रांड्स के नाम स्पष्ट रखें ताकि क्लिक रेट बेहतर हो सके।",
-  "“Best FREE AI Voice Generator 🔥 Realistic Text to Speech 😍” के अनुसार अगर कोई टूल 100% नि:शुल्क है, तो Title और Caption में Free लिखना न भूलें क्योंकि फ्री शब्द से 1.72x अधिक रीच मिलती है।"
+  "FREE वाले title के Shorts बाकी Shorts से 1.89 गुना चले (93 videos पर मापा गया)।",
+  "Reel के title में 'free' शब्द का इस्तेमाल करें क्योंकि यह दर्शकों को सबसे ज्यादा आकर्षित करता है। “How to Use Claude Code for FREE | 7 Million Free Tokens Dail”",
+  "शुरुआत में कोई अनोखा number या अंक दिखाएं ताकि viewer तुरंत रुक जाए। “ChatGPT Secret Codes Every Student Must Know🧠”",
+  "Thumbnail और hook में product का नाम साफ-साफ अंग्रेजी अक्षरों में लिखें। “How To Build A Website With One Claude Prompt! No Coding Web”",
+  "Hindi भाषा का सरल प्रयोग करें ताकि young creators और students आसानी से समझ सकें। “This FREE Website Makes Your Exam Paper in 1 Minute 🤯 | Any ”",
+  "Video के शुरू में एक सवाल पूछें जिससे engagement और watch time बढ़े। “Use These 10 ChatGPT Prompts to Study Like a Topper🔥”"
  ],
  "seo": [
   {
