@@ -1,0 +1,61 @@
+{
+ "tool": "FilmCraft",
+ "title": "FilmCraft: Free Open-Source Video Editor",
+ "url": "https://github.com/storytold/filmcraft",
+ "note": "यह Windows, macOS, Linux या browser में चलेगा। Rust और Cargo की ज़रूरत हो सकती है।",
+ "intro": "इस guide के end तक तुम FilmCraft (एक free open-source video editor) को अपने laptop या browser में चला लोगे और अपनी पहली video edit, color grade, और export कर पाओगे।\nसाथ ही तुम इसे MCP server या control channel के ज़रिए Claude जैसे AI agent से connect करके directly commands चलवाना भी सीख जाओगे।",
+ "steps": [
+  {
+   "title": "FilmCraft को Launch करो",
+   "text": "Desktop app चलाने के लिए terminal में `cargo run --release -p filmcraft` run करो, और अगर demo project देखना हो तो `--demo` flag लगाओ। ये macOS, Windows और Linux पर native चलता है, और WebAssembly के ज़रिए browser (`apps/filmcraft-web`) में भी चलता है।"
+  },
+  {
+   "title": "Timeline और Workspaces समझो",
+   "text": "अपनी clips को bins में रखो जहाँ thumbnails दिखते हैं, और Source व Program monitors का इस्तेमाल करो। तुम्हें Editing, Assembly, Color, Effects, और Audio workspaces मिलते हैं, और हर panel को जहाँ चाहो वहाँ dock कर सकते हो।"
+  },
+  {
+   "title": "Editing और Trimming करो",
+   "text": "Source monitor में In और Out mark करो, फिर insert (`,`) या overwrite (`.`) से patched tracks पर रखो। Cut लगाने के लिए `⌘K`, playhead तक ripple-trim करने के लिए `Q` और `W`, और playback के साथ live dynamic trimming के लिए `L`, `J`, `K` keys use करो।"
+  },
+  {
+   "title": "Color Grading करो",
+   "text": "Color workspace खोलो और waveform व vectorscope देखकर Basic Correction, Curves, Color Wheels, HSL Secondary और Vignette से look सेट करो। Creative section में पहले से आठ built-in looks भी मिलते हैं जिनका intensity तुम control कर सकते हो।"
+  },
+  {
+   "title": "Effects, Titles और Audio जोड़ो",
+   "text": "Video Effects bin में 90 से ज़्यादा effects (16 categories में) और लगभग 30 transitions हैं, जिन्हें तुम keyframing और value/velocity graphs के साथ animate कर सकते हो। Titles के लिए Program monitor पर Type, Shape और Pen tools use करो, और sound के लिए Audio Track Mixer व Audio Clip Mixer (EQ, DeNoise, DeHummer के साथ) चलाओ।"
+  },
+  {
+   "title": "AI Agent (Claude) Connect करो",
+   "text": "App को JSON-lines control server के साथ चलाने के लिए `cargo run --release -p filmcraft -- --control 9886` run करो, या बिना window वाले MCP server के लिए `cargo run --release -p filmcraft-cli -- mcp --headless` चलाओ। सभी 650+ engine commands देखने के लिए `cargo run --release -p filmcraft-cli -- commands` use करो।"
+  },
+  {
+   "title": "Video Export करो",
+   "text": "Edit पूरा होने पर Export mode में जाओ और अपना video H.264 MP4 (AAC audio के साथ), Apple ProRes 422 HQ, animated GIF, PNG sequence, या WAV में render करो। ये background jobs के रूप में progress और cancel के साथ चलता है, ताकि render के दौरान भी तुम editing जारी रख सको।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Timeline पर clip place करने के लिए",
+   "text": "FilmCraft control channel या MCP server का use करके `engine.execute` से `timeline.place` command चलाओ। Item `[item_id]` को track `[V1]` पर `[0]` seconds पर place करो, जहाँ sourceIn `[284298240000000]` और duration `[1270080000000]` हो।"
+  },
+  {
+   "use": "Clip पर Color Grading curve apply करने के लिए",
+   "text": "FilmCraft में `engine.execute` से `effects.setParam` command चलाओ। Clip `[87]` पर effect `lumetri` के param `curve_luma` को `[[0,0],[0.25,0.21],[0.75,0.82],[1,1]]` पर सेट करो ताकि `[तुम्हारा मनचाहा look]` मिले।"
+  },
+  {
+   "use": "Current frame का screenshot लेकर check करने के लिए",
+   "text": "FilmCraft में `ui.screenshot` method call करो और image को `[frame.png]` path पर save करो। फिर मुझे बताओ कि `[इस edit या color grade]` में क्या सुधार किया जा सकता है।"
+  },
+  {
+   "use": "नए workflow के लिए commands ढूँढने के लिए",
+   "text": "FilmCraft में `[मेरी video editing task, जैसे clip cut करना या audio mix करना]` के लिए कौन से engine commands सबसे useful हैं? `filmcraft-cli commands` की list के हिसाब से मुझे step-by-step plan दो।"
+  }
+ ],
+ "tips": [
+  "अपने हिसाब से keys सेट करने के लिए `⌥⌘K` दबाकर Keyboard Shortcuts editor खोलो, जहाँ standard NLE key layouts के presets भी मिलते हैं।",
+  "Work खोने की tension मत लो—FilmCraft में atomic saves, auto-save, और हर edit के लगभग एक सेकंड बाद लिखा जाने वाला crash-recovery journal है।",
+  "Sequence review notes export करने के लिए **Markers ▸ Export Markers as CSV…** option का इस्तेमाल करो।",
+  "अगर तुम्हें browser में चलाना हो, तो हर release के साथ `filmcraft-web- .zip` मिलता है और पूरी detail `docs/web.md` में है।"
+ ]
+}
