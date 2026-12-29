@@ -1,0 +1,52 @@
+{
+ "tool": "Scholar Board",
+ "title": "Scholar Board: AI Study Copilot for Students",
+ "url": "https://github.com/Donglai-Wang/scholar-board",
+ "note": "Windows 10/11 या macOS 13+ computer पर download करें, AI features के लिए API key चाहिए।",
+ "intro": "इस guide के end तक तुम्हारे laptop में Scholar Board (open-source desktop app) पूरी तरह setup होगा, जिसमें तुम अपने GPA, timetable, notes और assignments एक ही जगह track कर सकोगे। साथ ही तुम अपनी API key जोड़कर AI features जैसे photo-to-notes और Scholar AI को भी चला पाओगे।",
+ "steps": [
+  {
+   "title": "App Download और Install करो",
+   "text": "Releases page से अपने system के हिसाब से file download करो: Windows 10/11 (x64) के लिए `ScholarBoard-x.y.z-setup.exe` और macOS 13+ के लिए `ScholarBoard-x.y.z-mac-universal.dmg`। Windows पर अगर 'Windows protected your PC' आए, तो More info → Run anyway पर click करो; macOS पर app को Applications में drag करके System Settings → Privacy & Security में 'Open Anyway' दबाओ।"
+  },
+  {
+   "title": "Demo Data के साथ App खोलो",
+   "text": "App पहली बार खोलने पर welcome page पर तुम्हें demo data try करने का option मिलेगा। बिना Canvas account के भी तुम इस demo mode में GPA, timetable, notes और बाकी सारे features देख सकते हो।"
+  },
+  {
+   "title": "Canvas Connect करो (या Manual Add करो)",
+   "text": "App के अंदर Settings → Data → Connect Canvas में जाओ और अपने school का Canvas URL और अपना access token डालो। इससे तुम्हारे courses, grades और assignments खुद sync हो जाएंगे; अगर Canvas नहीं है, तो तुम courses और tasks manually भी add कर सकते हो।"
+  },
+  {
+   "title": "AI के लिए API Key सेट करो",
+   "text": "AI features चलाने के लिए Settings → AI में अपनी API key भरो: text features (briefing, notice parsing, notes, quizzes, Scholar AI) के लिए DeepSeek key, और handwritten notes की photo से text निकालने के लिए Zhipu Open Platform (GLM-4.5V) की key। तुम्हारी keys तुम्हारे computer में locally encrypt होकर save होती हैं।"
+  },
+  {
+   "title": "Notes, Timetable और GPA Use करो",
+   "text": "यह open-source desktop app (GPA, timetable, notes) बिल्कुल free है, और बिना API key डाले भी तुम्हारे non-AI features जैसे grades, timetable और notes आराम से चलते हैं। Notes section में तुम handwritten notes की photo खींचकर digital notes और mind map बना सकते हो, और target calculator से देख सकते हो कि A लाने के लिए कितने marks चाहिए।"
+  },
+  {
+   "title": "Scholar AI से Revision Plan बनवाओ",
+   "text": "Scholar AI तुम्हारे timetable, to-dos, grades और weak points को पढ़कर जवाब देता है। जब भी वह नया to-do या revision slot suggest करेगा, तो पहले एक suggestion card दिखाएगा—तुम्हारे confirm करने पर ही वह schedule में जुड़ेगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Scholar AI से अगले हफ्ते का revision plan बनवाने के लिए",
+   "text": "मेरा अगले हफ्ते का timetable और pending assignments check करो, और [subject name] के exam के लिए मेरे free slots में revision schedule suggest करो।"
+  },
+  {
+   "use": "Teacher के message या notice को to-do list में बदलने के लिए",
+   "text": "इस teacher notice को पढ़कर course name और deadline के साथ to-do items में तोड़ दो: [यहाँ notice paste करो]।"
+  },
+  {
+   "use": "Notes से practice quiz और weak points निकालने के लिए",
+   "text": "मेरे [topic name] के notes के basis पर AP-style multiple choice questions बनाओ और मुझे बताओ कि मुझे किन concepts पर ज़्यादा ध्यान देना चाहिए।"
+  }
+ ],
+ "tips": [
+  "तुम्हारा सारा data सिर्फ तुम्हारे computer (IndexedDB) में save रहता है, और कोई central server नहीं है।",
+  "AI features use करते समय सिर्फ उसी एक चीज़ (जैसे एक notice या एक note page) का content DeepSeek या Zhipu को भेजा जाता है।",
+  "अभी grading rules और timetable presets SNA school के हैं; अगर तुम्हारा school अलग है, तो तुम source code में `grading.ts` और `timetable.ts` को edit कर सकते हो।"
+ ]
+}
