@@ -259,5 +259,15 @@
   "kind": "tool",
   "area": "work",
   "style": 3
+ },
+ {
+  "key": "colingpt9/clips-studio",
+  "id": "20261230-140959",
+  "title": "Free AI Video Clipper & Editor: Clips Kitty",
+  "keyword": "DM",
+  "url": "https://github.com/ColinGPT9/clips-studio",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]

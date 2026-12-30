@@ -1,0 +1,56 @@
+{
+ "tool": "Clips Kitty",
+ "title": "Free AI Video Clipper & Editor: Clips Kitty",
+ "url": "https://github.com/ColinGPT9/clips-studio",
+ "note": "अपने PC पर run करें, कोई subscription या AI fee नहीं है।",
+ "intro": "इस guide को follow करके तुम अपने PC पर Clips Kitty setup कर पाओगे और लंबे videos से 9:16 vertical Reels और Shorts बना सकोगे।\nआखिर में तुम्हारे पास word-synced captions, titles, descriptions और hashtags के साथ ready-to-post clips का folder होगा।",
+ "steps": [
+  {
+   "title": "Clips Kitty install करो",
+   "text": "सबसे पहले अपने PC पर Clips Kitty का installer download करके run करो। यह एक free AI video clipper and editor है, और इसके साथ Clips Kitty Editor भी पहले से आता है।"
+  },
+  {
+   "title": "अपना AI model चुनो",
+   "text": "Default रूप से यह तुम्हारे PC पर ही local AI (जैसे Ollama और faster-whisper) से चलता है। अगर तुम्हारा PC पुराना है, तो तुम OpenRouter account से OAuth के ज़रिए sign in करके cloud AI भी चुन सकते हो।"
+  },
+  {
+   "title": "Video link या file डालो",
+   "text": "App में अपना YouTube, Twitch या Kick का link paste करो, या अपने PC से कोई local video file चुनो। इसके बाद Clips Kitty अपने आप transcription और AI video analysis शुरू कर देगा।"
+  },
+  {
+   "title": "AI Chat से instructions दो",
+   "text": "Top right में AI Chat button या Ctrl+Alt+I दबाकर AI Chat panel खोलो। यहाँ तुम एक sentence में बता सकते हो कि किस तरह के moments चाहिए और captions कैसे दिखने चाहिए।"
+  },
+  {
+   "title": "Clips Kitty Editor में review करो",
+   "text": "Clips बनने के बाद उन्हें Clips Kitty Editor में खोलकर timeline पर check करो। तुम यहाँ captions की गलतियाँ सुधार सकते हो, framing बदल सकते हो, और Animations tab से subscribe button या lower thirds जोड़ सकते हो।"
+  },
+  {
+   "title": "Translate, dub और export करो",
+   "text": "अगर चाहो तो अपने clips को 19 languages में translate, subtitle या dub कर सकते हो और burn करने से पहले captions review कर सकते हो। सब सही लगने पर clips को folder में export करो या सीधे YouTube, TikTok और Instagram पर publish करो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "किसी stream से खास moment और caption style के साथ clips बनाने के लिए",
+   "text": "Clip [this stream/video link], make sure you include [when I died to the boss / the best moment], with [big yellow captions]"
+  },
+  {
+   "use": "Gaming या reaction video में animation जोड़ने के लिए",
+   "text": "Find the best [gaming/funny] moments from [video link] and add a [GG pop / subscribe button] animation"
+  },
+  {
+   "use": "Podcast या talking-head video से 9:16 clips निकालने के लिए",
+   "text": "Create vertical 9:16 clips from [podcast video link] focusing on [topic name] with [white] word-synced captions"
+  },
+  {
+   "use": "Clip को दूसरी language में translate या dub करने के लिए",
+   "text": "Translate and dub this clip into [Hindi / Spanish] and let me review the captions before burning"
+  }
+ ],
+ "tips": [
+  "AI Chat इस्तेमाल करने के लिए Gemma 4 model चुनना ज़रूरी है, तभी यह तुम्हारे instructions के हिसाब से options set कर पाएगा।",
+  "अगर तुम्हारे video में दो लोग बात कर रहे हैं, तो तुम दूसरे speaker के captions का color अलग रख सकते हो।",
+  "Export करने से पहले Clips Kitty Editor में captions को line by line ज़रूर check करो ताकि कोई transcription mistake न रहे।"
+ ]
+}
