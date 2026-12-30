@@ -295,5 +295,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhkIAeWubTo/",
   "fb_story": "1914066743277539",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4063408412195165710"
+ },
+ {
+  "id": "20261227-201614",
+  "day": "2026-12-30",
+  "at": "2026-12-30T19:04:54.316307+05:30",
+  "title": "Claude Opus 5.5 से Free Video Prompts!",
+  "keyword": "DM",
+  "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+  "tool": "awesome-opus5-5-videos",
+  "dm": "awesome-opus5-5-videos की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261227-201614\n\nOfficial link: https://github.com/yihui-dev/awesome-opus5-5-videos\n\nℹ️ MIT license वाला repo है; prompts Claude Opus 5.5 या किसी AI agent में paste करके use करें।",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261227-201614",
+  "fb_reel": "https://www.facebook.com/reel/1077597978723404/",
+  "ig_reel": "https://www.instagram.com/reel/DhkxMvIutpi/",
+  "fb_story": "2403147543852035",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4063589607215086463"
  }
 ]
