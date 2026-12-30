@@ -1,0 +1,48 @@
+{
+ "tool": "UI UX Pro Max",
+ "title": "AI से Pro UI/UX Design System बनाओ Free में!",
+ "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+ "note": "Computer पर Node.js और कोई AI coding assistant (जैसे Cursor या Gemini CLI) चाहिए।",
+ "intro": "UI UX Pro Max के साथ अब तुम अपनी website के लिए professional design system बना सकते हो। इस guide के बाद तुम्हारे पास colors, fonts और UI styles का पूरा blueprint तैयार होगा।",
+ "steps": [
+  {
+   "title": "Tool Setup",
+   "text": "सबसे पहले `npm install -g ui-ux-pro-max-cli` command run करके CLI को globally install करो।"
+  },
+  {
+   "title": "AI Assistant Connect",
+   "text": "अपने project folder में जाकर `uipro init --ai [assistant name]` command चलाओ (जैसे cursor, claude, या copilot) ताकि tool setup हो जाए।"
+  },
+  {
+   "title": "Design System Generator",
+   "text": "इस tool का Basic Version (Design System Generator) use करो जो totally free और open-source है।"
+  },
+  {
+   "title": "AI Tool Select",
+   "text": "अपनी पसंद का AI tool select करो जो तुम्हारे project के requirements को analyze करेगा।"
+  },
+  {
+   "title": "Command Run",
+   "text": "सिंपल command run करते ही यह 80 UI styles, 194 color palettes और 74 fonts में से best match ढूँढकर design ready कर देगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Industry-specific design system generate करने के लिए",
+   "text": "Build a landing page for my [industry name, e.g., beauty spa or SaaS project]"
+  },
+  {
+   "use": "Specific tech stack के साथ design rules पाने के लिए",
+   "text": "Generate a design system for a [product type] using [tech stack, e.g., React or Tailwind]"
+  },
+  {
+   "use": "Visual style apply करने के लिए",
+   "text": "Recommend a UI style and color palette for a [project type] following [style name, e.g., Glassmorphism]"
+  }
+ ],
+ "tips": [
+  "Prompt में अपनी industry का नाम ज़रूर लिखो ताकि AI तुम्हें exact reasoning rules और anti-patterns बता सके।",
+  "Design system में Accessibility का ध्यान रखें, जैसे light mode में text contrast कम से कम 4.5:1 होना चाहिए।",
+  "Interactive elements के लिए हमेशा `cursor-pointer` का इस्तेमाल करें और icons के लिए SVG (Heroicons/Lucide) use करें।"
+ ]
+}
