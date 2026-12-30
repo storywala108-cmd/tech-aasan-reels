@@ -280,5 +280,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhiMasNyruM/",
   "fb_story": "4750226745255170",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4062865018478680553"
+ },
+ {
+  "id": "20261226-203649",
+  "day": "2026-12-30",
+  "at": "2026-12-30T13:04:53.274848+05:30",
+  "title": "Dossier: Free Self-Hosted Resume & Job Search Tool",
+  "keyword": "DM",
+  "url": "https://github.com/AienTech/dossier",
+  "tool": "Dossier",
+  "dm": "Dossier की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261226-203649\n\nOfficial link: https://github.com/AienTech/dossier\n\nℹ️ Computer पर Docker या Desktop app और Ollama जैसे free local model की जरूरत होगी",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261226-203649",
+  "fb_reel": "https://www.facebook.com/reel/1001845942785041/",
+  "ig_reel": "https://www.instagram.com/reel/DhkIAeWubTo/",
+  "fb_story": "1914066743277539",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4063408412195165710"
  }
 ]
