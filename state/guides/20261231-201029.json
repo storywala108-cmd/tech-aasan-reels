@@ -1,0 +1,56 @@
+{
+ "tool": "html-video",
+ "title": "HTML Code से Free MP4 Video बनाओ!",
+ "url": "https://github.com/nexu-io/html-video",
+ "note": "Node.js 20+, pnpm, ffmpeg, Playwright Chromium, executable agent CLI or API key necessary.",
+ "intro": "इस guide के अंत में तुम अपने laptop पर html-video setup कर चुके होगे और prompt या link से real MP4 video export कर पाओगे।\nतुम बिना किसी video editing software के HTML to MP4 video generation free में use करके storyboarded video बना सकोगे।",
+ "steps": [
+  {
+   "title": "Prerequisites check करो",
+   "text": "अपने machine पर Node.js 20+ और pnpm 9+ check करने के लिए `node --version` और `pnpm --version` run करो। साथ ही ffmpeg verify करो और Chromium setup करने के लिए command `npx playwright install chromium` चलाओ।"
+  },
+  {
+   "title": "Install और build करो",
+   "text": "Dependencies install करने के लिए `pnpm install` command run करो। इसके बाद project build करने के लिए `pnpm -r build` चलाओ।"
+  },
+  {
+   "title": "Local studio start करो",
+   "text": "Browser UI launch करने के लिए `node packages/cli/dist/bin.js studio` run करो। यह studio तुम्हारे browser में http://127.0.0.1:3071 पर open हो जाएगा।"
+  },
+  {
+   "title": "Coding agent select करो",
+   "text": "Studio के top bar से अपना active coding agent switch करो। Open Design (Vela), Windsurf CLI, Claude Code या Cursor Agent जैसे tools तुम्हारे `PATH` से auto-detect हो जाते हैं।"
+  },
+  {
+   "title": "Link या prompt enter करो",
+   "text": "Chat में video describe करो या direct web article link अथवा GitHub repo URL paste करो। Agent content read करके storyboard और multi-frame content-graph तैयार कर देगा।"
+  },
+  {
+   "title": "Template chuno और edit करो",
+   "text": "Gallery में 21 templates में से visual style pick करो। हर frame का text inline edit करो और जरूरत पड़ने पर Settings से MiniMax soundtrack add करो।"
+  },
+  {
+   "title": "MP4 export करो",
+   "text": "Export trigger करो जहाँ headless Chromium frames record करेगा। फिर ffmpeg use करके frames encode होंगे और final MP4 export हो जाएगी।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Web article से video बनाने के लिए",
+   "text": "Create a multi-frame explainer video based on this article: [paste article URL]. Use a clear visual style and break the key points into structured scenes."
+  },
+  {
+   "use": "GitHub repo से walkthrough video बनाने के लिए",
+   "text": "Explain this open-source project using its README and structure: [paste GitHub repo URL]. Highlight what the project actually is and its main features."
+  },
+  {
+   "use": "Topic prompt से multi-scene video create करने के लिए",
+   "text": "Make a multi-scene animated video about [describe topic here, e.g. quarterly metrics]. Use the [frame-data-chart-nyt] template style and prepare the content-graph."
+  }
+ ],
+ "tips": [
+  "Installed agents और engines verify करने के लिए command `node packages/cli/dist/bin.js doctor` run करो।",
+  "Template search करने के लिए CLI में `node packages/cli/dist/bin.js search-templates --intent \"[your intent]\" --top 3` run करो।",
+  "अगर कोई local agent CLI installed नहीं है, तो direct Anthropic Messages API key configure करके भी studio use किया जा सकता है।"
+ ]
+}
