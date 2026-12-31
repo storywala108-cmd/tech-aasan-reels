@@ -279,5 +279,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "stevethekiller/killerpdf",
+  "id": "20261231-142110",
+  "title": "KillerPDF: Free Open-Source PDF Editor",
+  "keyword": "DM",
+  "url": "https://github.com/SteveTheKiller/KillerPDF",
+  "kind": "tool",
+  "area": "work",
+  "style": 3
  }
 ]

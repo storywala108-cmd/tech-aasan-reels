@@ -1,0 +1,52 @@
+{
+ "tool": "KillerPDF",
+ "title": "KillerPDF: Free Open-Source PDF Editor",
+ "url": "https://github.com/SteveTheKiller/KillerPDF",
+ "note": "Windows, Linux या Android 10+ device पर app install करें, account की ज़रूरत नहीं",
+ "intro": "इस guide के end में तुम्हारे पास एक free open-source PDF editor होगा जिसे तुम Windows, Linux या Android पर use कर सकते हो।\nतुम बिना किसी account या subscription के PDF edit करना, OCR से scan को editable बनाना और Word या Excel में export करना सीख जाओगे।",
+ "steps": [
+  {
+   "title": "KillerPDF Install करो",
+   "text": "Windows 10 या 11 के लिए इसे killerpdf.net, Microsoft Store, या terminal से `winget install killerpdf` या `choco install killerpdf` command से install करो। Linux पर KillerSetup या .deb, .rpm, AppImage, या .tar.gz download करो, और Android 10 या उससे नए version के लिए KillerPDF.apk download करो।"
+  },
+  {
+   "title": "PDF Open करके Text Edit करो",
+   "text": "अपनी PDF file को KillerPDF में open करो। तुम page पर मौजूद text को line या paragraph के हिसाब से edit कर सकते हो, और पूरे document में text find और replace भी कर सकते हो।"
+  },
+  {
+   "title": "Phone Scan को Editable बनाओ",
+   "text": "अपने phone के camera या scanner से paper scan करो। फिर OCR feature का use करके उस scan को searchable या real, editable text में बदल दो।"
+  },
+  {
+   "title": "Annotate और Pages Manage करो",
+   "text": "तुम PDF में text, drawings, highlights, shapes, stamps और comments add कर सकते हो। इसके अलावा pages को merge, split, reorder, rotate, crop या straighten भी कर सकते हो।"
+  },
+  {
+   "title": "Word या Excel में Export करो",
+   "text": "अपना काम पूरा होने के बाद तुम PDF को Word, Excel, PowerPoint, HTML, Markdown, EPUB या images में export कर सकते हो। तुम tables को सीधे Excel या CSV में भी निकाल सकते हो।"
+  },
+  {
+   "title": "Sign और Protect करो",
+   "text": "तुम certificate से sign कर सकते हो या handwritten signature save करके reuse कर सकते हो। अपनी files को safe रखने के लिए AES-256 password protection भी लगा सकते हो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "PDF से export किए गए text को summarize करने के लिए",
+   "text": "मैंने KillerPDF से अपनी [document name] PDF का text export किया है। कृपया इस text के main points को [number] bullet points में summarize कर दो: [paste exported text here]"
+  },
+  {
+   "use": "PDF में add करने के लिए नया text लिखने के लिए",
+   "text": "मुझे अपनी [type of document] PDF में एक नया paragraph add करना है। कृपया [topic] पर एक clear और short paragraph लिख दो जिसे मैं KillerPDF में paste कर सकूँ।"
+  },
+  {
+   "use": "Excel में export किए गए table data को analyze करने के लिए",
+   "text": "मैंने KillerPDF से एक PDF table को Excel/CSV में export किया है। कृपया इस data को check करके बताओ कि [specific question about data] क्या है: [paste data here]"
+  }
+ ],
+ "tips": [
+  "तुम KillerPDF में Word और Excel files को भी सीधे PDF में convert कर सकते हो।",
+  "अगर तुम EPUB books या DjVu scans पढ़ना चाहते हो, तो KillerPDF में उन्हें बिना convert किए भी पढ़ सकते हो या PDF में बदल सकते हो।",
+  "तुम 14 themes और 28 languages में से चुनकर और अपने shortcuts set करके interface को अपने हिसाब से customize कर सकते हो।"
+ ]
+}
