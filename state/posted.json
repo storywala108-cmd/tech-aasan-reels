@@ -310,5 +310,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhkxMvIutpi/",
   "fb_story": "2403147543852035",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4063589607215086463"
+ },
+ {
+  "id": "20261228-172852",
+  "day": "2026-12-31",
+  "at": "2026-12-31T13:04:20.181370+05:30",
+  "title": "AI से One Command में Launch Video बनाओ!",
+  "keyword": "DM",
+  "url": "https://github.com/latent-spaces/brag",
+  "tool": "brag",
+  "dm": "brag की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261228-172852\n\nOfficial link: https://github.com/latent-spaces/brag\n\nℹ️ इसे run करने के लिए computer, Node.js, FFmpeg और compatible AI agent की ज़रूरत होगी।",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261228-172852",
+  "fb_reel": "https://www.facebook.com/reel/2394280931363705/",
+  "ig_reel": "https://www.instagram.com/reel/DhmsuqzRNMv/",
+  "fb_story": "1219023817229186",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4064132897861365915"
  }
 ]
