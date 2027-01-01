@@ -21,5 +21,9 @@
  "zenstory-ai/drama-skills": "the reviewer rejected three versions: Scene 3: spoken word 'क्लाउड' means 'cloud', not the caption word 'Claude' (should be 'क्लॉड').; Scene 4: 'बस idea दो, ये prompts बनाएगा और वीडियो edit भी खुद कर ",
  "nexu-io/opentv": "script failed the fact/language check",
  "lynote-ai/ai-study-guide-maker": "no good guide: a reel without its guide is not made",
- "magicapple123/resumeforge": "script failed the fact/language check"
+ "magicapple123/resumeforge": "script failed the fact/language check",
+ "firecrawl/anydoc": "script failed the fact/language check",
+ "alchaincyf/huashu-md-html": "text overlaps: [('content_overlap', '#w0_1', 3.363), ('content_overlap', '#w2_1', 6.27), ('content_overlap', '#w2_2', 6.27), ('content_overlap', '#w2_0', 6.27)]",
+ "mrnote-ai/mrnote": "script failed the fact/language check",
+ "miaotofu01/study-mate": "could not find out whether it is free"
 }
