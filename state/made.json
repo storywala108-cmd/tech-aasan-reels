@@ -309,5 +309,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "virgiliojr94/book-to-skill",
+  "id": "20270102-020736",
+  "title": "Books को AI Agent Skills में बदलो!",
+  "keyword": "DM",
+  "url": "https://github.com/virgiliojr94/book-to-skill",
+  "kind": "tool",
+  "area": "work",
+  "style": 3
  }
 ]

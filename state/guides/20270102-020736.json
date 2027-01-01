@@ -1,0 +1,52 @@
+{
+ "tool": "book-to-skill",
+ "title": "Books को AI Agent Skills में बदलो!",
+ "url": "https://github.com/virgiliojr94/book-to-skill",
+ "note": "Computer पर terminal या CLI से यूज़ करें; अपना AI agent setup होना चाहिए",
+ "intro": "इस guide के बाद तुम अपनी books को structured AI skills में बदल पाओगे। तुम अपने AI agents के साथ direct chapter-wise knowledge use कर सकोगे बिना PDF scroll किए।",
+ "steps": [
+  {
+   "title": "Install book-to-skill",
+   "text": "Terminal में `npx skills add virgiliojr94/book-to-skill` run करो। यह free book-to-skill CLI और skill generator को install कर देगा।"
+  },
+  {
+   "title": "Setup check करो",
+   "text": "`python3 scripts/extract.py --check` run करके देखो कि कौनसे extractors missing हैं। Technical books के लिए `pip3 install docling` ज़रूर install करो।"
+  },
+  {
+   "title": "Local book point करो",
+   "text": "अपनी PDF या folder का path देकर `/book-to-skill [path]` command run करो। यह तुम्हारी machine पर local चलेगा, कोई file upload नहीं होगी।"
+  },
+  {
+   "title": "Search & Read (MCP)",
+   "text": "अगर file पास नहीं है, तो `/book-to-skill search \"[book name]\"` use करो। यह MCP provider के ज़रिए chapters को AI skill में बदल देगा।"
+  },
+  {
+   "title": "Agent के साथ use करो",
+   "text": "अब Claude Code या GitHub Copilot CLI में जाकर `/[skill-slug] [topic]` type करो। Agent direct relevant chapter पढ़कर जवाब देगा।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Local file को skill में बदलने के लिए",
+   "text": "/book-to-skill [./path/to/your-book.pdf]"
+  },
+  {
+   "use": "बिना file के book search और convert करने के लिए",
+   "text": "/book-to-skill search \"[Pro Git]\""
+  },
+  {
+   "use": "अपनी generated skill से specific topic पूछने के लिए",
+   "text": "/[your-book-slug] [replication]"
+  },
+  {
+   "use": "Missing dependencies check करने के लिए",
+   "text": "python3 scripts/extract.py --check"
+  }
+ ],
+ "tips": [
+  "अगर PDF scanned है (image only), तो पहले `ocrmypdf input.pdf output.pdf` run करो वरना extractor text नहीं ढूंढ पाएगा।",
+  "Technical content जैसे code और tables के लिए docling extractor best results देता है।",
+  "Generated skills को private रखने के लिए `--private` flag का use करें, खासकर copyrighted books के लिए।"
+ ]
+}
