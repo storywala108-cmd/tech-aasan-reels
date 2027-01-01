@@ -1,0 +1,52 @@
+{
+ "tool": "NanoClaw",
+ "title": "NanoClaw: Free Self-Hosted AI Assistant!",
+ "url": "https://github.com/nanocoai/nanoclaw",
+ "note": "macOS, Linux या WSL2 computer, Docker और model API key या local model चाहिए।",
+ "intro": "इस guide की मदद से तुम अपना NanoClaw self-hosted AI assistant आसानी से set up कर सकते हो। अंत में तुम्हारा अपना AI assistant तैयार हो जाएगा जिसे तुम messaging apps से control कर पाओगे।",
+ "steps": [
+  {
+   "title": "Repo clone करो",
+   "text": "सबसे पहले Terminal खोलो और official repository को clone करो। फिर `cd nanoclaw` कमांड चलाकर folder के अंदर जाओ।"
+  },
+  {
+   "title": "System read-only check करो",
+   "text": "अगर तुम check करना चाहते हो कि तुम्हारा computer तैयार है या नहीं, तो setup script चलाने से पहले Quick Start वाले prompt को अपने coding agent में paste करो।"
+  },
+  {
+   "title": "Setup script चलाओ",
+   "text": "Terminal में `bash nanoclaw.sh` run करो। यह script Node, pnpm, Docker check और install करती है और credential gateway setup करती है।"
+  },
+  {
+   "title": "Chat app pair करो",
+   "text": "Setup wizard के दौरान अपने पसंद के channel जैसे Slack, Telegram, WhatsApp या Discord को pair करो। तुम चाहो तो terminal से भी chat कर सकते हो।"
+  },
+  {
+   "title": "Direct message या mention करो",
+   "text": "अपने assistant को direct message करो या group chat में @mention करके tasks दो। तुम इससे scheduled tasks भी set करवा सकते हो।"
+  },
+  {
+   "title": "Coding agent से customize कराओ",
+   "text": "NanoClaw में बदलाव करने के लिए अपने coding agent (जैसे Claude Code) को सीधे निर्देश दो या `/customize` run करो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "System readiness check करने के लिए",
+   "text": "I want to install NanoClaw, a self-hosted assistant that runs agents in containers and connects them to messaging apps. The official repository is https://github.com/nanocoai/nanoclaw. Check whether this computer is ready to run its setup script, nanoclaw.sh. Use read-only checks.\n\nRead the requirements for my checkout, or use https://docs.nanoclaw.dev/installation if I haven't cloned it yet. Check the OS (including WSL2 on Windows), Git, Bash, Node.js, pnpm, and jq. Check whether Docker is installed and whether my user can reach its daemon.\n\nTell me whether I'm ready to run setup, what the installer will handle, and what I need to fix first. Give the smallest next step for each blocker. Flag anything you couldn't verify."
+  },
+  {
+   "use": "Scheduled weekly briefing task सेट करने के लिए",
+   "text": "every Monday at 8am, compile news on AI developments from [Hacker News and TechCrunch] and message me a briefing"
+  },
+  {
+   "use": "Assistant का नाम और व्यवहार बदलने के लिए",
+   "text": "Rename the assistant to [Bob] and remember in the future to make responses [shorter and more direct]"
+  }
+ ],
+ "tips": [
+  "अगर setup wizard का कोई step fail होता है, तो setup उस step को diagnose करने के लिए Claude Code, Codex या OpenCode को pass कर देता है।",
+  "Diagnostics telemetry बंद करने के लिए environment variable `NANOCLAW_NO_DIAGNOSTICS=1` का इस्तेमाल करो।",
+  "नए channels या providers जोड़ने के लिए codebase में direct changes के बजाए `/add-` skills का उपयोग करो।"
+ ]
+}
