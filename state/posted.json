@@ -340,5 +340,20 @@
   "ig_reel": "https://www.instagram.com/reel/DhnV7OhhSTY/",
   "fb_story": "1816368972784920",
   "ig_story": "https://www.instagram.com/stories/techaasan.ai/4064314215085150045"
+ },
+ {
+  "id": "20261229-141043",
+  "day": "2027-01-01",
+  "at": "2027-01-01T13:03:52.081748+05:30",
+  "title": "FilmCraft: Free Open-Source Video Editor",
+  "keyword": "DM",
+  "url": "https://github.com/storytold/filmcraft",
+  "tool": "FilmCraft",
+  "dm": "FilmCraft की पूरी guide (steps + ready prompts):\nhttps://tech-aasan-dm.rbloga20.workers.dev/g/20261229-141043\n\nOfficial link: https://github.com/storytold/filmcraft\n\nℹ️ यह Windows, macOS, Linux या browser में चलेगा। Rust और Cargo की ज़रूरत हो सकती है।",
+  "guide": "https://tech-aasan-dm.rbloga20.workers.dev/g/20261229-141043",
+  "fb_reel": "https://www.facebook.com/reel/1710431853958798/",
+  "ig_reel": "https://www.instagram.com/reel/DhpReXoBf0m/",
+  "fb_story": "1687383399850715",
+  "ig_story": "https://www.instagram.com/stories/techaasan.ai/4064857440834245009"
  }
 ]
