@@ -1,0 +1,52 @@
+{
+ "tool": "MOSS-TTS-Nano",
+ "title": "बिना GPU के Voice Clone करो Free में!",
+ "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+ "note": "Browser में online demo try करें, या अपने computer के CPU पर local setup करके चलाएं।",
+ "intro": "इस guide के end तक तुम अपने laptop के CPU पर MOSS-TTS-Nano setup कर लोगे। तुम अपनी reference voice clone करके 48 kHz stereo audio generate कर पाओगे।",
+ "steps": [
+  {
+   "title": "Environment Setup करो",
+   "text": "Terminal में Conda environment create और activate करो: `conda create -n moss-tts-nano python=3.12 -y` और `conda activate moss-tts-nano` चलाओ।"
+  },
+  {
+   "title": "Repo Clone और Install करो",
+   "text": "Source में दिए गए git clone command से repository clone करके `cd MOSS-TTS-Nano` करो। इसके बाद `pip install -r requirements.txt` और `pip install -e .` run करो।"
+  },
+  {
+   "title": "Python Script से Voice Clone करो",
+   "text": "Local voice clone के लिए `python infer.py --prompt-audio-path assets/audio/zh_1.wav --text \"欢迎关注模思智能、上海创智学院与复旦大学自然语言处理实验室。\"` execute करो। Output file default रूप से `generated_audio/infer_output.wav` में save होती है।"
+  },
+  {
+   "title": "ONNX CPU Inference Run करो",
+   "text": "Nearly 2x efficiency वाले CPU version के लिए `python infer_onnx.py --prompt-audio-path assets/audio/zh_1.wav --text \"Welcome to the ONNX Runtime CPU demo.\"` चलाओ। यह default रूप से CPU execution provider use करता है।"
+  },
+  {
+   "title": "Local Web Demo Launch करो",
+   "text": "Browser testing के लिए `python app.py` या ONNX version के लिए `python app_onnx.py` चलाओ। फिर browser में `http://127.0.0.1:18083` open करो।"
+  },
+  {
+   "title": "Packaged CLI Use करो",
+   "text": "Direct terminal generation के लिए `moss-tts-nano generate --prompt-speech assets/audio/zh_1.wav --text \"欢迎关注模思智能、上海创智学院与复旦大学自然语言处理实验室।\"` command run करो। Web interface open रखने के लिए `moss-tts-nano serve` चलाओ।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Standard Python infer script से voice clone करने के लिए",
+   "text": "python infer.py --prompt-audio-path [path/to/reference.wav] --text \"[Enter your text here]\""
+  },
+  {
+   "use": "Fast CPU inference के लिए ONNX script run करने के लिए",
+   "text": "python infer_onnx.py --prompt-audio-path [path/to/reference.wav] --text \"[Enter your text here]\""
+  },
+  {
+   "use": "ONNX backend के साथ CLI command run करने के लिए",
+   "text": "moss-tts-nano generate --backend onnx --prompt-speech [path/to/reference.wav] --text \"[Enter your text here]\""
+  }
+ ],
+ "tips": [
+  "अगर WeTextProcessing या pynini install होने में issue आए, तो पहले Conda से `pynini=2.1.6.post1` install करो, फिर WeTextProcessing package install करके `requirements.txt` run करो।",
+  "Long-form text synthesis के लिए `moss-tts-nano generate` command में `--text-file` argument use कर सकते हो।",
+  "ONNX version first time startup पर missing files को `models/` directory में automatically download करता है, जिसमें थोड़ा extra time लग सकता है।"
+ ]
+}

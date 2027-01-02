@@ -319,5 +319,15 @@
   "kind": "tool",
   "area": "work",
   "style": 3
+ },
+ {
+  "key": "openmoss/moss-tts-nano",
+  "id": "20270102-142113",
+  "title": "बिना GPU के Voice Clone करो Free में!",
+  "keyword": "DM",
+  "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]
