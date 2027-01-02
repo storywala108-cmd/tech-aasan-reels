@@ -329,5 +329,15 @@
   "kind": "tool",
   "area": "create",
   "style": 3
+ },
+ {
+  "key": "bangtutorial/bang-motion",
+  "id": "20270102-201035",
+  "title": "Bang Motion: Free Motion Graphics AI Agent Skill",
+  "keyword": "DM",
+  "url": "https://github.com/bangtutorial/bang-motion",
+  "kind": "tool",
+  "area": "create",
+  "style": 3
  }
 ]

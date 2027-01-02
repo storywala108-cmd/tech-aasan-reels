@@ -1,0 +1,56 @@
+{
+ "tool": "Bang Motion",
+ "title": "Bang Motion: Free Motion Graphics AI Agent Skill",
+ "url": "https://github.com/bangtutorial/bang-motion",
+ "note": "Computer पर Claude Code, Cursor या Gemini CLI में skill install करें।",
+ "intro": "यह guide तुम्हें Bang Motion agent skill use करके boring slides की जगह pure video जैसा output बनाने में help करेगी।\nतुम आसानी से अपने AI coding agent को एक real motion designer बना सकते हो!",
+ "steps": [
+  {
+   "title": "Install as Plugin (Claude Code)",
+   "text": "अगर तुम Claude Code use कर रहे हो, तो marketplace add करने के लिए `/plugin marketplace add bangtutorial/bang-motion` run करो। फिर `/plugin install bang-motion@bang-motion` command चलाओ।"
+  },
+  {
+   "title": "Manual Install (Git Clone)",
+   "text": "दूसरे agents के लिए terminal में repository URL clone करने का command चलाओ। Claude Code में manual path `~/.claude/skills/bang-motion` होता है।"
+  },
+  {
+   "title": "Cursor या दूसरे Agents में Setup करो",
+   "text": "Cursor use कर रहे हो तो files copy करके `.cursor/rules` में `SKILL.md` का reference दो। Gemini CLI के लिए `GEMINI.md` में reference दो।"
+  },
+  {
+   "title": "Agent को Brief दो",
+   "text": "Agent को product name, logo, audience, length, और ratio का brief दो। Agent तुम्हें 3 concept candidates और 1 recommendation देगा।"
+  },
+  {
+   "title": "Single index.html Output पाओ",
+   "text": "Agent तुम्हें real motion graphics जैसा output एक single `index.html` file में देगा। इसे play करने के लिए file पर double-click करो।"
+  },
+  {
+   "title": "Scrub Bar से Verify करो",
+   "text": "Animation को inspect करने और scrub bar enable करने के लिए URL में `?debug=1` add करके browser में open करो।"
+  }
+ ],
+ "prompts": [
+  {
+   "use": "Product tour SaaS demo के लिए",
+   "text": "Build a 45-second product tour of our [HR dashboard] in the \"product tour with claims\" style, 16:9."
+  },
+  {
+   "use": "Flat pop promo video के लिए",
+   "text": "Promo for a [ticketing app] in the flat pop with photos style — generate fictional people, 9:16, 20 seconds."
+  },
+  {
+   "use": "Kinetic typography statement के लिए",
+   "text": "Kinetic typography for our festival announcement: \"[City of Sound, 3 nights, 48 stages]\". Loud, color-block."
+  },
+  {
+   "use": "Visual journalism explainer के लिए",
+   "text": "Explain how [a container port works] in 60 seconds, visual journalism style, no voice-over."
+  }
+ ],
+ "tips": [
+  "हर नया video हमेशा new chat में बनाओ ताकि agent fresh rules ले।",
+  "Bang Motion agent skill की सिर्फ 1 copy install करो, multiple copies conflict करती हैं।",
+  "Prompt देते वक्त exact style name बताओ, specific scenes की list मत दो।"
+ ]
+}
